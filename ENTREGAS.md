@@ -361,3 +361,31 @@ Das 24 ações que sobraram, 18 são os botões Abrir e Salvar dos 9 cards. Esse
 - Os recursos anteriores continuam acessíveis.
 
 **Ainda não validado:** a experiência com pessoas e os 359 itens do escopo.
+
+## Revisão de UX · etapa 2: cards dos apartamentos · 21/12/2026
+
+**O card agora**
+- O card inteiro é um único link para o imóvel. Os botões "Abrir" e "Salvar" saíram.
+- Salvar continua na página do imóvel ("Salvar imóvel"). O card mostra "salvo" quando o imóvel já está na lista.
+- As etiquetas viraram uma linha de texto: modalidade e "anúncio novo" ou "lançamento". A etiqueta "Demonstração" de cada card passou para o título da lista: "9 apartamentos de demonstração".
+- **Ordem:** título, preço, metragem · quartos · vagas, distrito · distância do metrô.
+- **No pé do card, a resposta principal do produto:** a renda de referência, em renda líquida por mês. Quando falta dado, aparece "suspensa: falta condomínio" ou "falta IPTU mensal", com a mesma regra do simulador.
+- Banheiros e a etiqueta "Exemplo completo/incompleto" saíram do card e continuam na página do imóvel e no topo da página inicial.
+- A foto ficou mais baixa (16:9).
+
+**Números da página inicial**
+
+| | Etapa 1 | Agora |
+|---|---|---|
+| Botões e ações visíveis, pelo contador | 24 | 6 |
+| Links dos cards | contados dentro dos 24 | 9, um por card |
+| Clicáveis por card | 2 | 1 |
+
+O contador do protótipo conta botões, campos e escolhas, mas não conta links simples. Por isso os 9 links dos cards aparecem à parte.
+
+**Conferido:**
+- 32 de 32 testes passam.
+- Sem erros no console.
+- Foco do teclado visível no card inteiro.
+- Sem estouro lateral em 1280 px.
+- Salvar continua na página do imóvel.

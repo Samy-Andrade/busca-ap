@@ -48,7 +48,7 @@ label>input,label>select,label>textarea{margin-top:4px;color:var(--ink)}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);background:var(--soft)}
 .tag.f{background:var(--st);color:var(--sti);border-color:var(--st)}
 .ph{background:var(--ph);border-radius:8px;display:grid;place-items:center;color:var(--mu);font-size:14px;aspect-ratio:16/10}
-.card{display:flex;flex-direction:column;gap:8px}
+.card{display:flex;flex-direction:column;gap:8px;position:relative}.card .ph{aspect-ratio:16/9}.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{text-decoration:underline}.stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}.card:focus-within{outline:3px solid var(--ink);outline-offset:2px}.card .stretch:focus{outline:none}.renda{margin:auto 0 0;padding-top:8px;border-top:1px solid var(--ln)}.renda b{font-size:18px}
 .price{font-size:24px;font-weight:800}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
 .kv dt{color:var(--mu)}.kv dd{margin:0;text-align:end}
@@ -407,15 +407,15 @@ function pergunta(l,r){
 const precoTxt=l=>l.modo==='aluguel'?`${R(l.custos.aluguel.v)}<span class="sm mu"> /mês de aluguel</span>`:`${R(l.custos.preco.v)}<span class="sm mu"> preço anunciado</span>`;
 const m2=l=>l.modo==='aluguel'?null:l.custos.preco.v/l.area;
 const tagTxt=l=>(l.tag==='novo'?'<span class="tag">Anúncio novo</span>':l.tag==='lancamento'?'<span class="tag f">Lançamento de empreendimento</span>':'')+(l.ex?` <span class="tag">${esc(l.ex)}</span>`:'');
-const card=l=>`<article class="pn card" aria-labelledby="t-${l.id}">
- <div class="ph" aria-hidden="true">Espaço para foto</div>
- <div class="row sm"><span class="tag">${MODO[l.modo]}</span>${tagTxt(l)}<span class="tag">Demonstração</span></div>
+const card=l=>{const r=calc(l,prem(l.id)),sv=S.salvos.im.includes(l.id),st=l.tag==='novo'?' · anúncio novo':l.tag==='lancamento'?' · lançamento':'';
+ return `<article class="pn card" aria-labelledby="t-${l.id}">
+ <div class="ph" aria-hidden="true">Foto</div>
+ <p class="sm mu" style="margin:0">${MODO[l.modo]}${st}${sv?' · <b>salvo</b>':''}</p>
+ <h3 id="t-${l.id}" style="margin:0"><a class="stretch" href="#imovel-${l.id}">${esc(l.titulo)}</a></h3>
  <div class="price">${precoTxt(l)}</div>
- <h3 id="t-${l.id}">${esc(l.titulo)}</h3>
- <div class="sm">${l.area} m² · ${l.q} quartos · ${l.b} banheiro${l.b>1?'s':''} · ${l.v?l.v+' vaga'+(l.v>1?'s':''):'sem vaga'}</div>
- <div class="sm mu">${l.bairro}, ${l.regiao} · ${l.metro.est} a ${N(l.metro.dist)} m</div>
- <div class="row" style="margin-top:auto"><a class="btn pri" href="#imovel-${l.id}">Abrir</a><button data-a="salvarIm" data-id="${l.id}" aria-pressed="${S.salvos.im.includes(l.id)}">${S.salvos.im.includes(l.id)?'Salvo':'Salvar'}</button></div>
-</article>`;
+ <p class="sm" style="margin:0">${l.area} m² · ${l.q} quarto${l.q>1?'s':''} · ${l.v?l.v+' vaga'+(l.v>1?'s':''):'sem vaga'}<br><span class="mu">${esc(l.bairro)} · metrô a ${N(l.metro.dist)} m</span></p>
+ <p class="renda sm">${r.rendaLiq!=null?`Renda de referência<br><b>${R(r.rendaLiq)}</b> líquidos por mês`:`Renda de referência<br><b>suspensa</b>: falta ${esc(r.falta.join(' e ').replace(/\biptu\b/g,'IPTU'))}`}</p>
+</article>`};
 const dl=rows=>`<dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const show=v=>v==null||v==='Não informado'?'<span class="st-desc">Desconhecido</span>':v==='NA'?'<span class="st-na">Não se aplica</span>':esc(v);
 const fstate=f=>f.s==='desc'?'<span class="st-desc">Desconhecido</span>':f.s==='na'?'<span class="st-na">Não se aplica</span>':f.s==='zero'?'R$ 0 (zero)':R(f.v);
@@ -446,7 +446,7 @@ function vExplorar(){
   <label style="max-width:320px;margin-top:8px">Nome desta busca<input id="f-nome" data-f="nome" value="${esc(f.nome)}"></label></div>
  </div></details>
  <div id="cmpbox">${S.cmp&&varias?vCmpFichas():''}</div>
- <h2 class="sm mu" style="margin:18px 0 0;font-weight:600">${varias?esc(f.nome)+': ':''}${res.length} apartamento${res.length===1?'':'s'}, do anúncio mais recente ao mais antigo</h2>
+ <h2 class="sm mu" style="margin:18px 0 0;font-weight:600">${varias?esc(f.nome)+': ':''}${res.length} apartamento${res.length===1?'':'s'} de demonstração, do anúncio mais recente ao mais antigo. Toque em um para ver a conta completa.</h2>
  <div id="res" class="grid g4" style="margin-top:8px" aria-live="polite">${res.map(card).join('')||'<p class="pn">Nenhum anúncio com esses filtros. Tente outro valor ou abra Mais filtros.</p>'}</div>`;
 }
 function vCmpFichas(){

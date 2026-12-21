@@ -74,6 +74,12 @@ details>div{padding:0 18px 18px}
 .st-desc{font-style:italic;color:var(--mu)}.st-na{color:var(--mu)}
 .ok{font-weight:600}
 footer{border-top:1px solid var(--ln);padding:14px 0;font-size:14px;color:var(--mu)}
+footer nav{align-items:center;margin-bottom:6px}footer nav a{padding:8px 10px}footer nav span{padding-left:8px;font-weight:600}
+.hero{padding:28px}.hero h1{font-size:32px;max-width:32ch;margin:0 0 8px}.hero p{max-width:60ch}
+.busca{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:20px}.busca label{flex:1;min-width:260px}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;border-right:1px solid var(--ln)}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--st);color:var(--sti)}
+details.mais{margin-top:10px}details.mais>div{display:grid;gap:14px}
+.subnav{margin:16px 0}
 .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--st);color:var(--sti);padding:10px 16px;border-radius:8px;display:none;z-index:9}
 pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
@@ -86,11 +92,11 @@ pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;f
 <header><div class="wrap">
 <a class="logo" href="#explorar">Busca AP</a>
 <nav aria-label="Principal">
-<a href="#explorar">Explorar</a><a href="#comparar">Comparar</a><a href="#visitas">Visitas</a><a href="#chegar">Chegar lá</a><a href="#regioes">Regiões</a><a href="#empresas">Empresas</a><a href="#aprender">Aprender</a><a href="#salvos">Salvos</a><a href="#sp">Dados de SP</a><a href="#fontes">Fontes</a><a href="#entregas">Entregas</a>
+<a href="#explorar" data-g="explorar">Apartamentos</a><a href="#regioes" data-g="regioes">Regiões</a><a href="#chegar" data-g="plano">Meu plano</a><a href="#salvos" data-g="lista" id="nav-lista">Minha lista</a>
 </nav></div></header>
-<div class="demo"><div class="wrap">Protótipo das Fases 1, 2 e 3. Anúncios e empresas são <b>fictícios, para demonstração</b>. Os anúncios ficam em distritos reais de São Paulo, e os dados dos distritos são oficiais (veja <a href="#sp">Dados de SP</a>). Nada aqui é atualizado em tempo real. O que você salvar fica <b>só neste navegador</b>.</div></div>
+<div class="demo"><div class="wrap">Protótipo: anúncios e empresas são <b>fictícios</b>; os dados dos distritos são <a href="#sp">oficiais</a>. O que você salvar fica só neste navegador.</div></div>
 <main id="app" class="wrap" tabindex="-1">Carregando…</main>
-<footer><div class="wrap" id="cnt"></div></footer>
+<footer><div class="wrap"><nav aria-label="Mais páginas" class="foot"><span>Mais:</span><a href="#aprender">Aprender os termos</a><a href="#empresas">Empresas</a><a href="#sp">Dados de SP</a><span>Para a equipe:</span><a href="#fontes">Fontes</a><a href="#entregas">Entregas</a></nav><div id="cnt"></div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -422,30 +428,26 @@ function filtra(f){
   &&(!f.q||(l.titulo+' '+l.bairro+' '+l.regiao+' '+l.metro.est).toLowerCase().includes(f.q.toLowerCase()))).sort((a,b)=>b.pub.localeCompare(a.pub));
 }
 function vExplorar(){
- const f=ficha(),res=filtra(f);
- return `<section class="grid side">
- <div><h1>Explore um apartamento e descubra quanto precisaria ganhar por mês para morar nele</h1>
- <p class="mu">Não pedimos cadastro, questionário nem renda. Abra qualquer anúncio e toque em <b>Quanto preciso ganhar para morar aqui?</b></p>
- <div class="row" role="group" aria-label="Atalhos">${[['comprar','Comprar pronto'],['obra','Em construção'],['aluguel','Alugar'],['todos','Ver todos']].map(([k,t])=>`<button data-a="modo" data-v="${k}" aria-pressed="${f.modo===k}" class="${f.modo===k?'pri':''}">${t}</button>`).join('')}</div></div>
- <div class="pn"><h3>Exemplos prontos</h3><p class="sm mu">Abra sem preencher nada.</p><div class="grid"><a class="btn" href="#simular-a1">Exemplo completo (aluguel)</a><a class="btn" href="#simular-a2">Exemplo incompleto (sem condomínio)</a></div></div>
- </section>
- <div class="tabs" role="tablist" aria-label="Fichas de busca">${S.fichas.map(x=>`<button role="tab" aria-selected="${x.id===f.id}" data-a="ficha" data-id="${x.id}">${esc(x.nome)} <span class="sm">(${filtra(x).length})</span></button>`).join('')}
- <button data-a="nova">+ Nova busca</button><button data-a="dup">Duplicar esta busca</button><button data-a="cmp" aria-pressed="${S.cmp}">${S.cmp?'Fechar comparação':'Comparar buscas'}</button></div>
- <form class="pn grid g4" id="ff" style="margin-top:8px;border-top-left-radius:0" onsubmit="return false" aria-label="Filtros da ficha ${esc(f.nome)}">
-  <label>Nome da busca<input id="f-nome" data-f="nome" value="${esc(f.nome)}"></label>
-  <label>Buscar por bairro, estação ou texto<input id="f-q" data-f="q" value="${esc(f.q)}" placeholder="Ex.: Santana"></label>
-  <label>Modalidade<select id="f-modo" data-f="modo">${[['todos','Todas'],['comprar','Comprar pronto'],['obra','Em construção'],['aluguel','Alugar']].map(([k,t])=>`<option value="${k}" ${f.modo===k?'selected':''}>${t}</option>`).join('')}</select></label>
-  <label>Quartos<select id="f-quartos" data-f="quartos">${[['0','Qualquer'],['1','1'],['2','2'],['3','3']].map(([k,t])=>`<option value="${k}" ${f.quartos===k?'selected':''}>${t}</option>`).join('')}</select></label>
-  <label>Valor máximo (preço ou aluguel)<input id="f-max" data-f="max" inputmode="numeric" value="${esc(f.max)}" placeholder="Opcional"></label>
-  <label class="chk"><input type="checkbox" id="f-metro" data-f="metro" ${f.metro?'checked':''}> Até 800 m do metrô</label>
-  <div class="row">${S.fichas.length>1?`<button data-a="fechar">Fechar esta busca</button>`:''}</div>
+ const f=ficha(),res=filtra(f),nf=[f.quartos!=='0',!!f.max,!!f.metro].filter(Boolean).length,varias=S.fichas.length>1;
+ return `<section class="pn hero"><h1>Quanto você precisaria ganhar para morar aqui?</h1>
+ <p class="mu">Escolha um apartamento e veja a renda mensal necessária, com todos os custos. Sem cadastro e sem pedir sua renda.</p>
+ <div class="row" style="margin-top:14px"><a class="btn pri" href="#simular-a1">Ver um exemplo pronto</a><a class="sm" href="#simular-a2">ou um exemplo com dado faltando</a></div></section>
+ <form class="busca" id="ff" onsubmit="return false" aria-label="Buscar apartamentos">
+  <div class="seg" role="group" aria-label="O que você procura">${[['comprar','Comprar pronto'],['obra','Em construção'],['aluguel','Alugar'],['todos','Todos']].map(([k,t])=>`<button type="button" data-a="modo" data-v="${k}" aria-pressed="${f.modo===k}">${t}</button>`).join('')}</div>
+  <label>Bairro, estação ou texto<input id="f-q" data-f="q" value="${esc(f.q)}" placeholder="Ex.: Santana"></label>
  </form>
- <p class="sm mu" style="margin-top:8px">Cada busca é independente: mudar uma não altera as outras. Ordenadas das mais recentes para as mais antigas.</p>
- <div id="cmpbox">${S.cmp?vCmpFichas():''}</div>
- <div id="res" class="grid g4" style="margin-top:12px" aria-live="polite">${res.map(card).join('')||'<p class="pn">Nenhum anúncio com esses filtros. Tente outro valor ou abra uma nova busca.</p>'}</div>
- <details><summary>Guardar um link de anúncio de outro site</summary><div>
-  <form class="grid g3" data-form="link" onsubmit="return false"><label>Endereço do anúncio<input id="l-url" type="url" placeholder="https://"></label><label>Anotação<input id="l-nota" placeholder="Ex.: perto do trabalho"></label><div class="row" style="align-self:end"><button class="pri" data-a="addLink">Guardar link</button></div></form>
-  <p class="sm mu">O link fica nos seus Salvos, neste navegador. Não lemos nem copiamos o conteúdo do site.</p></div></details>`;
+ <details class="mais"${S.maisF?' open':''}><summary>Mais filtros e buscas salvas${nf?` (${nf} filtro${nf>1?'s':''} ativo${nf>1?'s':''})`:''}</summary><div>
+  <div class="grid g4"><label>Quartos<select id="f-quartos" data-f="quartos">${[['0','Qualquer'],['1','1'],['2','2'],['3','3']].map(([k,t])=>`<option value="${k}" ${f.quartos===k?'selected':''}>${t}</option>`).join('')}</select></label>
+  <label>Valor máximo (preço ou aluguel)<input id="f-max" data-f="max" inputmode="numeric" value="${esc(f.max)}" placeholder="Opcional"></label>
+  <label class="chk" style="align-self:end"><input type="checkbox" id="f-metro" data-f="metro" ${f.metro?'checked':''}> Até 800 m do metrô</label></div>
+  <div><h3 style="margin:0 0 4px">Buscas salvas</h3><p class="sm mu" style="margin:0">Guarde combinações de filtros. Cada busca é independente: mudar uma não altera as outras.</p>
+  <div class="tabs" role="tablist" aria-label="Fichas de busca" style="margin-top:8px">${S.fichas.map(x=>`<button role="tab" aria-selected="${x.id===f.id}" data-a="ficha" data-id="${x.id}">${esc(x.nome)} <span class="sm">(${filtra(x).length})</span></button>`).join('')}
+  <button data-a="nova">+ Nova busca</button><button data-a="dup">Duplicar</button>${varias?`<button data-a="cmp" aria-pressed="${S.cmp}">${S.cmp?'Fechar comparação':'Comparar buscas'}</button><button data-a="fechar">Fechar esta busca</button>`:''}</div>
+  <label style="max-width:320px;margin-top:8px">Nome desta busca<input id="f-nome" data-f="nome" value="${esc(f.nome)}"></label></div>
+ </div></details>
+ <div id="cmpbox">${S.cmp&&varias?vCmpFichas():''}</div>
+ <h2 class="sm mu" style="margin:18px 0 0;font-weight:600">${varias?esc(f.nome)+': ':''}${res.length} apartamento${res.length===1?'':'s'}, do anúncio mais recente ao mais antigo</h2>
+ <div id="res" class="grid g4" style="margin-top:8px" aria-live="polite">${res.map(card).join('')||'<p class="pn">Nenhum anúncio com esses filtros. Tente outro valor ou abra Mais filtros.</p>'}</div>`;
 }
 function vCmpFichas(){
  const rows=S.fichas.map(f=>{const r=filtra(f),modos=[...new Set(r.map(l=>l.modo))];const um=modos.length===1;
@@ -753,7 +755,7 @@ function vSalvos(){
  return `<h1>Salvos</h1><p class="warn sm">Fica só neste navegador${canStore?'':' (este navegador não está permitindo salvar)'}. Exemplos e seus dados ficam separados. Para levar para outro aparelho, copie e cole.</p>
  <div class="grid g2" style="margin-top:12px">
  <div class="pn"><h2>Imóveis</h2>${s.im.length?s.im.map(id=>{const l=byId(id);return l?`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--ln);padding:6px 0"><a href="#imovel-${id}">${esc(l.titulo)}</a><span class="sm mu">${MODO[l.modo]}</span><button data-a="salvarIm" data-id="${id}">Remover</button></div>`:''}).join(''):'<p class="sm mu">Nenhum ainda. Use Salvar em um anúncio.</p>'}</div>
- <div class="pn"><h2>Links de outros sites</h2>${s.links.length?s.links.map((k,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--ln);padding:6px 0"><span><a href="${esc(k.url)}" rel="noopener">${esc(k.url)}</a><br><span class="sm mu">${esc(k.nota)}</span></span><button data-a="rmLink" data-i="${i}">Remover</button></div>`).join(''):'<p class="sm mu">Nenhum link guardado.</p>'}</div></div>
+ <div class="pn"><h2>Links de outros sites</h2><form class="grid g2" data-form="link" onsubmit="return false" style="margin-bottom:8px"><label>Endereço do anúncio<input id="l-url" type="url" placeholder="https://"></label><label>Anotação<input id="l-nota" placeholder="Ex.: perto do trabalho"></label><div class="row"><button class="pri" data-a="addLink">Guardar link</button></div></form><p class="sm mu">Não lemos nem copiamos o conteúdo do site.</p>${s.links.length?s.links.map((k,i)=>`<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--ln);padding:6px 0"><span><a href="${esc(k.url)}" rel="noopener">${esc(k.url)}</a><br><span class="sm mu">${esc(k.nota)}</span></span><button data-a="rmLink" data-i="${i}">Remover</button></div>`).join(''):'<p class="sm mu">Nenhum link guardado.</p>'}</div></div>
  <div class="pn" style="margin-top:16px"><h2>Simulações e cenários</h2>${s.sims.length?`<div class="scroll"><table class="stack"><thead><tr><th>Comparar</th><th>Imóvel</th><th>Cenário</th><th class="n">Custo mensal</th><th class="n">Renda líquida ref.</th><th class="n">Dinheiro inicial</th><th>Salvo em</th><th></th></tr></thead><tbody>${s.sims.map((x,i)=>`<tr><td><input type="checkbox" id="cmp-${i}" data-cmp="${i}" ${x.cmp?'checked':''} aria-label="Comparar ${esc(x.titulo)}"></td><td><a href="#imovel-${x.im}">${esc(x.titulo)}</a></td><td class="sm">${esc(x.cen)}</td><td class="n">${esc(x.mensal)}</td><td class="n">${esc(x.renda)}</td><td class="n">${esc(x.ini)}</td><td class="sm">${esc(x.quando)}</td><td><button data-a="rmSim" data-i="${i}">Remover</button></td></tr>`).join('')}</tbody></table></div>${sel.length>1?`<h3 style="margin-top:12px">Lado a lado</h3><div class="grid g3">${sel.map(x=>`<div class="blk"><h3>${esc(x.titulo)}</h3>${dl([['Cenário',esc(x.cen)],['Custo mensal',esc(x.mensal)],['Renda líquida',esc(x.renda)],['Dinheiro inicial',esc(x.ini)],['Premissas',esc(x.prem)]])}</div>`).join('')}</div>`:'<p class="sm mu">Marque duas ou mais para ver lado a lado.</p>'}`:'<p class="sm mu">Nenhuma simulação salva.</p>'}</div>
  <div class="grid g2" style="margin-top:16px">
  <div class="pn"><h2>Notas</h2>${Object.entries(s.notas).filter(([,v])=>v).map(([id,v])=>`<p class="sm"><a href="#imovel-${id}">${esc(byId(id)?.titulo)}</a>: ${esc(v)}</p>`).join('')||'<p class="sm mu">Sem notas.</p>'}</div>
@@ -1179,8 +1181,13 @@ function rota(){
  else if(rg){nav='regioes';html=vRegiao(rg[1])}
  else if(em){nav='empresas';html=vEmpresa(em[1])}
  else html=({explorar:vExplorar,comparar:vComparar,visitas:vVisitas,chegar:vChegar,regioes:vRegioes,empresas:vEmpresas,aprender:vAprender,salvos:vSalvos,sp:vSP,fontes:vFontes,entregas:vEntregas}[h]||vExplorar)();
+ const GRP={sp:'regioes',chegar:'plano',salvos:'lista',comparar:'lista',visitas:'lista'},g=GRP[nav]||nav;
+ const SUBNAV={lista:[['salvos','Salvos'],['comparar','Comparar'],['visitas','Visitas']],regioes:[['regioes','Mapa'],['sp','Todos os distritos']]};
+ if(SUBNAV[g]&&SUBNAV[g].some(([k])=>k===h))html=`<nav class="tabs subnav" aria-label="Seções de ${g==='lista'?'Minha lista':'Regiões'}">${SUBNAV[g].map(([k,t])=>`<a class="btn ${k===h?'pri':''}" href="#${k}"${k===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`+html;
  app.innerHTML=html;
- document.querySelectorAll('header nav a').forEach(a=>a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const nl=document.getElementById('nav-lista');if(nl)nl.textContent='Minha lista'+(S.salvos.im.length?` (${S.salvos.im.length})`:'');
+ document.querySelectorAll('header nav a').forEach(a=>a.dataset.g===g?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ document.querySelectorAll('footer nav a').forEach(a=>a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(foco){const el=document.getElementById(foco);el&&el.focus()}
  conta();save();
 }
@@ -1203,7 +1210,7 @@ document.addEventListener('click',e=>{
  else if(a==='fechar'){S.fichas=S.fichas.filter(x=>x.id!==f.id);S.ativa=S.fichas[0].id;rota()}
  else if(a==='cmp'){S.cmp=!S.cmp;rota()}
  else if(a==='salvarIm'){const s=S.salvos.im;s.includes(id)?s.splice(s.indexOf(id),1):s.push(id);rota()}
- else if(a==='addLink'){const u=$('#l-url').value.trim();if(!/^https?:\/\//.test(u)){toast('Cole um endereço que comece com http:// ou https://');return}S.salvos.links.push({url:u,nota:$('#l-nota').value.trim(),quando:quando()});save();$('#l-url').value='';$('#l-nota').value='';toast('Link guardado nos Salvos')}
+ else if(a==='addLink'){const u=$('#l-url').value.trim();if(!/^https?:\/\//.test(u)){toast('Cole um endereço que comece com http:// ou https://');return}S.salvos.links.push({url:u,nota:$('#l-nota').value.trim(),quando:quando()});save();$('#l-url').value='';$('#l-nota').value='';toast('Link guardado em Minha lista');if(location.hash==='#salvos')rota()}
  else if(a==='rmLink'){S.salvos.links.splice(+b.dataset.i,1);rota()}
  else if(a==='abrirSim'){S.open[id]=true;rota();$('#simh')?.focus?.()}
  else if(a==='fecharSim'){S.open[id]=false;rota()}
@@ -1227,6 +1234,7 @@ document.addEventListener('click',e=>{
  else if(a==='apagarTudo'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para confirmar';return}S=S0();try{localStorage.removeItem(KEY)}catch{}rota();toast('Tudo apagado deste navegador')}
 });
 const num=v=>v===''?'':isNaN(+String(v).replace(',','.'))?v:+String(v).replace(',','.');
+document.addEventListener('toggle',e=>{if(e.target.matches?.('details.mais'))S.maisF=e.target.open},true);
 document.addEventListener('input',e=>{
  const t=e.target,d=t.dataset,v=t.type==='checkbox'?t.checked:t.value;
  if(d.f){ficha()[d.f]=v;reRes()}

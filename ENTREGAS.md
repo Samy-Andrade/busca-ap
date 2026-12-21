@@ -317,3 +317,47 @@ Também conferido: sem NaN ou undefined nas telas, sem estouro lateral em 1280 p
 **Ainda é demonstração:**
 - os anúncios, a amostra de preços anunciados e o trajeto até a estação;
 - a posição dos anúncios no mapa, que fica perto da estação informada e não num endereço.
+
+## Revisão de UX · etapa 1: navegação e página inicial · 21/12/2026
+
+Começa a revisão pedida: nenhuma funcionalidade nova entrou e nenhuma foi removida. Só mudou onde cada coisa fica.
+
+**Arquitetura de navegação**
+
+| Menu principal | Leva a | Subnavegação |
+|---|---|---|
+| Apartamentos | página inicial e imóveis | abas do imóvel (sem mudança) |
+| Regiões | mapa de distritos | Mapa · Todos os distritos |
+| Meu plano | Chegar lá | — |
+| Minha lista (n) | Salvos | Salvos · Comparar · Visitas |
+
+- O menu principal caiu de 11 para 4 itens.
+- O rodapé ganhou "Mais", com Aprender os termos, Empresas e Dados de SP, e "Para a equipe", com Fontes e Entregas.
+- Todos os endereços antigos continuam funcionando.
+- A faixa de aviso foi encurtada para uma linha.
+
+**Página inicial**
+- **Topo:** uma pergunta só, "Quanto você precisaria ganhar para morar aqui?". Tem um botão principal, que abre o exemplo pronto, e um link para o exemplo com dado faltando.
+- **Busca:** um seletor de modalidade com 4 opções e um campo de texto.
+- **Em "Mais filtros e buscas salvas", fechado por padrão:** quartos, valor máximo, metrô, as fichas de busca, duplicar, comparar buscas e o nome da busca. O resumo mostra quantos filtros estão ativos.
+- **Guardar link de outro site:** passou para Minha lista › Salvos, junto da lista de links.
+
+**Números da página inicial, pelo contador do próprio protótipo**
+
+| | Antes | Agora |
+|---|---|---|
+| Itens no menu principal | 11 | 4 |
+| Campos visíveis | 3 | 1 |
+| Escolhas visíveis | 3 | 0 |
+| Ações visíveis | 29 | 24 |
+
+Das 24 ações que sobraram, 18 são os botões Abrir e Salvar dos 9 cards. Esse é o próximo passo, a prioridade 3: simplificar os cards.
+
+**Conferido:**
+- 32 de 32 testes passam.
+- 16 rotas sem NaN ou undefined.
+- Menu e subnavegação marcam a página atual.
+- Sem estouro lateral em 1280 px.
+- Os recursos anteriores continuam acessíveis.
+
+**Ainda não validado:** a experiência com pessoas e os 359 itens do escopo.

@@ -451,3 +451,37 @@ O levantamento percorreu 18 telas e mediu a altura, os títulos, os avisos, as t
 - Fontes e Entregas continuam com os códigos.
 - Sem sobras de pontuação onde os códigos saíram.
 - Sem erros no console e sem estouro lateral em 1280 px.
+
+## Revisão de UX · etapa 5: identidade visual · 21/12/2026
+
+**Decisão:** a identidade foi aplicada no próprio protótipo. Com isso cai a regra do escopo "wireframe cinza". As demais regras continuam valendo: teclado, foco visível, teste em 1280 e 1440 px e separação de dados.
+
+**Base:** o sistema já iniciado no site em Next.js (busca-apartamento, `site/src/app/globals.css`), para os dois projetos falarem a mesma língua visual.
+- **Cores.** Branco e cinzas quentes (#F6F6F7, #ECEBEF, #E5E5E9). Uma única família ameixa (#6E4A61, #8E657E, #F1E5ED, #F8F2F6), usada só para ação e seleção: botão principal, link, item atual do menu, aba e opção escolhidas, foco e alfinetes do mapa. Nunca é usada para veredito. O mapa de segurança e as comparações continuam em cinzas neutros.
+- **Tipo.** Inter, com system-ui como reserva. Títulos com peso 700 e espaçamento levemente fechado.
+- **Forma.** Botões e abas em pílula. Painéis com raio de 14 px e sombra leve. Campos com borda de 1,5 px. Avisos com faixa lateral em vez de tracejado.
+- **Marca.** Ícone de casa num quadrado ameixa ao lado de "Busca AP".
+- **Página inicial.** O topo ganhou, à direita, a prévia real do exemplo a1: aluguel e encargos de R$ 2.450, com renda de referência de R$ 7.000. Ela mostra o produto em uso no primeiro olhar e é um link para a simulação.
+- **Tema escuro.** A mesma ideia à noite, com fundo #17151A e ameixa clara #D7B3CA, ativado pelo tema do aparelho.
+
+**Contraste medido**
+
+| Par | Claro | Escuro |
+|---|---|---|
+| Texto principal | 14,4:1 | 15,3:1 |
+| Texto secundário | 5,0 a 5,5:1 | 6,8:1 |
+| Link ameixa | 7,5:1 | 8,8:1 |
+| Botão principal | 7,5:1 | 9,6:1 |
+| Seleção | 12,7:1 | 11,2:1 |
+| Foco | 4,5:1 | 7,5:1 |
+| Borda de campo | 3,5:1 | 3,8:1 |
+
+O foco dos campos de texto virou um contorno ameixa de 2 px, porque o anel claro inicial ficava fraco demais.
+
+**Conferido:**
+- 32 de 32 testes passam.
+- Sem estouro lateral em 1280 e em 700 px.
+- Foco visível navegando com Tab.
+- Sem erros de código no console.
+
+O carregamento da fonte é bloqueado no visualizador local. Nesse caso a página usa a fonte do sistema.

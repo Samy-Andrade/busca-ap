@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Busca AP · Protótipo</title>
-<meta name="claude:search" content="Protótipo navegável em wireframe cinza de um buscador de apartamentos. A pessoa explora anúncios de demonstração para comprar, comprar na planta ou alugar, abre um imóvel e vê quanto precisaria ganhar por mês, quanto gastaria por mês e quanto precisaria ter guardado. Inclui simulador reverso de renda, comparação de preço com imóveis equivalentes, roteiro de visita, checklist de documentos, orçamento até a mudança e comparação lado a lado.">
+<meta name="claude:search" content="Protótipo navegável de um buscador de apartamentos, em branco e cinzas quentes com detalhes em ameixa. A pessoa explora anúncios de demonstração para comprar, comprar na planta ou alugar, abre um imóvel e vê quanto precisaria ganhar por mês, quanto gastaria por mês e quanto precisaria ter guardado. Inclui simulador reverso de renda, comparação de preço com imóveis equivalentes, roteiro de visita, checklist de documentos, orçamento até a mudança e comparação lado a lado.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eeeeee,#181818);--pn:light-dark(#ffffff,#242424);--ink:light-dark(#1c1c1c,#ececec);--mu:light-dark(#585858,#a9a9a9);--ln:light-dark(#c9c9c9,#3e3e3e);--ph:light-dark(#d9d9d9,#343434);--st:light-dark(#2a2a2a,#e4e4e4);--sti:light-dark(#ffffff,#161616);--c1:light-dark(#b4b4b4,#5c5c5c);--c2:light-dark(#dedede,#3b3b3b);--soft:light-dark(#f5f5f5,#1f1f1f)}
+:root{color-scheme:light dark;--bg:light-dark(#F6F6F7,#17151A);--pn:light-dark(#FFFFFF,#211E25);--ink:light-dark(#24232A,#EDEBF0);--mu:light-dark(#65636C,#A9A5B1);--ln:light-dark(#E5E5E9,#37333D);--lns:light-dark(#C9C7CF,#4C4753);--field:light-dark(#8A8792,#7D7886);--ph:light-dark(#ECEBEF,#2B2730);--st:light-dark(#6E4A61,#D7B3CA);--sth:light-dark(#5C3C51,#E6C8DB);--sti:light-dark(#FFFFFF,#1E141B);--acc-mid:light-dark(#8E657E,#C29BB4);--acc-soft:light-dark(#F1E5ED,#3B2B36);--acc-softer:light-dark(#F8F2F6,#2A2029);--c1:light-dark(#A9A5B1,#6A6572);--c2:light-dark(#DAD7DF,#403C46);--soft:light-dark(#F0EFF2,#1C1A20);--sh1:0 1px 2px rgba(36,35,42,.05),0 2px 8px rgba(36,35,42,.04);--focus:0 0 0 2px var(--pn),0 0 0 4px var(--acc-mid)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1{font-size:clamp(28px,3vw,40px);line-height:1.08;margin:0 0 10px}
 h2{font-size:22px;line-height:1.2;margin:0 0 10px}
@@ -87,13 +89,54 @@ details.mais{margin-top:10px}details.mais>div{display:grid;gap:14px}
 pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;font-size:14px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* ---------- identidade: neutros quentes, ameixa só para ação e seleção, nunca para veredito ---------- */
+a{color:var(--st);text-underline-offset:3px}a:hover{color:var(--sth)}
+h1,h2{letter-spacing:-.02em;font-weight:700}h1{text-wrap:balance}h3{font-weight:600}
+header{background:color-mix(in srgb,var(--pn) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px)}
+header .wrap{min-height:68px;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.01em}.logo:hover{color:var(--ink)}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--st);color:var(--sti);display:grid;place-items:center}
+header nav a{border-radius:999px;padding:9px 16px;font-weight:500;font-size:15px;color:var(--mu)}header nav a:hover{background:var(--soft);color:var(--ink)}
+header nav a[aria-current=page]{background:var(--acc-soft);color:var(--ink);font-weight:600}
+.demo{background:var(--soft);color:var(--mu);border-bottom:1px solid var(--ln);font-size:13px}.demo b{color:var(--ink)}.demo a{color:var(--mu)}
+.pn{border-radius:14px;border-color:var(--ln);box-shadow:var(--sh1);padding:20px}
+details{border-radius:14px;border-color:var(--ln)}
+button,.btn{border-radius:999px;border:1.5px solid var(--lns);font-weight:600;font-size:15px;padding:9px 18px;transition:background .15s,border-color .15s,color .15s}
+button:hover,.btn:hover{border-color:var(--acc-mid);background:var(--acc-softer);color:var(--ink)}
+.pri,button.pri,.btn.pri{background:var(--st);border-color:var(--st);color:var(--sti)}.pri:hover,button.pri:hover,.btn.pri:hover{background:var(--sth);border-color:var(--sth);color:var(--sti)}
+.lnk,button.lnk{border:0;background:none;padding:0;min-height:0;color:var(--st);font-weight:500}.lnk:hover{background:none;color:var(--sth)}
+:focus-visible{outline:2px solid var(--acc-mid);outline-offset:2px}button:focus-visible,.btn:focus-visible{outline:none;box-shadow:var(--focus)}
+input,select,textarea{border:1.5px solid var(--field);border-radius:8px}input:hover,select:hover,textarea:hover{border-color:var(--mu)}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc-mid);outline-offset:1px;border-color:var(--acc-mid)}
+input[type=checkbox],input[type=radio]{accent-color:var(--st)}
+label{color:var(--mu);font-weight:500}
+.tag{border-radius:999px;border-color:var(--ln);background:var(--soft)}.tag.f{background:var(--acc-soft);color:var(--ink);border-color:var(--acc-soft)}
+.tabs [role=tab][aria-selected=true],.seg button[aria-pressed=true],.tabs .btn.pri{background:var(--acc-soft);color:var(--ink);border-color:var(--acc-mid)}
+.seg{border:1.5px solid var(--lns);border-radius:999px;background:var(--pn)}.seg button{border:0;border-right:1px solid var(--ln);border-radius:0;font-weight:500}.seg button[aria-pressed=true]{font-weight:600}
+.hero{background:var(--pn);padding:clamp(24px,4vw,44px)}.hero-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+.previa{display:grid;gap:6px;padding:22px;border-radius:14px;background:var(--acc-softer);border:1px solid var(--acc-soft);color:var(--ink);text-decoration:none;transition:border-color .15s}.previa:hover{border-color:var(--acc-mid);color:var(--ink)}.pv-t{font-size:17px}.pv-r{display:grid;margin-top:10px;padding-top:12px;border-top:1px solid var(--acc-soft)}.pv-r b{font-size:34px;letter-spacing:-.02em;line-height:1.1}.hero h1{font-size:clamp(32px,3.4vw,44px);line-height:1.08}
+.ph{background:linear-gradient(135deg,var(--ph),var(--soft));border-radius:10px}
+.card{transition:box-shadow .2s,border-color .2s}.card:hover{border-color:var(--lns);box-shadow:0 2px 4px rgba(36,35,42,.05),0 12px 28px rgba(36,35,42,.09)}
+.card:focus-within{outline:2px solid var(--acc-mid);outline-offset:2px}
+.price{font-weight:700;letter-spacing:-.01em}.renda b{color:var(--ink)}
+.sim-hero{border:1px solid var(--acc-soft);background:var(--acc-softer);box-shadow:none}
+.resposta{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:20px}
+.big-v{font-weight:700;letter-spacing:-.02em;font-size:clamp(32px,3vw,40px)}
+.blk{border:1px solid var(--ln);border-radius:14px;background:var(--pn)}.blk .v{font-weight:700;letter-spacing:-.01em}
+.warn{border:1px solid var(--lns);border-left:4px solid var(--mu);border-radius:8px;background:var(--pn)}
+.bar{border-radius:999px;border-color:var(--ln)}
+.s1{background:var(--acc-mid)}.s2{background:var(--c1)}
+th{color:var(--mu)}th,td{border-bottom-color:var(--ln)}
+footer{background:var(--pn);margin-top:24px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <a class="skip" href="#app">Pular para o conteúdo</a>
 <header><div class="wrap">
-<a class="logo" href="#explorar">Busca AP</a>
+<a class="logo" href="#explorar"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></i>Busca AP</a>
 <nav aria-label="Principal">
 <a href="#explorar" data-g="explorar">Apartamentos</a><a href="#regioes" data-g="regioes">Regiões</a><a href="#chegar" data-g="plano">Meu plano</a><a href="#salvos" data-g="lista" id="nav-lista">Minha lista</a>
 </nav></div></header>
@@ -432,9 +475,11 @@ function filtra(f){
 }
 function vExplorar(){
  const f=ficha(),res=filtra(f),nf=[f.quartos!=='0',!!f.max,!!f.metro].filter(Boolean).length,varias=S.fichas.length>1;
- return `<section class="pn hero"><h1>Quanto você precisaria ganhar para morar aqui?</h1>
+ const ex=byId('a1'),er=calc(ex,prem('a1'));
+ return `<section class="pn hero"><div class="hero-in"><div><h1>Quanto você precisaria ganhar para morar aqui?</h1>
  <p class="mu">Escolha um apartamento e veja a renda mensal necessária, com todos os custos. Sem cadastro e sem pedir sua renda.</p>
- <div class="row" style="margin-top:14px"><a class="btn pri" href="#simular-a1">Ver um exemplo pronto</a><a class="sm" href="#simular-a2">ou um exemplo com dado faltando</a></div></section>
+ <div class="row" style="margin-top:14px"><a class="btn pri" href="#simular-a1">Ver um exemplo pronto</a><a class="sm" href="#simular-a2">ou um exemplo com dado faltando</a></div></div>
+ <a class="previa" href="#simular-a1" aria-label="Exemplo: ${esc(ex.titulo)}, renda de referência ${R(er.rendaLiq)} por mês"><span class="sm mu">Exemplo · ${MODO[ex.modo]} em ${esc(ex.bairro)}</span><b class="pv-t">${esc(ex.titulo)}</b><span class="sm">${R(ex.custos.aluguel.v)} de aluguel + condomínio e IPTU = <b>${R(er.sub)}</b> por mês</span><span class="pv-r"><span class="sm mu">Renda de referência</span><b>${R(er.rendaLiq)}</b><span class="sm mu">líquidos por mês, com a moradia em 35% da renda</span></span></a></div></section>
  <form class="busca" id="ff" onsubmit="return false" aria-label="Buscar apartamentos">
   <div class="seg" role="group" aria-label="O que você procura">${[['comprar','Comprar pronto'],['obra','Em construção'],['aluguel','Alugar'],['todos','Todos']].map(([k,t])=>`<button type="button" data-a="modo" data-v="${k}" aria-pressed="${f.modo===k}">${t}</button>`).join('')}</div>
   <label>Bairro, estação ou texto<input id="f-q" data-f="q" value="${esc(f.q)}" placeholder="Ex.: Santana"></label>

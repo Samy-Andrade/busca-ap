@@ -1,0 +1,3412 @@
+{
+ "fonte": "Prefeitura de São Paulo, Secretaria Municipal da Fazenda: Dados das Transações Imobiliárias com recolhimento de ITBI",
+ "url": "https://prefeitura.sp.gov.br/web/fazenda/w/acesso_a_informacao/31501",
+ "arquivo": "GUIAS DE ITBI PAGAS (26112026).xlsx",
+ "meses": "guias pagas de jan a out/2026",
+ "baixado": "2026-12-21",
+ "filtro": "Natureza 1 (compra e venda), uso IPTU 020 (apartamento em condomínio), 100% transmitido, data da transação a partir de jan/2025, área construída ≥ 15 m², R$/m² entre 1.000 e 60.000",
+ "condicao": "Valor declarado pelo contribuinte. Área construída do IPTU inclui a parte das áreas comuns, então o R$/m² fica abaixo do calculado pela área privativa dos anúncios. Agrupado por setor fiscal do IPTU (3 primeiros dígitos do SQL), não por distrito municipal; os nomes de bairro são os mais citados no cadastro dentro do setor. Exclui ITBI pago por parcelamento incentivado (PPI).",
+ "minimo": 20,
+ "contagem": {
+  "linhas": 195294,
+  "compraVenda": 177188,
+  "apto": 57923,
+  "validos": 54165,
+  "foraDaFaixa": 955,
+  "dataAntiga": 54,
+  "parcial": 2739,
+  "semArea": 10
+ },
+ "cidade": {
+  "n": 54165,
+  "mediana": 5098,
+  "p25": 3765,
+  "p75": 6866
+ },
+ "mensal": [
+  {
+   "mes": 1,
+   "n": 4087,
+   "mediana": 5079
+  },
+  {
+   "mes": 2,
+   "n": 4235,
+   "mediana": 5036
+  },
+  {
+   "mes": 3,
+   "n": 5765,
+   "mediana": 5007
+  },
+  {
+   "mes": 4,
+   "n": 5186,
+   "mediana": 5054
+  },
+  {
+   "mes": 5,
+   "n": 5540,
+   "mediana": 5109
+  },
+  {
+   "mes": 6,
+   "n": 5798,
+   "mediana": 5056
+  },
+  {
+   "mes": 7,
+   "n": 6301,
+   "mediana": 5075
+  },
+  {
+   "mes": 8,
+   "n": 5963,
+   "mediana": 5113
+  },
+  {
+   "mes": 9,
+   "n": 5441,
+   "mediana": 5266
+  },
+  {
+   "mes": 10,
+   "n": 5849,
+   "mediana": 5181
+  }
+ ],
+ "setoresAbaixoDoMinimo": 36,
+ "setores": [
+  {
+   "nome": "085",
+   "n": 1239,
+   "mediana": 7734,
+   "p25": 6124,
+   "p75": 9218,
+   "areaMediana": 121,
+   "valorMediano": 835000,
+   "pctFinanciado": 44,
+   "anoMediano": 2016,
+   "bairros": [
+    "BROOKLIN",
+    "BROOKLIN PAULISTA",
+    "IBIRAPUERA"
+   ],
+   "semNome": 847
+  },
+  {
+   "nome": "010",
+   "n": 1205,
+   "mediana": 7254,
+   "p25": 5743,
+   "p75": 9221,
+   "areaMediana": 86,
+   "valorMediano": 543000,
+   "pctFinanciado": 32,
+   "anoMediano": 1978,
+   "bairros": [
+    "CERQUEIRA CESAR",
+    "CONSOLACAO",
+    "BELA VISTA"
+   ],
+   "semNome": 798
+  },
+  {
+   "nome": "041",
+   "n": 1198,
+   "mediana": 8673,
+   "p25": 6870,
+   "p75": 10901,
+   "areaMediana": 119,
+   "valorMediano": 919039,
+   "pctFinanciado": 33,
+   "anoMediano": 2001,
+   "bairros": [
+    "INDIANOPOLIS",
+    "MOEMA",
+    "SETOR RESIDENCIAL"
+   ],
+   "semNome": 678
+  },
+  {
+   "nome": "007",
+   "n": 1108,
+   "mediana": 6197,
+   "p25": 5000,
+   "p75": 7462,
+   "areaMediana": 61,
+   "valorMediano": 350000,
+   "pctFinanciado": 39,
+   "anoMediano": 1975,
+   "bairros": [
+    "SANTA CECILIA",
+    "VILA BUARQUE",
+    "CONSOLACAO"
+   ],
+   "semNome": 788
+  },
+  {
+   "nome": "171",
+   "n": 943,
+   "mediana": 3858,
+   "p25": 2829,
+   "p75": 4979,
+   "areaMediana": 163,
+   "valorMediano": 580000,
+   "pctFinanciado": 50,
+   "anoMediano": 2010,
+   "bairros": [
+    "VILA ANDRADE",
+    "VL ANDRADE",
+    "MORUMBI"
+   ],
+   "semNome": 540
+  },
+  {
+   "nome": "299",
+   "n": 937,
+   "mediana": 8861,
+   "p25": 7045,
+   "p75": 10922,
+   "areaMediana": 100,
+   "valorMediano": 710000,
+   "pctFinanciado": 30,
+   "anoMediano": 2016,
+   "bairros": [
+    "VILA OLIMPIA",
+    "SETOR RESIDENCIAL",
+    "VL OLIMPIA"
+   ],
+   "semNome": 491
+  },
+  {
+   "nome": "021",
+   "n": 875,
+   "mediana": 7275,
+   "p25": 5706,
+   "p75": 8966,
+   "areaMediana": 106,
+   "valorMediano": 659962,
+   "pctFinanciado": 30,
+   "anoMediano": 2016,
+   "bairros": [
+    "PERDIZES",
+    "HOME",
+    "BARRA FUNDA"
+   ],
+   "semNome": 619
+  },
+  {
+   "nome": "086",
+   "n": 852,
+   "mediana": 6985,
+   "p25": 5325,
+   "p75": 8577,
+   "areaMediana": 126,
+   "valorMediano": 810000,
+   "pctFinanciado": 30,
+   "anoMediano": 2012,
+   "bairros": [
+    "CAMPO BELO",
+    "IBIRAPUERA",
+    "LANDING HOME"
+   ],
+   "semNome": 520
+  },
+  {
+   "nome": "047",
+   "n": 838,
+   "mediana": 5150,
+   "p25": 4348,
+   "p75": 6250,
+   "areaMediana": 112,
+   "valorMediano": 537500,
+   "pctFinanciado": 41,
+   "anoMediano": 2004,
+   "bairros": [
+    "SAUDE",
+    "JABAQUARA",
+    "VILA GUARANI"
+   ],
+   "semNome": 501
+  },
+  {
+   "nome": "020",
+   "n": 831,
+   "mediana": 5672,
+   "p25": 4722,
+   "p75": 6955,
+   "areaMediana": 116,
+   "valorMediano": 692500,
+   "pctFinanciado": 37,
+   "anoMediano": 1981,
+   "bairros": [
+    "SANTA CECILIA",
+    "STA CECILIA",
+    "HIGIENOPOLIS"
+   ],
+   "semNome": 488
+  },
+  {
+   "nome": "009",
+   "n": 830,
+   "mediana": 6752,
+   "p25": 5411,
+   "p75": 8655,
+   "areaMediana": 111,
+   "valorMediano": 725000,
+   "pctFinanciado": 34,
+   "anoMediano": 1973,
+   "bairros": [
+    "BELA VISTA",
+    "JARDIM PAULISTA",
+    "JD PAULISTA"
+   ],
+   "semNome": 463
+  },
+  {
+   "nome": "042",
+   "n": 819,
+   "mediana": 6862,
+   "p25": 5624,
+   "p75": 8306,
+   "areaMediana": 114,
+   "valorMediano": 700000,
+   "pctFinanciado": 36,
+   "anoMediano": 2012,
+   "bairros": [
+    "SAUDE",
+    "VILA CLEMENTINO",
+    "VILA MARIANA"
+   ],
+   "semNome": 555
+  },
+  {
+   "nome": "013",
+   "n": 802,
+   "mediana": 8628,
+   "p25": 6925,
+   "p75": 11046,
+   "areaMediana": 119,
+   "valorMediano": 885900,
+   "pctFinanciado": 29,
+   "anoMediano": 2006,
+   "bairros": [
+    "PINHEIROS",
+    "JD AMERICA",
+    "CERQUEIRA CESAR"
+   ],
+   "semNome": 480
+  },
+  {
+   "nome": "087",
+   "n": 739,
+   "mediana": 6250,
+   "p25": 5133,
+   "p75": 7356,
+   "areaMediana": 122,
+   "valorMediano": 678000,
+   "pctFinanciado": 48,
+   "anoMediano": 2013,
+   "bairros": [
+    "SANTO AMARO",
+    "STO AMARO",
+    "E DP COND RES FLORESCE"
+   ],
+   "semNome": 524
+  },
+  {
+   "nome": "062",
+   "n": 728,
+   "mediana": 5006,
+   "p25": 3975,
+   "p75": 6249,
+   "areaMediana": 117,
+   "valorMediano": 560500,
+   "pctFinanciado": 41,
+   "anoMediano": 2017,
+   "bairros": [
+    "TATUAPE",
+    "RES FASCINO",
+    "UNIVERSO TATUAPE"
+   ],
+   "semNome": 552
+  },
+  {
+   "nome": "037",
+   "n": 714,
+   "mediana": 7813,
+   "p25": 6069,
+   "p75": 9676,
+   "areaMediana": 105,
+   "valorMediano": 680000,
+   "pctFinanciado": 30,
+   "anoMediano": 2013,
+   "bairros": [
+    "VILA MARIANA",
+    "VL MARIANA",
+    "B"
+   ],
+   "semNome": 482
+  },
+  {
+   "nome": "089",
+   "n": 697,
+   "mediana": 4365,
+   "p25": 3407,
+   "p75": 5569,
+   "areaMediana": 121,
+   "valorMediano": 500000,
+   "pctFinanciado": 51,
+   "anoMediano": 2001,
+   "bairros": [
+    "VILA MASCOTE",
+    "JABAQUARA",
+    "VL STA CATARINA"
+   ],
+   "semNome": 379
+  },
+  {
+   "nome": "012",
+   "n": 692,
+   "mediana": 6668,
+   "p25": 5513,
+   "p75": 8218,
+   "areaMediana": 113,
+   "valorMediano": 650000,
+   "pctFinanciado": 35,
+   "anoMediano": 2004,
+   "bairros": [
+    "PERDIZES",
+    "THE COLLECTION",
+    "SUMARE"
+   ],
+   "semNome": 355
+  },
+  {
+   "nome": "169",
+   "n": 677,
+   "mediana": 4040,
+   "p25": 3262,
+   "p75": 4818,
+   "areaMediana": 88,
+   "valorMediano": 350000,
+   "pctFinanciado": 61,
+   "anoMediano": 2014,
+   "bairros": [
+    "VL ANDRADE",
+    "VILA ANDRADE",
+    "PRQ DAS ORQUIDEAS"
+   ],
+   "semNome": 396
+  },
+  {
+   "nome": "006",
+   "n": 652,
+   "mediana": 5553,
+   "p25": 4421,
+   "p75": 7015,
+   "areaMediana": 61,
+   "valorMediano": 340000,
+   "pctFinanciado": 43,
+   "anoMediano": 1969,
+   "bairros": [
+    "BELA VISTA",
+    "CONSOLACAO",
+    "CENTRO"
+   ],
+   "semNome": 372
+  },
+  {
+   "nome": "090",
+   "n": 644,
+   "mediana": 4512,
+   "p25": 3746,
+   "p75": 5659,
+   "areaMediana": 127,
+   "valorMediano": 530268,
+   "pctFinanciado": 46,
+   "anoMediano": 2009,
+   "bairros": [
+    "SANTO AMARO",
+    "JARDIM PRUDENCIA",
+    "CAMPO GRANDE"
+   ],
+   "semNome": 363
+  },
+  {
+   "nome": "078",
+   "n": 631,
+   "mediana": 3933,
+   "p25": 3409,
+   "p75": 5015,
+   "areaMediana": 93,
+   "valorMediano": 353000,
+   "pctFinanciado": 47,
+   "anoMediano": 2015,
+   "bairros": [
+    "PIRITUBA",
+    "PQ SAO DOMINGOS",
+    "JARDIM IRIS"
+   ],
+   "semNome": 475
+  },
+  {
+   "nome": "071",
+   "n": 610,
+   "mediana": 3889,
+   "p25": 3125,
+   "p75": 4477,
+   "areaMediana": 101,
+   "valorMediano": 350000,
+   "pctFinanciado": 53,
+   "anoMediano": 1999,
+   "bairros": [
+    "MANDAQUI",
+    "SANTANA",
+    "LAUZANE PAULISTA"
+   ],
+   "semNome": 326
+  },
+  {
+   "nome": "054",
+   "n": 598,
+   "mediana": 5085,
+   "p25": 4048,
+   "p75": 6625,
+   "areaMediana": 160,
+   "valorMediano": 745000,
+   "pctFinanciado": 30,
+   "anoMediano": 2007,
+   "bairros": [
+    "TATUAPE",
+    "C H PRQ CARRAO",
+    "COND MAXHAUS AF"
+   ],
+   "semNome": 382
+  },
+  {
+   "nome": "038",
+   "n": 570,
+   "mediana": 6913,
+   "p25": 5546,
+   "p75": 8605,
+   "areaMediana": 93,
+   "valorMediano": 557571,
+   "pctFinanciado": 38,
+   "anoMediano": 2011,
+   "bairros": [
+    "ACLIMACAO",
+    "VILA MARIANA",
+    "PARAISO"
+   ],
+   "semNome": 344
+  },
+  {
+   "nome": "022",
+   "n": 556,
+   "mediana": 6720,
+   "p25": 5679,
+   "p75": 7954,
+   "areaMediana": 130,
+   "valorMediano": 760000,
+   "pctFinanciado": 42,
+   "anoMediano": 2006,
+   "bairros": [
+    "PERDIZES",
+    "VILA POMPEIA",
+    "POMPEIA"
+   ],
+   "semNome": 333
+  },
+  {
+   "nome": "016",
+   "n": 553,
+   "mediana": 9474,
+   "p25": 7600,
+   "p75": 12600,
+   "areaMediana": 132,
+   "valorMediano": 1200000,
+   "pctFinanciado": 30,
+   "anoMediano": 1983,
+   "bairros": [
+    "ITAIM BIBI",
+    "JD PAULISTA",
+    "ITAIM"
+   ],
+   "semNome": 284
+  },
+  {
+   "nome": "072",
+   "n": 543,
+   "mediana": 4567,
+   "p25": 3609,
+   "p75": 5696,
+   "areaMediana": 146,
+   "valorMediano": 625000,
+   "pctFinanciado": 41,
+   "anoMediano": 2002,
+   "bairros": [
+    "SANTANA",
+    "SANTA TEREZINHA",
+    "CHORA MENINO"
+   ],
+   "semNome": 334
+  },
+  {
+   "nome": "101",
+   "n": 534,
+   "mediana": 4501,
+   "p25": 3572,
+   "p75": 5787,
+   "areaMediana": 114,
+   "valorMediano": 470000,
+   "pctFinanciado": 46,
+   "anoMediano": 2008,
+   "bairros": [
+    "BUTANTA",
+    "B",
+    "A"
+   ],
+   "semNome": 362
+  },
+  {
+   "nome": "014",
+   "n": 531,
+   "mediana": 9959,
+   "p25": 7932,
+   "p75": 13337,
+   "areaMediana": 182,
+   "valorMediano": 1650000,
+   "pctFinanciado": 22,
+   "anoMediano": 1974,
+   "bairros": [
+    "JARDIM PAULISTA",
+    "CERQUEIRA CESAR",
+    "JD PAULISTA"
+   ],
+   "semNome": 308
+  },
+  {
+   "nome": "082",
+   "n": 519,
+   "mediana": 5164,
+   "p25": 4155,
+   "p75": 6301,
+   "areaMediana": 96,
+   "valorMediano": 420000,
+   "pctFinanciado": 37,
+   "anoMediano": 2014,
+   "bairros": [
+    "JAGUARE",
+    "BUTANTA",
+    "VISTA ARB MISTRAL RES"
+   ],
+   "semNome": 379
+  },
+  {
+   "nome": "081",
+   "n": 517,
+   "mediana": 7482,
+   "p25": 6250,
+   "p75": 8905,
+   "areaMediana": 122,
+   "valorMediano": 840000,
+   "pctFinanciado": 34,
+   "anoMediano": 2000,
+   "bairros": [
+    "VL MADALENA",
+    "VILA MADALENA",
+    "PINHEIROS"
+   ],
+   "semNome": 276
+  },
+  {
+   "nome": "170",
+   "n": 513,
+   "mediana": 3542,
+   "p25": 2806,
+   "p75": 4201,
+   "areaMediana": 142,
+   "valorMediano": 450000,
+   "pctFinanciado": 49,
+   "anoMediano": 2008,
+   "bairros": [
+    "MORUMBI",
+    "VILA ANDRADE",
+    "VL ANDRADE"
+   ],
+   "semNome": 302
+  },
+  {
+   "nome": "036",
+   "n": 508,
+   "mediana": 7708,
+   "p25": 6091,
+   "p75": 10742,
+   "areaMediana": 149,
+   "valorMediano": 1100000,
+   "pctFinanciado": 32,
+   "anoMediano": 1984,
+   "bairros": [
+    "PARAISO",
+    "VL MARIANA",
+    "VILA MARIANA"
+   ],
+   "semNome": 289
+  },
+  {
+   "nome": "058",
+   "n": 479,
+   "mediana": 4948,
+   "p25": 3976,
+   "p75": 5663,
+   "areaMediana": 86,
+   "valorMediano": 350000,
+   "pctFinanciado": 41,
+   "anoMediano": 2024,
+   "bairros": [
+    "VL MATILDE",
+    "VILA MATILDE",
+    "VILA GUILHERMINA"
+   ],
+   "semNome": 413
+  },
+  {
+   "nome": "043",
+   "n": 471,
+   "mediana": 5872,
+   "p25": 4859,
+   "p75": 6755,
+   "areaMediana": 117,
+   "valorMediano": 662760,
+   "pctFinanciado": 42,
+   "anoMediano": 2022,
+   "bairros": [
+    "IPIRANGA",
+    "SETOR/SUBCOND A",
+    "SETOR/SUBCOND B"
+   ],
+   "semNome": 358
+  },
+  {
+   "nome": "033",
+   "n": 456,
+   "mediana": 5120,
+   "p25": 4188,
+   "p75": 6215,
+   "areaMediana": 83,
+   "valorMediano": 407500,
+   "pctFinanciado": 43,
+   "anoMediano": 1983,
+   "bairros": [
+    "ACLIMACAO",
+    "LIBERDADE",
+    "CAMBUCI"
+   ],
+   "semNome": 186
+  },
+  {
+   "nome": "088",
+   "n": 455,
+   "mediana": 5676,
+   "p25": 4466,
+   "p75": 7157,
+   "areaMediana": 148,
+   "valorMediano": 800000,
+   "pctFinanciado": 36,
+   "anoMediano": 2010,
+   "bairros": [
+    "SANTO AMARO",
+    "STO AMARO",
+    "COND LUME ALTO DA"
+   ],
+   "semNome": 323
+  },
+  {
+   "nome": "157",
+   "n": 453,
+   "mediana": 3100,
+   "p25": 2548,
+   "p75": 3683,
+   "areaMediana": 85,
+   "valorMediano": 268000,
+   "pctFinanciado": 60,
+   "anoMediano": 2006,
+   "bairros": [
+    "JD CELESTE",
+    "SAUDE",
+    "JD.SANTA EMILIA SAUDE"
+   ],
+   "semNome": 283
+  },
+  {
+   "nome": "051",
+   "n": 425,
+   "mediana": 4000,
+   "p25": 3495,
+   "p75": 4808,
+   "areaMediana": 92,
+   "valorMediano": 344001,
+   "pctFinanciado": 55,
+   "anoMediano": 2014,
+   "bairros": [
+    "VL PRUDENTE",
+    "VILA PRUDENTE",
+    "VILA BELA"
+   ],
+   "semNome": 298
+  },
+  {
+   "nome": "046",
+   "n": 424,
+   "mediana": 5407,
+   "p25": 4378,
+   "p75": 6437,
+   "areaMediana": 115,
+   "valorMediano": 531000,
+   "pctFinanciado": 49,
+   "anoMediano": 2011,
+   "bairros": [
+    "SAUDE",
+    "VILA GUMERCINDO",
+    "VL GUMERCINDO"
+   ],
+   "semNome": 275
+  },
+  {
+   "nome": "045",
+   "n": 412,
+   "mediana": 6232,
+   "p25": 5092,
+   "p75": 7702,
+   "areaMediana": 127,
+   "valorMediano": 762500,
+   "pctFinanciado": 39,
+   "anoMediano": 1990,
+   "bairros": [
+    "INDIANOPOLIS",
+    "MIRANDOPOLIS",
+    "MOEMA"
+   ],
+   "semNome": 216
+  },
+  {
+   "nome": "098",
+   "n": 410,
+   "mediana": 6320,
+   "p25": 5601,
+   "p75": 7231,
+   "areaMediana": 125,
+   "valorMediano": 795000,
+   "pctFinanciado": 51,
+   "anoMediano": 2019,
+   "bairros": [
+    "CD PODIUM V LEOPOLDINA",
+    "VILA ANASTACIO",
+    "LAPA"
+   ],
+   "semNome": 326
+  },
+  {
+   "nome": "003",
+   "n": 407,
+   "mediana": 5022,
+   "p25": 4194,
+   "p75": 6210,
+   "areaMediana": 62,
+   "valorMediano": 319500,
+   "pctFinanciado": 35,
+   "anoMediano": 2020,
+   "bairros": [
+    "BRAS",
+    "CJ HAB BRAS III",
+    "CONDOMINIO ALAMEDA"
+   ],
+   "semNome": 312
+  },
+  {
+   "nome": "055",
+   "n": 405,
+   "mediana": 4587,
+   "p25": 3774,
+   "p75": 5735,
+   "areaMediana": 97,
+   "valorMediano": 400000,
+   "pctFinanciado": 33,
+   "anoMediano": 2016,
+   "bairros": [
+    "VL FORMOSA",
+    "VILA FORMOSA",
+    "VILA CARRAO"
+   ],
+   "semNome": 232
+  },
+  {
+   "nome": "049",
+   "n": 401,
+   "mediana": 4036,
+   "p25": 3272,
+   "p75": 4706,
+   "areaMediana": 102,
+   "valorMediano": 395000,
+   "pctFinanciado": 54,
+   "anoMediano": 2008,
+   "bairros": [
+    "SAUDE",
+    "VL DAS MERCES",
+    "VILA DAS MERCES"
+   ],
+   "semNome": 258
+  },
+  {
+   "nome": "068",
+   "n": 401,
+   "mediana": 4667,
+   "p25": 3790,
+   "p75": 5557,
+   "areaMediana": 104,
+   "valorMediano": 410000,
+   "pctFinanciado": 48,
+   "anoMediano": 2015,
+   "bairros": [
+    "VL GUILHERME",
+    "TUCURUVI",
+    "VL GUSTAVO"
+   ],
+   "semNome": 263
+  },
+  {
+   "nome": "056",
+   "n": 395,
+   "mediana": 4815,
+   "p25": 3931,
+   "p75": 6148,
+   "areaMediana": 109,
+   "valorMediano": 495000,
+   "pctFinanciado": 36,
+   "anoMediano": 2011,
+   "bairros": [
+    "TATUAPE",
+    "CHACARA CALIFORNIA",
+    "RESID ACTION LIFE"
+   ],
+   "semNome": 243
+  },
+  {
+   "nome": "067",
+   "n": 392,
+   "mediana": 4366,
+   "p25": 3522,
+   "p75": 5328,
+   "areaMediana": 77,
+   "valorMediano": 305000,
+   "pctFinanciado": 48,
+   "anoMediano": 2021,
+   "bairros": [
+    "TUCURUVI",
+    "JACANA",
+    "VILA MAZZEI"
+   ],
+   "semNome": 265
+  },
+  {
+   "nome": "005",
+   "n": 391,
+   "mediana": 5053,
+   "p25": 4152,
+   "p75": 6192,
+   "areaMediana": 46,
+   "valorMediano": 250000,
+   "pctFinanciado": 37,
+   "anoMediano": 2017,
+   "bairros": [
+    "LIBERDADE",
+    "BELA VISTA",
+    "IS LIBERDADE"
+   ],
+   "semNome": 281
+  },
+  {
+   "nome": "083",
+   "n": 388,
+   "mediana": 9176,
+   "p25": 7440,
+   "p75": 11230,
+   "areaMediana": 62,
+   "valorMediano": 524021,
+   "pctFinanciado": 21,
+   "anoMediano": 2022,
+   "bairros": [
+    "PINHEIROS",
+    "SETOR RESIDENCIAL",
+    "JD AMERICA"
+   ],
+   "semNome": 249
+  },
+  {
+   "nome": "070",
+   "n": 382,
+   "mediana": 3667,
+   "p25": 3072,
+   "p75": 4664,
+   "areaMediana": 112,
+   "valorMediano": 411250,
+   "pctFinanciado": 38,
+   "anoMediano": 1992,
+   "bairros": [
+    "AGUA FRIA",
+    "SANTANA",
+    "TUCURUVI"
+   ],
+   "semNome": 226
+  },
+  {
+   "nome": "069",
+   "n": 382,
+   "mediana": 4539,
+   "p25": 3686,
+   "p75": 5662,
+   "areaMediana": 91,
+   "valorMediano": 389000,
+   "pctFinanciado": 36,
+   "anoMediano": 2014,
+   "bairros": [
+    "SANTANA",
+    "TUCURUVI",
+    "JD SAO PAULO"
+   ],
+   "semNome": 226
+  },
+  {
+   "nome": "080",
+   "n": 377,
+   "mediana": 6404,
+   "p25": 5305,
+   "p75": 7583,
+   "areaMediana": 170,
+   "valorMediano": 1100000,
+   "pctFinanciado": 35,
+   "anoMediano": 2003,
+   "bairros": [
+    "LAPA",
+    "ALTO DA LAPA",
+    "COND. WELCONX"
+   ],
+   "semNome": 212
+  },
+  {
+   "nome": "039",
+   "n": 373,
+   "mediana": 6101,
+   "p25": 4944,
+   "p75": 7316,
+   "areaMediana": 137,
+   "valorMediano": 803477,
+   "pctFinanciado": 39,
+   "anoMediano": 2008,
+   "bairros": [
+    "VILA MARIANA",
+    "VL MARIANA",
+    "JARDIM DA GLORIA"
+   ],
+   "semNome": 218
+  },
+  {
+   "nome": "028",
+   "n": 368,
+   "mediana": 4703,
+   "p25": 3885,
+   "p75": 5501,
+   "areaMediana": 108,
+   "valorMediano": 400000,
+   "pctFinanciado": 38,
+   "anoMediano": 2014,
+   "bairros": [
+    "MOOCA",
+    "ALTO DA MOOCA",
+    "E DP"
+   ],
+   "semNome": 258
+  },
+  {
+   "nome": "116",
+   "n": 347,
+   "mediana": 4024,
+   "p25": 3229,
+   "p75": 4667,
+   "areaMediana": 85,
+   "valorMediano": 320000,
+   "pctFinanciado": 48,
+   "anoMediano": 2013,
+   "bairros": [
+    "VILA ANTONIETA",
+    "VILA CARRAO",
+    "VL FORMOSA"
+   ],
+   "semNome": 280
+  },
+  {
+   "nome": "008",
+   "n": 345,
+   "mediana": 4026,
+   "p25": 3474,
+   "p75": 5000,
+   "areaMediana": 70,
+   "valorMediano": 264000,
+   "pctFinanciado": 45,
+   "anoMediano": 1970,
+   "bairros": [
+    "CAMPOS ELISEOS",
+    "SANTA CECILIA",
+    "STA EFIGENIA"
+   ],
+   "semNome": 212
+  },
+  {
+   "nome": "159",
+   "n": 339,
+   "mediana": 3633,
+   "p25": 3055,
+   "p75": 4220,
+   "areaMediana": 114,
+   "valorMediano": 386000,
+   "pctFinanciado": 63,
+   "anoMediano": 2002,
+   "bairros": [
+    "BUTANTA",
+    "COND COSTA DO SOL",
+    "PQ DAS FLORES"
+   ],
+   "semNome": 244
+  },
+  {
+   "nome": "197",
+   "n": 338,
+   "mediana": 6216,
+   "p25": 5307,
+   "p75": 7313,
+   "areaMediana": 106,
+   "valorMediano": 617500,
+   "pctFinanciado": 40,
+   "anoMediano": 2015,
+   "bairros": [
+    "TERRAZZA MARINA",
+    "BARRA FUNDA",
+    "PERSONAL HOME DESIGN"
+   ],
+   "semNome": 236
+  },
+  {
+   "nome": "023",
+   "n": 337,
+   "mediana": 6667,
+   "p25": 5387,
+   "p75": 7721,
+   "areaMediana": 126,
+   "valorMediano": 773000,
+   "pctFinanciado": 29,
+   "anoMediano": 2011,
+   "bairros": [
+    "LAPA",
+    "VILA ROMANA",
+    "POMPEIA"
+   ],
+   "semNome": 249
+  },
+  {
+   "nome": "030",
+   "n": 329,
+   "mediana": 5634,
+   "p25": 4451,
+   "p75": 6721,
+   "areaMediana": 119,
+   "valorMediano": 686400,
+   "pctFinanciado": 32,
+   "anoMediano": 2015,
+   "bairros": [
+    "TATUAPE",
+    "PC SILVIO ROMERO",
+    "COND HELBOR BOULEVARD"
+   ],
+   "semNome": 226
+  },
+  {
+   "nome": "076",
+   "n": 328,
+   "mediana": 3598,
+   "p25": 2991,
+   "p75": 4494,
+   "areaMediana": 92,
+   "valorMediano": 325000,
+   "pctFinanciado": 50,
+   "anoMediano": 2010,
+   "bairros": [
+    "RESIDENCIAL SUPREME",
+    "CH DOS PASSAROS",
+    "VILA PRIMAVERA"
+   ],
+   "semNome": 191
+  },
+  {
+   "nome": "015",
+   "n": 325,
+   "mediana": 8379,
+   "p25": 6566,
+   "p75": 10243,
+   "areaMediana": 114,
+   "valorMediano": 800000,
+   "pctFinanciado": 40,
+   "anoMediano": 1991,
+   "bairros": [
+    "PINHEIROS",
+    "SUBCOND RESIDENCIAL",
+    "COND PRACA"
+   ],
+   "semNome": 185
+  },
+  {
+   "nome": "309",
+   "n": 316,
+   "mediana": 5474,
+   "p25": 4468,
+   "p75": 6723,
+   "areaMediana": 131,
+   "valorMediano": 673500,
+   "pctFinanciado": 46,
+   "anoMediano": 2005,
+   "bairros": [
+    "SAUDE",
+    "CHACARA INGLESA",
+    "BOSQUE DA SAUDE"
+   ],
+   "semNome": 149
+  },
+  {
+   "nome": "147",
+   "n": 314,
+   "mediana": 3492,
+   "p25": 2788,
+   "p75": 4908,
+   "areaMediana": 81,
+   "valorMediano": 270833,
+   "pctFinanciado": 65,
+   "anoMediano": 2012,
+   "bairros": [
+    "ITAQUERA",
+    "CD VERADAS DO CARMO",
+    "SPAZIO SAINT INACIO"
+   ],
+   "semNome": 193
+  },
+  {
+   "nome": "120",
+   "n": 309,
+   "mediana": 3859,
+   "p25": 3187,
+   "p75": 4620,
+   "areaMediana": 106,
+   "valorMediano": 340000,
+   "pctFinanciado": 55,
+   "anoMediano": 2005,
+   "bairros": [
+    "CIDADE ADEMAR",
+    "VL INGLESA",
+    "VILA SAO PAULO"
+   ],
+   "semNome": 212
+  },
+  {
+   "nome": "001",
+   "n": 309,
+   "mediana": 5872,
+   "p25": 4392,
+   "p75": 6781,
+   "areaMediana": 47,
+   "valorMediano": 275000,
+   "pctFinanciado": 32,
+   "anoMediano": 2018,
+   "bairros": [
+    "LUZ",
+    "CENTRO",
+    "SETIN DOWNTOWN"
+   ],
+   "semNome": 190
+  },
+  {
+   "nome": "052",
+   "n": 303,
+   "mediana": 4783,
+   "p25": 3704,
+   "p75": 6481,
+   "areaMediana": 123,
+   "valorMediano": 510000,
+   "pctFinanciado": 41,
+   "anoMediano": 2010,
+   "bairros": [
+    "ALTO DA MOOCA",
+    "MOOCA",
+    "VILA BERTIOGA"
+   ],
+   "semNome": 181
+  },
+  {
+   "nome": "160",
+   "n": 300,
+   "mediana": 3804,
+   "p25": 3125,
+   "p75": 4750,
+   "areaMediana": 133,
+   "valorMediano": 427500,
+   "pctFinanciado": 53,
+   "anoMediano": 2004,
+   "bairros": [
+    "BUTANTA",
+    "JD ESTHER YOLANDA",
+    "RESID ILHAS CANARIAS"
+   ],
+   "semNome": 184
+  },
+  {
+   "nome": "027",
+   "n": 294,
+   "mediana": 5160,
+   "p25": 4408,
+   "p75": 6074,
+   "areaMediana": 68,
+   "valorMediano": 350000,
+   "pctFinanciado": 36,
+   "anoMediano": 2017,
+   "bairros": [
+    "C H BRESSER II",
+    "MOOCA",
+    "BELENZINHO"
+   ],
+   "semNome": 232
+  },
+  {
+   "nome": "050",
+   "n": 294,
+   "mediana": 4204,
+   "p25": 3615,
+   "p75": 5000,
+   "areaMediana": 86,
+   "valorMediano": 340000,
+   "pctFinanciado": 51,
+   "anoMediano": 2010,
+   "bairros": [
+    "IPIRANGA",
+    "JD PATENTE",
+    "MOINHO VELHO"
+   ],
+   "semNome": 165
+  },
+  {
+   "nome": "118",
+   "n": 291,
+   "mediana": 4956,
+   "p25": 4118,
+   "p75": 5452,
+   "areaMediana": 108,
+   "valorMediano": 460000,
+   "pctFinanciado": 52,
+   "anoMediano": 2018,
+   "bairros": [
+    "JARDIM AVELINO",
+    "VL PRUDENTE",
+    "COND DO GRAND CLUB CON"
+   ],
+   "semNome": 231
+  },
+  {
+   "nome": "032",
+   "n": 282,
+   "mediana": 4760,
+   "p25": 3654,
+   "p75": 6288,
+   "areaMediana": 140,
+   "valorMediano": 626000,
+   "pctFinanciado": 35,
+   "anoMediano": 2009,
+   "bairros": [
+    "MOOCA",
+    "ALTO DA MOOCA",
+    "PARQUE DA MOOCA"
+   ],
+   "semNome": 195
+  },
+  {
+   "nome": "040",
+   "n": 275,
+   "mediana": 4969,
+   "p25": 4040,
+   "p75": 6280,
+   "areaMediana": 117,
+   "valorMediano": 535000,
+   "pctFinanciado": 48,
+   "anoMediano": 2001,
+   "bairros": [
+    "IPIRANGA",
+    "CAMBUCI",
+    "VILA MONUMENTO"
+   ],
+   "semNome": 181
+  },
+  {
+   "nome": "301",
+   "n": 274,
+   "mediana": 4302,
+   "p25": 3115,
+   "p75": 6276,
+   "areaMediana": 185,
+   "valorMediano": 780000,
+   "pctFinanciado": 42,
+   "anoMediano": 2007,
+   "bairros": [
+    "VILA ANDRADE",
+    "SANTO AMARO",
+    "VL ANDRADE"
+   ],
+   "semNome": 196
+  },
+  {
+   "nome": "029",
+   "n": 274,
+   "mediana": 5462,
+   "p25": 4369,
+   "p75": 6331,
+   "areaMediana": 121,
+   "valorMediano": 628942,
+   "pctFinanciado": 26,
+   "anoMediano": 2020,
+   "bairros": [
+    "BELENZINHO",
+    "CONDOMINIO JK",
+    "BELEM"
+   ],
+   "semNome": 216
+  },
+  {
+   "nome": "035",
+   "n": 260,
+   "mediana": 4727,
+   "p25": 3842,
+   "p75": 5645,
+   "areaMediana": 99,
+   "valorMediano": 401500,
+   "pctFinanciado": 52,
+   "anoMediano": 2010,
+   "bairros": [
+    "CAMBUCI",
+    "VILA MONUMENTO",
+    "IPIRANGA"
+   ],
+   "semNome": 160
+  },
+  {
+   "nome": "073",
+   "n": 243,
+   "mediana": 4868,
+   "p25": 4118,
+   "p75": 6112,
+   "areaMediana": 98,
+   "valorMediano": 439000,
+   "pctFinanciado": 30,
+   "anoMediano": 1994,
+   "bairros": [
+    "SANTANA",
+    "COND PIAZZA",
+    "BUTANTA"
+   ],
+   "semNome": 147
+  },
+  {
+   "nome": "044",
+   "n": 238,
+   "mediana": 5000,
+   "p25": 4221,
+   "p75": 5703,
+   "areaMediana": 79,
+   "valorMediano": 382520,
+   "pctFinanciado": 40,
+   "anoMediano": 2022,
+   "bairros": [
+    "RESIDENCIAL UPSIDE",
+    "VILA PRUDENTE",
+    "VILA ZELINA"
+   ],
+   "semNome": 209
+  },
+  {
+   "nome": "004",
+   "n": 236,
+   "mediana": 4265,
+   "p25": 3666,
+   "p75": 4924,
+   "areaMediana": 90,
+   "valorMediano": 365893,
+   "pctFinanciado": 49,
+   "anoMediano": 2015,
+   "bairros": [
+    "CAMBUCI",
+    "COND NEW WAY",
+    "RES MULTY HOME MOOCA"
+   ],
+   "semNome": 115
+  },
+  {
+   "nome": "075",
+   "n": 236,
+   "mediana": 3741,
+   "p25": 3080,
+   "p75": 4668,
+   "areaMediana": 101,
+   "valorMediano": 334292,
+   "pctFinanciado": 45,
+   "anoMediano": 2003,
+   "bairros": [
+    "LIMAO",
+    "IMIRIM",
+    "CONDOMINIO TOP VISION"
+   ],
+   "semNome": 178
+  },
+  {
+   "nome": "114",
+   "n": 235,
+   "mediana": 3571,
+   "p25": 2982,
+   "p75": 4371,
+   "areaMediana": 81,
+   "valorMediano": 278000,
+   "pctFinanciado": 65,
+   "anoMediano": 2018,
+   "bairros": [
+    "ITAQUERA",
+    "RES PORTO SEGURO",
+    "COND STILE NUOVO"
+   ],
+   "semNome": 184
+  },
+  {
+   "nome": "057",
+   "n": 228,
+   "mediana": 4415,
+   "p25": 3630,
+   "p75": 5353,
+   "areaMediana": 83,
+   "valorMediano": 350000,
+   "pctFinanciado": 38,
+   "anoMediano": 2022,
+   "bairros": [
+    "TRADICAO VL MATILDE",
+    "VILA MATILDE",
+    "VILA ARICANDUVA"
+   ],
+   "semNome": 185
+  },
+  {
+   "nome": "119",
+   "n": 227,
+   "mediana": 3462,
+   "p25": 2838,
+   "p75": 4203,
+   "areaMediana": 79,
+   "valorMediano": 285000,
+   "pctFinanciado": 54,
+   "anoMediano": 2003,
+   "bairros": [
+    "IPIRANGA",
+    "JARDIM PATENTE",
+    "COND RESIDENCIAL"
+   ],
+   "semNome": 156
+  },
+  {
+   "nome": "162",
+   "n": 225,
+   "mediana": 4620,
+   "p25": 3396,
+   "p75": 5638,
+   "areaMediana": 90,
+   "valorMediano": 340000,
+   "pctFinanciado": 57,
+   "anoMediano": 2012,
+   "bairros": [
+    "SABARA",
+    "COND RESERVA DOS LAGOS",
+    "JD MARCEL"
+   ],
+   "semNome": 176
+  },
+  {
+   "nome": "091",
+   "n": 225,
+   "mediana": 3418,
+   "p25": 2893,
+   "p75": 4006,
+   "areaMediana": 100,
+   "valorMediano": 325000,
+   "pctFinanciado": 52,
+   "anoMediano": 1992,
+   "bairros": [
+    "JABAQUARA",
+    "CJ HAB JABAQUARA",
+    "VL CAMPESTRE"
+   ],
+   "semNome": 118
+  },
+  {
+   "nome": "183",
+   "n": 217,
+   "mediana": 3409,
+   "p25": 2598,
+   "p75": 4306,
+   "areaMediana": 95,
+   "valorMediano": 277000,
+   "pctFinanciado": 67,
+   "anoMediano": 2009,
+   "bairros": [
+    "HORTO DO YPE",
+    "PRQ RES",
+    "BRINK COND CLUBE"
+   ],
+   "semNome": 116
+  },
+  {
+   "nome": "019",
+   "n": 216,
+   "mediana": 4847,
+   "p25": 3723,
+   "p75": 5625,
+   "areaMediana": 86,
+   "valorMediano": 347500,
+   "pctFinanciado": 39,
+   "anoMediano": 2016,
+   "bairros": [
+    "BOM RETIRO",
+    "BARRA FUNDA",
+    "COND CENTRAL DA BARRA"
+   ],
+   "semNome": 105
+  },
+  {
+   "nome": "011",
+   "n": 211,
+   "mediana": 7725,
+   "p25": 6169,
+   "p75": 8948,
+   "areaMediana": 202,
+   "valorMediano": 1500000,
+   "pctFinanciado": 22,
+   "anoMediano": 1975,
+   "bairros": [
+    "HIGIENOPOLIS",
+    "PERDIZES",
+    "CONSOLACAO"
+   ],
+   "semNome": 103
+  },
+  {
+   "nome": "034",
+   "n": 201,
+   "mediana": 5072,
+   "p25": 3974,
+   "p75": 5968,
+   "areaMediana": 108,
+   "valorMediano": 483000,
+   "pctFinanciado": 44,
+   "anoMediano": 1985,
+   "bairros": [
+    "CAMBUCI",
+    "ACLIMACAO",
+    "B"
+   ],
+   "semNome": 104
+  },
+  {
+   "nome": "059",
+   "n": 200,
+   "mediana": 3729,
+   "p25": 3185,
+   "p75": 4286,
+   "areaMediana": 82,
+   "valorMediano": 297500,
+   "pctFinanciado": 38,
+   "anoMediano": 2018,
+   "bairros": [
+    "VILA ESPERANCA",
+    "VILA RE",
+    "PENHA"
+   ],
+   "semNome": 133
+  },
+  {
+   "nome": "310",
+   "n": 197,
+   "mediana": 4622,
+   "p25": 4018,
+   "p75": 5766,
+   "areaMediana": 119,
+   "valorMediano": 518000,
+   "pctFinanciado": 57,
+   "anoMediano": 2005,
+   "bairros": [
+    "VILA GUARANI",
+    "JABAQUARA",
+    "VL GUARANI"
+   ],
+   "semNome": 106
+  },
+  {
+   "nome": "104",
+   "n": 191,
+   "mediana": 3977,
+   "p25": 3371,
+   "p75": 4704,
+   "areaMediana": 111,
+   "valorMediano": 400000,
+   "pctFinanciado": 58,
+   "anoMediano": 2006,
+   "bairros": [
+    "FREGUESIA DO O",
+    "CD RES BELA VISTA",
+    "TIPO B"
+   ],
+   "semNome": 139
+  },
+  {
+   "nome": "107",
+   "n": 185,
+   "mediana": 3954,
+   "p25": 3286,
+   "p75": 4507,
+   "areaMediana": 88,
+   "valorMediano": 310000,
+   "pctFinanciado": 60,
+   "anoMediano": 2011,
+   "bairros": [
+    "ITABERABA",
+    "VILA AMELIA",
+    "C. BELLAGIO RES. CLUBE"
+   ],
+   "semNome": 120
+  },
+  {
+   "nome": "077",
+   "n": 184,
+   "mediana": 3862,
+   "p25": 3142,
+   "p75": 4710,
+   "areaMediana": 90,
+   "valorMediano": 332500,
+   "pctFinanciado": 46,
+   "anoMediano": 2010,
+   "bairros": [
+    "PIRITUBA",
+    "CJ RES MIRANTE LAPA",
+    "A"
+   ],
+   "semNome": 85
+  },
+  {
+   "nome": "064",
+   "n": 183,
+   "mediana": 4305,
+   "p25": 3385,
+   "p75": 5320,
+   "areaMediana": 93,
+   "valorMediano": 426657,
+   "pctFinanciado": 28,
+   "anoMediano": 2016,
+   "bairros": [
+    "VILA MARIA",
+    "VL MARIA",
+    "RESIDENCIAL"
+   ],
+   "semNome": 116
+  },
+  {
+   "nome": "099",
+   "n": 177,
+   "mediana": 4789,
+   "p25": 4210,
+   "p75": 5768,
+   "areaMediana": 71,
+   "valorMediano": 340000,
+   "pctFinanciado": 32,
+   "anoMediano": 2022,
+   "bairros": [
+    "LAPA",
+    "AS VIOLETAS",
+    "ARGARIDAS"
+   ],
+   "semNome": 164
+  },
+  {
+   "nome": "053",
+   "n": 177,
+   "mediana": 4573,
+   "p25": 3770,
+   "p75": 5222,
+   "areaMediana": 77,
+   "valorMediano": 340000,
+   "pctFinanciado": 37,
+   "anoMediano": 2020,
+   "bairros": [
+    "VILA FORMOSA",
+    "ALTO DA MOOCA",
+    "FANTASTIQUE COND CLUBE"
+   ],
+   "semNome": 120
+  },
+  {
+   "nome": "196",
+   "n": 176,
+   "mediana": 4479,
+   "p25": 3565,
+   "p75": 5112,
+   "areaMediana": 96,
+   "valorMediano": 400000,
+   "pctFinanciado": 28,
+   "anoMediano": 2013,
+   "bairros": [
+    "BELENZINHO",
+    "COND PROJ VIV CEL GARC",
+    "CONEXAO URBANA"
+   ],
+   "semNome": 104
+  },
+  {
+   "nome": "123",
+   "n": 175,
+   "mediana": 4015,
+   "p25": 3387,
+   "p75": 5481,
+   "areaMediana": 132,
+   "valorMediano": 585000,
+   "pctFinanciado": 49,
+   "anoMediano": 2002,
+   "bairros": [
+    "JARDIM LEONOR",
+    "SETOR RESIDENCIAL",
+    "VILA SONIA"
+   ],
+   "semNome": 98
+  },
+  {
+   "nome": "102",
+   "n": 171,
+   "mediana": 4771,
+   "p25": 3784,
+   "p75": 5548,
+   "areaMediana": 90,
+   "valorMediano": 350000,
+   "pctFinanciado": 39,
+   "anoMediano": 2020,
+   "bairros": [
+    "VILA PRUD - COND PLANO",
+    "COND RES PORTA DO SOL",
+    "VILA PRUDENTE"
+   ],
+   "semNome": 115
+  },
+  {
+   "nome": "300",
+   "n": 171,
+   "mediana": 4537,
+   "p25": 3247,
+   "p75": 6360,
+   "areaMediana": 324,
+   "valorMediano": 1203000,
+   "pctFinanciado": 27,
+   "anoMediano": 1998,
+   "bairros": [
+    "REAL PARQUE",
+    "MORUMBI",
+    "VILA MORUMBI"
+   ],
+   "semNome": 105
+  },
+  {
+   "nome": "186",
+   "n": 168,
+   "mediana": 2839,
+   "p25": 2470,
+   "p75": 3333,
+   "areaMediana": 72,
+   "valorMediano": 209092,
+   "pctFinanciado": 38,
+   "anoMediano": 2020,
+   "bairros": [
+    "CD SMILEY HOME RESORT",
+    "CHACARA BUSSOCABA",
+    "B"
+   ],
+   "semNome": 120
+  },
+  {
+   "nome": "024",
+   "n": 167,
+   "mediana": 5442,
+   "p25": 4619,
+   "p75": 7045,
+   "areaMediana": 129,
+   "valorMediano": 706000,
+   "pctFinanciado": 51,
+   "anoMediano": 2005,
+   "bairros": [
+    "LAPA",
+    "VILA IPOJUCA",
+    "ALTO DA LAPA"
+   ],
+   "semNome": 99
+  },
+  {
+   "nome": "097",
+   "n": 166,
+   "mediana": 6721,
+   "p25": 5794,
+   "p75": 7514,
+   "areaMediana": 148,
+   "valorMediano": 855000,
+   "pctFinanciado": 57,
+   "anoMediano": 2012,
+   "bairros": [
+    "VL LEOPOLDINA",
+    "VILA LEOPOLDINA",
+    "DEP BL D ED VERMONT"
+   ],
+   "semNome": 125
+  },
+  {
+   "nome": "031",
+   "n": 162,
+   "mediana": 5194,
+   "p25": 4087,
+   "p75": 6891,
+   "areaMediana": 102,
+   "valorMediano": 430000,
+   "pctFinanciado": 29,
+   "anoMediano": 2010,
+   "bairros": [
+    "MOOCA",
+    "BELENZINHO",
+    "SPAZIO VIVERE"
+   ],
+   "semNome": 104
+  },
+  {
+   "nome": "112",
+   "n": 160,
+   "mediana": 3577,
+   "p25": 2809,
+   "p75": 4270,
+   "areaMediana": 79,
+   "valorMediano": 282500,
+   "pctFinanciado": 48,
+   "anoMediano": 2021,
+   "bairros": [
+    "VILA CURUCA",
+    "SAO MIGUEL PAULISTA",
+    "S M PAULISTA"
+   ],
+   "semNome": 121
+  },
+  {
+   "nome": "143",
+   "n": 159,
+   "mediana": 3898,
+   "p25": 3350,
+   "p75": 4387,
+   "areaMediana": 54,
+   "valorMediano": 220000,
+   "pctFinanciado": 51,
+   "anoMediano": 1981,
+   "bairros": [
+    "ITAQUERA",
+    "C H PE M DE PAIVA",
+    "CJ PE MANOEL DE PAIVA"
+   ],
+   "semNome": 105
+  },
+  {
+   "nome": "305",
+   "n": 159,
+   "mediana": 3476,
+   "p25": 3014,
+   "p75": 3898,
+   "areaMediana": 89,
+   "valorMediano": 295000,
+   "pctFinanciado": 62,
+   "anoMediano": 2011,
+   "bairros": [
+    "SANTANA",
+    "VILA AMALIA",
+    "VL NOVA CACHOEIRINHA"
+   ],
+   "semNome": 123
+  },
+  {
+   "nome": "306",
+   "n": 156,
+   "mediana": 4140,
+   "p25": 3544,
+   "p75": 5356,
+   "areaMediana": 140,
+   "valorMediano": 525000,
+   "pctFinanciado": 46,
+   "anoMediano": 1999,
+   "bairros": [
+    "JARDINS DO CARANDAI",
+    "CONDOMINIO FIRENZE",
+    "JD. SAO BENTO"
+   ],
+   "semNome": 126
+  },
+  {
+   "nome": "117",
+   "n": 154,
+   "mediana": 3567,
+   "p25": 3049,
+   "p75": 4152,
+   "areaMediana": 92,
+   "valorMediano": 321000,
+   "pctFinanciado": 44,
+   "anoMediano": 2001,
+   "bairros": [
+    "VILA EMA",
+    "PRQ TOMAZ SARAIVA",
+    "VILA EMA BL B"
+   ],
+   "semNome": 93
+  },
+  {
+   "nome": "155",
+   "n": 153,
+   "mediana": 3510,
+   "p25": 2955,
+   "p75": 4176,
+   "areaMediana": 91,
+   "valorMediano": 305000,
+   "pctFinanciado": 67,
+   "anoMediano": 2011,
+   "bairros": [
+    "VILA INDUSTRIAL",
+    "VILA DIVINA PASTORA",
+    "VL TOLSTOI"
+   ],
+   "semNome": 101
+  },
+  {
+   "nome": "113",
+   "n": 152,
+   "mediana": 4155,
+   "p25": 3519,
+   "p75": 5171,
+   "areaMediana": 61,
+   "valorMediano": 272500,
+   "pctFinanciado": 54,
+   "anoMediano": 2022,
+   "bairros": [
+    "VILA GUILHERMINA",
+    "VL MATILDE",
+    "VILA MATILDE"
+   ],
+   "semNome": 111
+  },
+  {
+   "nome": "168",
+   "n": 152,
+   "mediana": 3088,
+   "p25": 2596,
+   "p75": 3977,
+   "areaMediana": 90,
+   "valorMediano": 300000,
+   "pctFinanciado": 59,
+   "anoMediano": 2006,
+   "bairros": [
+    "CAMPO LIMPO",
+    "VILA DAS BELEZAS",
+    "NEXT SKY"
+   ],
+   "semNome": 92
+  },
+  {
+   "nome": "304",
+   "n": 147,
+   "mediana": 4354,
+   "p25": 3901,
+   "p75": 5070,
+   "areaMediana": 92,
+   "valorMediano": 380000,
+   "pctFinanciado": 34,
+   "anoMediano": 2015,
+   "bairros": [
+    "VL GUILHERME",
+    "COND VIDA E ALEGRIA",
+    "VILA GUILHERME"
+   ],
+   "semNome": 104
+  },
+  {
+   "nome": "122",
+   "n": 143,
+   "mediana": 3216,
+   "p25": 2767,
+   "p75": 3734,
+   "areaMediana": 103,
+   "valorMediano": 305000,
+   "pctFinanciado": 71,
+   "anoMediano": 2014,
+   "bairros": [
+    "CAPELINHA",
+    "VILA MARACANA",
+    "VILA DAS BELEZAS"
+   ],
+   "semNome": 88
+  },
+  {
+   "nome": "151",
+   "n": 141,
+   "mediana": 3205,
+   "p25": 2583,
+   "p75": 3929,
+   "areaMediana": 77,
+   "valorMediano": 250000,
+   "pctFinanciado": 65,
+   "anoMediano": 2016,
+   "bairros": [
+    "ITAQUERA",
+    "PARQUE SAO LOURENCO",
+    "JD SANTA BARBARA"
+   ],
+   "semNome": 129
+  },
+  {
+   "nome": "100",
+   "n": 139,
+   "mediana": 5213,
+   "p25": 4210,
+   "p75": 6082,
+   "areaMediana": 110,
+   "valorMediano": 475000,
+   "pctFinanciado": 49,
+   "anoMediano": 2013,
+   "bairros": [
+    "VILA PRUDENTE",
+    "VL PRUDENTE",
+    "B"
+   ],
+   "semNome": 54
+  },
+  {
+   "nome": "093",
+   "n": 129,
+   "mediana": 4663,
+   "p25": 3933,
+   "p75": 5440,
+   "areaMediana": 86,
+   "valorMediano": 369600,
+   "pctFinanciado": 52,
+   "anoMediano": 2020,
+   "bairros": [
+    "VELEIROS",
+    "COND RES LAGOS DO SUL",
+    "SOCORRO"
+   ],
+   "semNome": 114
+  },
+  {
+   "nome": "230",
+   "n": 127,
+   "mediana": 3043,
+   "p25": 2348,
+   "p75": 3750,
+   "areaMediana": 56,
+   "valorMediano": 170000,
+   "pctFinanciado": 35,
+   "anoMediano": 1987,
+   "bairros": [
+    "CJ HAB JOSE BONIFACIO",
+    "RESIDENCIAL VAN GOGH",
+    "C. H. JOSE BONIFACIO"
+   ],
+   "semNome": 18
+  },
+  {
+   "nome": "079",
+   "n": 125,
+   "mediana": 3554,
+   "p25": 3173,
+   "p75": 4245,
+   "areaMediana": 117,
+   "valorMediano": 400000,
+   "pctFinanciado": 54,
+   "anoMediano": 2007,
+   "bairros": [
+    "BUTANTA",
+    "JD JAGUARE",
+    "JAGUARE"
+   ],
+   "semNome": 78
+  },
+  {
+   "nome": "060",
+   "n": 119,
+   "mediana": 3407,
+   "p25": 2851,
+   "p75": 4131,
+   "areaMediana": 90,
+   "valorMediano": 281848,
+   "pctFinanciado": 50,
+   "anoMediano": 1992,
+   "bairros": [
+    "CANGAIBA",
+    "CHAC CRUZEIRO DO SUL",
+    "PENHA"
+   ],
+   "semNome": 54
+  },
+  {
+   "nome": "048",
+   "n": 113,
+   "mediana": 3848,
+   "p25": 3007,
+   "p75": 4427,
+   "areaMediana": 101,
+   "valorMediano": 370000,
+   "pctFinanciado": 54,
+   "anoMediano": 1998,
+   "bairros": [
+    "SAUDE",
+    "AGUA FUNDA",
+    "VILA SANTO ESTEFANO"
+   ],
+   "semNome": 53
+  },
+  {
+   "nome": "061",
+   "n": 109,
+   "mediana": 3660,
+   "p25": 3066,
+   "p75": 4468,
+   "areaMediana": 85,
+   "valorMediano": 340000,
+   "pctFinanciado": 29,
+   "anoMediano": 2011,
+   "bairros": [
+    "PENHA DE FRANCA",
+    "PENHA",
+    "COND JARDINS DE LOUVRE"
+   ],
+   "semNome": 76
+  },
+  {
+   "nome": "110",
+   "n": 107,
+   "mediana": 3337,
+   "p25": 2677,
+   "p75": 4049,
+   "areaMediana": 90,
+   "valorMediano": 270000,
+   "pctFinanciado": 50,
+   "anoMediano": 2008,
+   "bairros": [
+    "ERMELINO MATARAZZO",
+    "JD PENHA",
+    "RES PLANO E PENHA"
+   ],
+   "semNome": 62
+  },
+  {
+   "nome": "066",
+   "n": 107,
+   "mediana": 4217,
+   "p25": 3431,
+   "p75": 4965,
+   "areaMediana": 68,
+   "valorMediano": 290000,
+   "pctFinanciado": 56,
+   "anoMediano": 2016,
+   "bairros": [
+    "CJ HABT FERNAO DIAS",
+    "PLENO JACANA LOTE A",
+    "TUCURUVI"
+   ],
+   "semNome": 75
+  },
+  {
+   "nome": "214",
+   "n": 105,
+   "mediana": 3363,
+   "p25": 2604,
+   "p75": 4141,
+   "areaMediana": 68,
+   "valorMediano": 250000,
+   "pctFinanciado": 58,
+   "anoMediano": 2014,
+   "bairros": [
+    "CITY JARAGUA",
+    "FELICIDADE",
+    "JARAGUA"
+   ],
+   "semNome": 74
+  },
+  {
+   "nome": "063",
+   "n": 104,
+   "mediana": 3757,
+   "p25": 3287,
+   "p75": 4236,
+   "areaMediana": 85,
+   "valorMediano": 309000,
+   "pctFinanciado": 57,
+   "anoMediano": 2006,
+   "bairros": [
+    "RESIDENCIAL RAVENNA",
+    "PQ NOVO MUNDO",
+    "CD ATUA VL MARIA"
+   ],
+   "semNome": 53
+  },
+  {
+   "nome": "017",
+   "n": 103,
+   "mediana": 4000,
+   "p25": 3448,
+   "p75": 5079,
+   "areaMediana": 99,
+   "valorMediano": 400000,
+   "pctFinanciado": 9,
+   "anoMediano": 2013,
+   "bairros": [
+    "COND LIVING ELEGANCE",
+    "CONDOMINIO COLORE",
+    "PARI"
+   ],
+   "semNome": 58
+  },
+  {
+   "nome": "121",
+   "n": 101,
+   "mediana": 3732,
+   "p25": 2917,
+   "p75": 4280,
+   "areaMediana": 91,
+   "valorMediano": 315000,
+   "pctFinanciado": 53,
+   "anoMediano": 2008,
+   "bairros": [
+    "ECO VITTA SABARA",
+    "PEDREIRA",
+    "VILA EMIR"
+   ],
+   "semNome": 62
+  },
+  {
+   "nome": "111",
+   "n": 100,
+   "mediana": 3483,
+   "p25": 2973,
+   "p75": 3871,
+   "areaMediana": 88,
+   "valorMediano": 286000,
+   "pctFinanciado": 49,
+   "anoMediano": 2013,
+   "bairros": [
+    "VL PARANAGUA",
+    "VL MONTE SANTO",
+    "RES ALTOS DO MATARAZZO"
+   ],
+   "semNome": 54
+  },
+  {
+   "nome": "139",
+   "n": 98,
+   "mediana": 2976,
+   "p25": 2390,
+   "p75": 3481,
+   "areaMediana": 63,
+   "valorMediano": 220000,
+   "pctFinanciado": 63,
+   "anoMediano": 2022,
+   "bairros": [
+    "SAO MIGUEL PAULISTA",
+    "VL NOVA CURUCA",
+    "SAO MIGUEL PTA"
+   ],
+   "semNome": 51
+  },
+  {
+   "nome": "130",
+   "n": 97,
+   "mediana": 3617,
+   "p25": 2978,
+   "p75": 4125,
+   "areaMediana": 64,
+   "valorMediano": 254000,
+   "pctFinanciado": 58,
+   "anoMediano": 2003,
+   "bairros": [
+    "VILA SILVIA",
+    "VL SILVIA",
+    "CANGAIBA"
+   ],
+   "semNome": 58
+  },
+  {
+   "nome": "166",
+   "n": 96,
+   "mediana": 3385,
+   "p25": 2877,
+   "p75": 4351,
+   "areaMediana": 78,
+   "valorMediano": 277500,
+   "pctFinanciado": 63,
+   "anoMediano": 2008,
+   "bairros": [
+    "CAPELINHA",
+    "JD STA GERMANIA",
+    "TUPAROQUERA"
+   ],
+   "semNome": 65
+  },
+  {
+   "nome": "142",
+   "n": 94,
+   "mediana": 3818,
+   "p25": 3049,
+   "p75": 4474,
+   "areaMediana": 56,
+   "valorMediano": 247000,
+   "pctFinanciado": 44,
+   "anoMediano": 2022,
+   "bairros": [
+    "CIDADE A E CARVALHO",
+    "JD S NICOLAU",
+    "CJ HAB DAS PEROLAS"
+   ],
+   "semNome": 63
+  },
+  {
+   "nome": "115",
+   "n": 93,
+   "mediana": 2883,
+   "p25": 2295,
+   "p75": 4044,
+   "areaMediana": 54,
+   "valorMediano": 157000,
+   "pctFinanciado": 48,
+   "anoMediano": 2022,
+   "bairros": [
+    "VILA LOURDES",
+    "GUAIANAZES",
+    "GUAIANAZES RES AVILAS"
+   ],
+   "semNome": 61
+  },
+  {
+   "nome": "124",
+   "n": 92,
+   "mediana": 3581,
+   "p25": 2928,
+   "p75": 4235,
+   "areaMediana": 75,
+   "valorMediano": 270000,
+   "pctFinanciado": 57,
+   "anoMediano": 2019,
+   "bairros": [
+    "COND TERRA BRASILIS",
+    "VL CLARICE",
+    "VILA JARAGUA"
+   ],
+   "semNome": 85
+  },
+  {
+   "nome": "165",
+   "n": 92,
+   "mediana": 4015,
+   "p25": 3264,
+   "p75": 4771,
+   "areaMediana": 66,
+   "valorMediano": 274950,
+   "pctFinanciado": 74,
+   "anoMediano": 1993,
+   "bairros": [
+    "TUPAROQUERA",
+    "CID FIM DE SEMANA",
+    "JARDIM REGINA"
+   ],
+   "semNome": 55
+  },
+  {
+   "nome": "026",
+   "n": 92,
+   "mediana": 4788,
+   "p25": 3794,
+   "p75": 5553,
+   "areaMediana": 77,
+   "valorMediano": 330000,
+   "pctFinanciado": 39,
+   "anoMediano": 2016,
+   "bairros": [
+    "CD. ALIVE HOME",
+    "BRAS",
+    "BELENZINHO"
+   ],
+   "semNome": 40
+  },
+  {
+   "nome": "138",
+   "n": 91,
+   "mediana": 3219,
+   "p25": 2734,
+   "p75": 3638,
+   "areaMediana": 73,
+   "valorMediano": 235000,
+   "pctFinanciado": 52,
+   "anoMediano": 2018,
+   "bairros": [
+    "PARADA XV DE NOVEMBRO",
+    "VL XV DE NOVEMBRO",
+    "CJ HAB SP LESTE C/G"
+   ],
+   "semNome": 61
+  },
+  {
+   "nome": "185",
+   "n": 90,
+   "mediana": 4809,
+   "p25": 3380,
+   "p75": 5728,
+   "areaMediana": 160,
+   "valorMediano": 877500,
+   "pctFinanciado": 57,
+   "anoMediano": 2014,
+   "bairros": [
+    "E DP ED PAU-BRASIL",
+    "E DP ED PEROBA",
+    "E DP ED CEDRO"
+   ],
+   "semNome": 68
+  },
+  {
+   "nome": "018",
+   "n": 90,
+   "mediana": 3224,
+   "p25": 2463,
+   "p75": 4571,
+   "areaMediana": 112,
+   "valorMediano": 382500,
+   "pctFinanciado": 30,
+   "anoMediano": 1970,
+   "bairros": [
+    "BOM RETIRO",
+    "BOM RETIRO-TORRE II",
+    "BOM RETIRO-TORRE I"
+   ],
+   "semNome": 45
+  },
+  {
+   "nome": "065",
+   "n": 89,
+   "mediana": 4444,
+   "p25": 3495,
+   "p75": 5195,
+   "areaMediana": 95,
+   "valorMediano": 380000,
+   "pctFinanciado": 36,
+   "anoMediano": 2013,
+   "bairros": [
+    "VILA MARIA",
+    "ALTA VISTA VL MARIA",
+    "VL MARIA"
+   ],
+   "semNome": 54
+  },
+  {
+   "nome": "156",
+   "n": 88,
+   "mediana": 3168,
+   "p25": 2635,
+   "p75": 4440,
+   "areaMediana": 101,
+   "valorMediano": 300000,
+   "pctFinanciado": 53,
+   "anoMediano": 1997,
+   "bairros": [
+    "RESID PQ CIDADE DE SP",
+    "VILA PRUDENTE",
+    "VL PRUDENTE"
+   ],
+   "semNome": 24
+  },
+  {
+   "nome": "173",
+   "n": 87,
+   "mediana": 2810,
+   "p25": 2476,
+   "p75": 3403,
+   "areaMediana": 116,
+   "valorMediano": 320000,
+   "pctFinanciado": 57,
+   "anoMediano": 2001,
+   "bairros": [
+    "SITIO DOS UBIRAJARAS",
+    "VILA CASTELO",
+    "VL CASTELO"
+   ],
+   "semNome": 69
+  },
+  {
+   "nome": "144",
+   "n": 86,
+   "mediana": 3067,
+   "p25": 2572,
+   "p75": 3846,
+   "areaMediana": 91,
+   "valorMediano": 270000,
+   "pctFinanciado": 63,
+   "anoMediano": 2013,
+   "bairros": [
+    "VL CARMOZINA",
+    "RES SAN TEODORO",
+    "VILA CARMOSINA"
+   ],
+   "semNome": 62
+  },
+  {
+   "nome": "074",
+   "n": 83,
+   "mediana": 4839,
+   "p25": 4238,
+   "p75": 5520,
+   "areaMediana": 93,
+   "valorMediano": 410000,
+   "pctFinanciado": 54,
+   "anoMediano": 2012,
+   "bairros": [
+    "BAIRRO DO LIMAO",
+    "RESIDENCI VILLA VERDI",
+    "CJ HAB LIDIANE I"
+   ],
+   "semNome": 61
+  },
+  {
+   "nome": "002",
+   "n": 79,
+   "mediana": 4071,
+   "p25": 3476,
+   "p75": 4798,
+   "areaMediana": 86,
+   "valorMediano": 300000,
+   "pctFinanciado": 15,
+   "anoMediano": 2013,
+   "bairros": [
+    "BRAS",
+    "LUZ",
+    "CENTRO"
+   ],
+   "semNome": 40
+  },
+  {
+   "nome": "234",
+   "n": 78,
+   "mediana": 2738,
+   "p25": 2163,
+   "p75": 4394,
+   "areaMediana": 72,
+   "valorMediano": 258000,
+   "pctFinanciado": 72,
+   "anoMediano": 2015,
+   "bairros": [
+    "VL CARMOZINA",
+    "CD RES SAINT AGOSTINI",
+    "COLONIA"
+   ],
+   "semNome": 55
+  },
+  {
+   "nome": "303",
+   "n": 76,
+   "mediana": 3831,
+   "p25": 3367,
+   "p75": 4545,
+   "areaMediana": 84,
+   "valorMediano": 335000,
+   "pctFinanciado": 51,
+   "anoMediano": 2022,
+   "bairros": [
+    "VL FORMOSA",
+    "CD PORTO SEGURO BL A",
+    "VILA EMA"
+   ],
+   "semNome": 62
+  },
+  {
+   "nome": "201",
+   "n": 75,
+   "mediana": 2809,
+   "p25": 2445,
+   "p75": 3299,
+   "areaMediana": 81,
+   "valorMediano": 255000,
+   "pctFinanciado": 51,
+   "anoMediano": 2011,
+   "bairros": [
+    "RESID COLINA AMARALINA",
+    "C H JD EDUCANDARIO",
+    "CD VISTA AMARALINA II"
+   ],
+   "semNome": 47
+  },
+  {
+   "nome": "307",
+   "n": 75,
+   "mediana": 3032,
+   "p25": 2713,
+   "p75": 3451,
+   "areaMediana": 96,
+   "valorMediano": 290000,
+   "pctFinanciado": 55,
+   "anoMediano": 1999,
+   "bairros": [
+    "JD MONTE ALEGRE",
+    "CJ RES ALAMEDA POETAS",
+    "FREGUESIA DO O"
+   ],
+   "semNome": 46
+  },
+  {
+   "nome": "095",
+   "n": 72,
+   "mediana": 3849,
+   "p25": 3213,
+   "p75": 4416,
+   "areaMediana": 89,
+   "valorMediano": 353739,
+   "pctFinanciado": 39,
+   "anoMediano": 1983,
+   "bairros": [
+    "CJ RES PQ DOS PASSAROS",
+    "JABACAGUERA",
+    "VL FRIBURGO"
+   ],
+   "semNome": 33
+  },
+  {
+   "nome": "125",
+   "n": 67,
+   "mediana": 3846,
+   "p25": 3187,
+   "p75": 4416,
+   "areaMediana": 91,
+   "valorMediano": 310000,
+   "pctFinanciado": 55,
+   "anoMediano": 2017,
+   "bairros": [
+    "PIRITUBA",
+    "COND RESID",
+    "JD CID PIRITUBA"
+   ],
+   "semNome": 27
+  },
+  {
+   "nome": "150",
+   "n": 66,
+   "mediana": 3244,
+   "p25": 2753,
+   "p75": 3618,
+   "areaMediana": 82,
+   "valorMediano": 260000,
+   "pctFinanciado": 50,
+   "anoMediano": 2012,
+   "bairros": [
+    "JD NOVE DE JULHO",
+    "JARDIM COLONIAL",
+    "CJ RESID PQUE DO CARMO"
+   ],
+   "semNome": 36
+  },
+  {
+   "nome": "184",
+   "n": 66,
+   "mediana": 2406,
+   "p25": 2216,
+   "p75": 3029,
+   "areaMediana": 103,
+   "valorMediano": 260000,
+   "pctFinanciado": 61,
+   "anoMediano": 2011,
+   "bairros": [
+    "JD ALVORADA",
+    "JD MACEDONIA",
+    "JARDIM AMALIA"
+   ],
+   "semNome": 58
+  },
+  {
+   "nome": "177",
+   "n": 64,
+   "mediana": 4593,
+   "p25": 3646,
+   "p75": 5000,
+   "areaMediana": 72,
+   "valorMediano": 310000,
+   "pctFinanciado": 69,
+   "anoMediano": 1991,
+   "bairros": [
+    "RIO BONITO",
+    "JORDANOPOLIS",
+    "JD SUSANA"
+   ],
+   "semNome": 15
+  },
+  {
+   "nome": "172",
+   "n": 59,
+   "mediana": 2982,
+   "p25": 2702,
+   "p75": 3706,
+   "areaMediana": 88,
+   "valorMediano": 280000,
+   "pctFinanciado": 61,
+   "anoMediano": 1996,
+   "bairros": [
+    "JD MIRIAM",
+    "TIPO II BLOCO B",
+    "TIPO I BLOCO A"
+   ],
+   "semNome": 26
+  },
+  {
+   "nome": "094",
+   "n": 59,
+   "mediana": 4000,
+   "p25": 3737,
+   "p75": 4526,
+   "areaMediana": 95,
+   "valorMediano": 370000,
+   "pctFinanciado": 56,
+   "anoMediano": 2009,
+   "bairros": [
+    "GUARAPIRANGA",
+    "CAPELA DO SOCORRO",
+    "GUARAPIRANGA BOSQUE"
+   ],
+   "semNome": 44
+  },
+  {
+   "nome": "239",
+   "n": 56,
+   "mediana": 2971,
+   "p25": 2624,
+   "p75": 4545,
+   "areaMediana": 51,
+   "valorMediano": 168500,
+   "pctFinanciado": 61,
+   "anoMediano": 2022,
+   "bairros": [
+    "B",
+    "A"
+   ],
+   "semNome": 43
+  },
+  {
+   "nome": "131",
+   "n": 55,
+   "mediana": 2903,
+   "p25": 2589,
+   "p75": 3385,
+   "areaMediana": 81,
+   "valorMediano": 230000,
+   "pctFinanciado": 62,
+   "anoMediano": 2013,
+   "bairros": [
+    "SAO MIGUEL PTA",
+    "RES PLAZA DE CARMONA",
+    "RES PLANOEERMELINO"
+   ],
+   "semNome": 40
+  },
+  {
+   "nome": "096",
+   "n": 55,
+   "mediana": 8424,
+   "p25": 6650,
+   "p75": 10616,
+   "areaMediana": 247,
+   "valorMediano": 1930000,
+   "pctFinanciado": 16,
+   "anoMediano": 1979,
+   "bairros": [
+    "ALTO DE PINHEIROS",
+    "LAPA",
+    "E DEP BL B ED MARGAUX"
+   ],
+   "semNome": 20
+  },
+  {
+   "nome": "233",
+   "n": 54,
+   "mediana": 3507,
+   "p25": 2778,
+   "p75": 5235,
+   "areaMediana": 50,
+   "valorMediano": 235000,
+   "pctFinanciado": 61,
+   "anoMediano": 2022,
+   "bairros": [],
+   "semNome": 54
+  },
+  {
+   "nome": "103",
+   "n": 50,
+   "mediana": 2808,
+   "p25": 2438,
+   "p75": 4417,
+   "areaMediana": 74,
+   "valorMediano": 250500,
+   "pctFinanciado": 38,
+   "anoMediano": 2019,
+   "bairros": [
+    "COND RES FLORIDA",
+    "COND. RES. FLORIDA"
+   ],
+   "semNome": 41
+  },
+  {
+   "nome": "154",
+   "n": 49,
+   "mediana": 3261,
+   "p25": 2222,
+   "p75": 3913,
+   "areaMediana": 46,
+   "valorMediano": 165000,
+   "pctFinanciado": 27,
+   "anoMediano": 1986,
+   "bairros": [
+    "COND AMARAND II",
+    "RESL ADOLFO CELI",
+    "COND ARAROBA IV"
+   ],
+   "semNome": 38
+  },
+  {
+   "nome": "188",
+   "n": 49,
+   "mediana": 2955,
+   "p25": 2655,
+   "p75": 3182,
+   "areaMediana": 88,
+   "valorMediano": 245000,
+   "pctFinanciado": 53,
+   "anoMediano": 2015,
+   "bairros": [
+    "JARAGUA"
+   ],
+   "semNome": 48
+  },
+  {
+   "nome": "199",
+   "n": 49,
+   "mediana": 3953,
+   "p25": 3125,
+   "p75": 4682,
+   "areaMediana": 110,
+   "valorMediano": 360000,
+   "pctFinanciado": 47,
+   "anoMediano": 2015,
+   "bairros": [
+    "JD BELAURA",
+    "COND REAL PARK JAGUARA",
+    "VILA DOS REMEDIOS"
+   ],
+   "semNome": 30
+  },
+  {
+   "nome": "127",
+   "n": 48,
+   "mediana": 3808,
+   "p25": 3348,
+   "p75": 4419,
+   "areaMediana": 65,
+   "valorMediano": 242500,
+   "pctFinanciado": 65,
+   "anoMediano": 1990,
+   "bairros": [
+    "SITIO PEDRA BRANCA",
+    "TUCURUVI",
+    "COHAB JD ANTARTICA"
+   ],
+   "semNome": 10
+  },
+  {
+   "nome": "232",
+   "n": 47,
+   "mediana": 3187,
+   "p25": 2833,
+   "p75": 3556,
+   "areaMediana": 90,
+   "valorMediano": 275000,
+   "pctFinanciado": 68,
+   "anoMediano": 2019,
+   "bairros": [
+    "MIRANTE DE ITAQUERA"
+   ],
+   "semNome": 43
+  },
+  {
+   "nome": "105",
+   "n": 46,
+   "mediana": 4544,
+   "p25": 3242,
+   "p75": 5589,
+   "areaMediana": 137,
+   "valorMediano": 680000,
+   "pctFinanciado": 52,
+   "anoMediano": 2012,
+   "bairros": [
+    "PIRITUBA",
+    "STO ELIAS",
+    "VL CACHOEIRA"
+   ],
+   "semNome": 34
+  },
+  {
+   "nome": "200",
+   "n": 46,
+   "mediana": 6105,
+   "p25": 5120,
+   "p75": 6783,
+   "areaMediana": 80,
+   "valorMediano": 498500,
+   "pctFinanciado": 26,
+   "anoMediano": 2022,
+   "bairros": [
+    "BUTANTA",
+    "CONNECT STUDIOS",
+    "BUTANTAN"
+   ],
+   "semNome": 30
+  },
+  {
+   "nome": "246",
+   "n": 44,
+   "mediana": 1865,
+   "p25": 1710,
+   "p75": 2116,
+   "areaMediana": 49,
+   "valorMediano": 91000,
+   "pctFinanciado": 25,
+   "anoMediano": 1998,
+   "bairros": [
+    "STA ETELVINA IIA",
+    "STA ETELVINA IIIA",
+    "STA ETELVINA IV-A"
+   ],
+   "semNome": 7
+  },
+  {
+   "nome": "149",
+   "n": 43,
+   "mediana": 2973,
+   "p25": 2591,
+   "p75": 3568,
+   "areaMediana": 78,
+   "valorMediano": 271917,
+   "pctFinanciado": 47,
+   "anoMediano": 2015,
+   "bairros": [
+    "JD IV CENTENARIO",
+    "CID CENTENARIO",
+    "TATUAPE"
+   ],
+   "semNome": 35
+  },
+  {
+   "nome": "132",
+   "n": 41,
+   "mediana": 4211,
+   "p25": 3096,
+   "p75": 4605,
+   "areaMediana": 65,
+   "valorMediano": 260000,
+   "pctFinanciado": 59,
+   "anoMediano": 2022,
+   "bairros": [
+    "JARDIM HELENA",
+    "VILA CURUCA",
+    "VL CURUCA"
+   ],
+   "semNome": 31
+  },
+  {
+   "nome": "176",
+   "n": 41,
+   "mediana": 5185,
+   "p25": 5000,
+   "p75": 5370,
+   "areaMediana": 54,
+   "valorMediano": 280000,
+   "pctFinanciado": 83,
+   "anoMediano": 1989,
+   "bairros": [
+    "CAPELA DO SOCORRO",
+    "JARDIM SAO BERNARDO",
+    "JD SAO BERNARDO"
+   ],
+   "semNome": 0
+  },
+  {
+   "nome": "190",
+   "n": 41,
+   "mediana": 3514,
+   "p25": 3261,
+   "p75": 4058,
+   "areaMediana": 69,
+   "valorMediano": 250000,
+   "pctFinanciado": 68,
+   "anoMediano": 2002,
+   "bairros": [
+    "PERUS",
+    "PARADA DE TAIPAS",
+    "TAIPAS"
+   ],
+   "semNome": 7
+  },
+  {
+   "nome": "134",
+   "n": 40,
+   "mediana": 3122,
+   "p25": 2217,
+   "p75": 5111,
+   "areaMediana": 69,
+   "valorMediano": 231500,
+   "pctFinanciado": 50,
+   "anoMediano": 2014,
+   "bairros": [
+    "ITAIM PAULISTA",
+    "CJ RESID PINHEIROS"
+   ],
+   "semNome": 24
+  },
+  {
+   "nome": "237",
+   "n": 40,
+   "mediana": 2221,
+   "p25": 2006,
+   "p75": 3694,
+   "areaMediana": 48,
+   "valorMediano": 108384,
+   "pctFinanciado": 40,
+   "anoMediano": 2020,
+   "bairros": [
+    "JD BARRO BRANCO I",
+    "CJ HAB SITIO CONCEICAO",
+    "SITIO CONCEICAO"
+   ],
+   "semNome": 25
+  },
+  {
+   "nome": "141",
+   "n": 38,
+   "mediana": 2705,
+   "p25": 2189,
+   "p75": 3086,
+   "areaMediana": 109,
+   "valorMediano": 262500,
+   "pctFinanciado": 58,
+   "anoMediano": 1987,
+   "bairros": [
+    "A E CARVALHO",
+    "CIDADE A E CARVALHO",
+    "ITAQUERA"
+   ],
+   "semNome": 23
+  },
+  {
+   "nome": "245",
+   "n": 37,
+   "mediana": 2000,
+   "p25": 1667,
+   "p75": 2344,
+   "areaMediana": 49,
+   "valorMediano": 100000,
+   "pctFinanciado": 30,
+   "anoMediano": 1996,
+   "bairros": [
+    "STA ETELVINA VII",
+    "STA ETELVINA I VIA",
+    "GUIANASES"
+   ],
+   "semNome": 2
+  },
+  {
+   "nome": "193",
+   "n": 34,
+   "mediana": 3066,
+   "p25": 2392,
+   "p75": 5649,
+   "areaMediana": 46,
+   "valorMediano": 151000,
+   "pctFinanciado": 65,
+   "anoMediano": 2024,
+   "bairros": [
+    "GUAIANAZES",
+    "RES JABUTICABEIRAS"
+   ],
+   "semNome": 29
+  },
+  {
+   "nome": "241",
+   "n": 34,
+   "mediana": 3046,
+   "p25": 2827,
+   "p75": 3439,
+   "areaMediana": 90,
+   "valorMediano": 267000,
+   "pctFinanciado": 53,
+   "anoMediano": 2016,
+   "bairros": [
+    "ITAQUERA"
+   ],
+   "semNome": 21
+  },
+  {
+   "nome": "161",
+   "n": 33,
+   "mediana": 2105,
+   "p25": 1754,
+   "p75": 2456,
+   "areaMediana": 57,
+   "valorMediano": 120000,
+   "pctFinanciado": 9,
+   "anoMediano": 2017,
+   "bairros": [],
+   "semNome": 33
+  },
+  {
+   "nome": "109",
+   "n": 32,
+   "mediana": 4214,
+   "p25": 3982,
+   "p75": 5257,
+   "areaMediana": 70,
+   "valorMediano": 300000,
+   "pctFinanciado": 41,
+   "anoMediano": 1983,
+   "bairros": [
+    "VL IRMAOS ARNONI",
+    "VL ALBERTINA"
+   ],
+   "semNome": 10
+  },
+  {
+   "nome": "153",
+   "n": 32,
+   "mediana": 3201,
+   "p25": 2497,
+   "p75": 3851,
+   "areaMediana": 62,
+   "valorMediano": 209000,
+   "pctFinanciado": 50,
+   "anoMediano": 1998,
+   "bairros": [
+    "PRQ ORATORIO II",
+    "ITAQUERA",
+    "ALTOS DE VL PRUDENTE"
+   ],
+   "semNome": 12
+  },
+  {
+   "nome": "163",
+   "n": 30,
+   "mediana": 2726,
+   "p25": 2500,
+   "p75": 3064,
+   "areaMediana": 103,
+   "valorMediano": 280000,
+   "pctFinanciado": 63,
+   "anoMediano": 1981,
+   "bairros": [
+    "PRQ DAS ARVORES",
+    "PQ DAS ARVORES",
+    "INTERLAGOS"
+   ],
+   "semNome": 3
+  },
+  {
+   "nome": "140",
+   "n": 27,
+   "mediana": 2778,
+   "p25": 2386,
+   "p75": 3744,
+   "areaMediana": 82,
+   "valorMediano": 230000,
+   "pctFinanciado": 63,
+   "anoMediano": 2001,
+   "bairros": [
+    "COND PATEO ANDALUZ",
+    "ITAQUERA",
+    "S M PAULISTA"
+   ],
+   "semNome": 8
+  },
+  {
+   "nome": "203",
+   "n": 27,
+   "mediana": 2394,
+   "p25": 2219,
+   "p75": 2622,
+   "areaMediana": 49,
+   "valorMediano": 118465,
+   "pctFinanciado": 30,
+   "anoMediano": 2023,
+   "bairros": [],
+   "semNome": 27
+  },
+  {
+   "nome": "025",
+   "n": 26,
+   "mediana": 2913,
+   "p25": 2500,
+   "p75": 3503,
+   "areaMediana": 83,
+   "valorMediano": 245000,
+   "pctFinanciado": 19,
+   "anoMediano": 1969,
+   "bairros": [
+    "BRAS"
+   ],
+   "semNome": 14
+  },
+  {
+   "nome": "152",
+   "n": 25,
+   "mediana": 3305,
+   "p25": 3053,
+   "p75": 3848,
+   "areaMediana": 46,
+   "valorMediano": 159364,
+   "pctFinanciado": 20,
+   "anoMediano": 2024,
+   "bairros": [
+    "JD STA ADELIA",
+    "JD VERA CRUZ"
+   ],
+   "semNome": 21
+  },
+  {
+   "nome": "135",
+   "n": 24,
+   "mediana": 2199,
+   "p25": 1630,
+   "p75": 2739,
+   "areaMediana": 67,
+   "valorMediano": 162050,
+   "pctFinanciado": 54,
+   "anoMediano": 2017,
+   "bairros": [
+    "GUAIANAZES",
+    "NUCLEO LAGEADO",
+    "LAJEADO"
+   ],
+   "semNome": 21
+  },
+  {
+   "nome": "244",
+   "n": 23,
+   "mediana": 3266,
+   "p25": 2779,
+   "p75": 6341,
+   "areaMediana": 41,
+   "valorMediano": 146953,
+   "pctFinanciado": 57,
+   "anoMediano": 2022,
+   "bairros": [],
+   "semNome": 23
+  },
+  {
+   "nome": "181",
+   "n": 22,
+   "mediana": 2551,
+   "p25": 2369,
+   "p75": 3191,
+   "areaMediana": 88,
+   "valorMediano": 244250,
+   "pctFinanciado": 64,
+   "anoMediano": 2005,
+   "bairros": [
+    "CD RES FLORES DO CAMPO",
+    "STO AMARO",
+    "RES VALO VELHO D"
+   ],
+   "semNome": 14
+  },
+  {
+   "nome": "187",
+   "n": 22,
+   "mediana": 2741,
+   "p25": 2456,
+   "p75": 3799,
+   "areaMediana": 98,
+   "valorMediano": 277500,
+   "pctFinanciado": 50,
+   "anoMediano": 2019,
+   "bairros": [
+    "JD. ADELFIORE",
+    "RESIDENCIAL"
+   ],
+   "semNome": 16
+  },
+  {
+   "nome": "167",
+   "n": 21,
+   "mediana": 2857,
+   "p25": 2531,
+   "p75": 3238,
+   "areaMediana": 49,
+   "valorMediano": 150000,
+   "pctFinanciado": 48,
+   "anoMediano": 2000,
+   "bairros": [
+    "COHAB ADVENTISTA"
+   ],
+   "semNome": 5
+  },
+  {
+   "nome": "137",
+   "n": 20,
+   "mediana": 2224,
+   "p25": 1945,
+   "p75": 2653,
+   "areaMediana": 70,
+   "valorMediano": 190000,
+   "pctFinanciado": 65,
+   "anoMediano": 2017,
+   "bairros": [
+    "VL COSMOPOLITA",
+    "CONDOMINIO RESIDENCIAL"
+   ],
+   "semNome": 9
+  },
+  {
+   "nome": "146",
+   "n": 20,
+   "mediana": 3564,
+   "p25": 2880,
+   "p75": 4405,
+   "areaMediana": 66,
+   "valorMediano": 286000,
+   "pctFinanciado": 50,
+   "anoMediano": 2020,
+   "bairros": [
+    "CIDADE LIDER",
+    "VILA MATILDE"
+   ],
+   "semNome": 18
+  }
+ ]
+}

@@ -1,0 +1,687 @@
+{
+ "fonte": "IBGE, Censo Demográfico 2022 (agregados por setores censitários preliminares); elaboração SMUL/GEOINFO, Prefeitura de São Paulo",
+ "url": "https://drive.prefeitura.sp.gov.br/cidade/secretarias/upload/chamadas/314-02_censo_r5-sub-distr_pop-abs_var-rel_1950-2022_final_1715805137.htm",
+ "arquivoAtualizado": "2024-05-15",
+ "baixado": "2026-12-21",
+ "unidade": "habitantes",
+ "geo": "distrito municipal",
+ "condicao": "Valores de 2022 preliminares, segundo a nota da tabela.",
+ "total": {
+  "p2010": 11253503,
+  "p2022": 11451999
+ },
+ "distritos": [
+  {
+   "nome": "Bela Vista",
+   "sub": "Sé",
+   "reg": "Centro",
+   "p2010": 69460,
+   "p2022": 60024
+  },
+  {
+   "nome": "Bom Retiro",
+   "sub": "Sé",
+   "reg": "Centro",
+   "p2010": 33892,
+   "p2022": 33520
+  },
+  {
+   "nome": "Cambuci",
+   "sub": "Sé",
+   "reg": "Centro",
+   "p2010": 36948,
+   "p2022": 45163
+  },
+  {
+   "nome": "Consolação",
+   "sub": "Sé",
+   "reg": "Centro",
+   "p2010": 57365,
+   "p2022": 53249
+  },
+  {
+   "nome": "Liberdade",
+   "sub": "Sé",
+   "reg": "Centro",
+   "p2010": 69092,
+   "p2022": 66056
+  },
+  {
+   "nome": "República",
+   "sub": "Sé",
+   "reg": "Centro",
+   "p2010": 57341,
+   "p2022": 60720
+  },
+  {
+   "nome": "Santa Cecília",
+   "sub": "Sé",
+   "reg": "Centro",
+   "p2010": 83357,
+   "p2022": 80972
+  },
+  {
+   "nome": "Sé",
+   "sub": "Sé",
+   "reg": "Centro",
+   "p2010": 23651,
+   "p2022": 23832
+  },
+  {
+   "nome": "Aricanduva",
+   "sub": "Aricanduva-Formosa-Carrão",
+   "reg": "Leste",
+   "p2010": 89622,
+   "p2022": 89574
+  },
+  {
+   "nome": "Carrão",
+   "sub": "Aricanduva-Formosa-Carrão",
+   "reg": "Leste",
+   "p2010": 83281,
+   "p2022": 84397
+  },
+  {
+   "nome": "Vila Formosa",
+   "sub": "Aricanduva-Formosa-Carrão",
+   "reg": "Leste",
+   "p2010": 94799,
+   "p2022": 92186
+  },
+  {
+   "nome": "Cidade Tiradentes",
+   "sub": "Cidade Tiradentes",
+   "reg": "Leste",
+   "p2010": 211501,
+   "p2022": 194177
+  },
+  {
+   "nome": "Ermelino Matarazzo",
+   "sub": "Ermelino Matarazzo",
+   "reg": "Leste",
+   "p2010": 113379,
+   "p2022": 112333
+  },
+  {
+   "nome": "Ponte Rasa",
+   "sub": "Ermelino Matarazzo",
+   "reg": "Leste",
+   "p2010": 93894,
+   "p2022": 89881
+  },
+  {
+   "nome": "Guaianases",
+   "sub": "Guaianases",
+   "reg": "Leste",
+   "p2010": 103996,
+   "p2022": 109316
+  },
+  {
+   "nome": "Lajeado",
+   "sub": "Guaianases",
+   "reg": "Leste",
+   "p2010": 164512,
+   "p2022": 164391
+  },
+  {
+   "nome": "Itaim Paulista",
+   "sub": "Itaim Paulista",
+   "reg": "Leste",
+   "p2010": 224074,
+   "p2022": 205295
+  },
+  {
+   "nome": "Vila Curuçá",
+   "sub": "Itaim Paulista",
+   "reg": "Leste",
+   "p2010": 148685,
+   "p2022": 140673
+  },
+  {
+   "nome": "Cidade Lider",
+   "sub": "Itaquera",
+   "reg": "Leste",
+   "p2010": 126597,
+   "p2022": 136660
+  },
+  {
+   "nome": "Itaquera",
+   "sub": "Itaquera",
+   "reg": "Leste",
+   "p2010": 204871,
+   "p2022": 210960
+  },
+  {
+   "nome": "José Bonifácio",
+   "sub": "Itaquera",
+   "reg": "Leste",
+   "p2010": 124122,
+   "p2022": 128243
+  },
+  {
+   "nome": "Parque do Carmo",
+   "sub": "Itaquera",
+   "reg": "Leste",
+   "p2010": 68258,
+   "p2022": 74677
+  },
+  {
+   "nome": "Água Rasa",
+   "sub": "Mooca",
+   "reg": "Leste",
+   "p2010": 84963,
+   "p2022": 85788
+  },
+  {
+   "nome": "Belém",
+   "sub": "Mooca",
+   "reg": "Leste",
+   "p2010": 45057,
+   "p2022": 55785
+  },
+  {
+   "nome": "Brás",
+   "sub": "Mooca",
+   "reg": "Leste",
+   "p2010": 29265,
+   "p2022": 38750
+  },
+  {
+   "nome": "Mooca",
+   "sub": "Mooca",
+   "reg": "Leste",
+   "p2010": 75724,
+   "p2022": 80880
+  },
+  {
+   "nome": "Pari",
+   "sub": "Mooca",
+   "reg": "Leste",
+   "p2010": 17299,
+   "p2022": 17359
+  },
+  {
+   "nome": "Tatuapé",
+   "sub": "Mooca",
+   "reg": "Leste",
+   "p2010": 91672,
+   "p2022": 98601
+  },
+  {
+   "nome": "Artur Alvim",
+   "sub": "Penha",
+   "reg": "Leste",
+   "p2010": 105269,
+   "p2022": 95575
+  },
+  {
+   "nome": "Cangaíba",
+   "sub": "Penha",
+   "reg": "Leste",
+   "p2010": 136623,
+   "p2022": 141172
+  },
+  {
+   "nome": "Penha",
+   "sub": "Penha",
+   "reg": "Leste",
+   "p2010": 127820,
+   "p2022": 132452
+  },
+  {
+   "nome": "Vila Matilde",
+   "sub": "Penha",
+   "reg": "Leste",
+   "p2010": 104947,
+   "p2022": 103558
+  },
+  {
+   "nome": "Iguatemi",
+   "sub": "São Mateus",
+   "reg": "Leste",
+   "p2010": 127662,
+   "p2022": 149700
+  },
+  {
+   "nome": "São Mateus",
+   "sub": "São Mateus",
+   "reg": "Leste",
+   "p2010": 155140,
+   "p2022": 155682
+  },
+  {
+   "nome": "São Rafael",
+   "sub": "São Mateus",
+   "reg": "Leste",
+   "p2010": 143992,
+   "p2022": 148145
+  },
+  {
+   "nome": "Jardim Helena",
+   "sub": "São Miguel",
+   "reg": "Leste",
+   "p2010": 135411,
+   "p2022": 129409
+  },
+  {
+   "nome": "São Miguel",
+   "sub": "São Miguel",
+   "reg": "Leste",
+   "p2010": 92081,
+   "p2022": 81011
+  },
+  {
+   "nome": "Vila Jacuí",
+   "sub": "São Miguel",
+   "reg": "Leste",
+   "p2010": 142608,
+   "p2022": 134189
+  },
+  {
+   "nome": "Sapopemba",
+   "sub": "Sapopemba",
+   "reg": "Leste",
+   "p2010": 284524,
+   "p2022": 266715
+  },
+  {
+   "nome": "São Lucas",
+   "sub": "Vila Prudente",
+   "reg": "Leste",
+   "p2010": 142347,
+   "p2022": 138038
+  },
+  {
+   "nome": "Vila Prudente",
+   "sub": "Vila Prudente",
+   "reg": "Leste",
+   "p2010": 104242,
+   "p2022": 105690
+  },
+  {
+   "nome": "Cachoeirinha",
+   "sub": "Casa Verde-Cachoeirinha",
+   "reg": "Norte",
+   "p2010": 143523,
+   "p2022": 143366
+  },
+  {
+   "nome": "Casa Verde",
+   "sub": "Casa Verde-Cachoeirinha",
+   "reg": "Norte",
+   "p2010": 85624,
+   "p2022": 80536
+  },
+  {
+   "nome": "Limão",
+   "sub": "Casa Verde-Cachoeirinha",
+   "reg": "Norte",
+   "p2010": 80229,
+   "p2022": 82373
+  },
+  {
+   "nome": "Brasilândia",
+   "sub": "Freguesia-Brasilândia",
+   "reg": "Norte",
+   "p2010": 264918,
+   "p2022": 243273
+  },
+  {
+   "nome": "Freguesia do Ó",
+   "sub": "Freguesia-Brasilândia",
+   "reg": "Norte",
+   "p2010": 142327,
+   "p2022": 137240
+  },
+  {
+   "nome": "Jaçanã",
+   "sub": "Jaçanã-Tremembé",
+   "reg": "Norte",
+   "p2010": 93186,
+   "p2022": 87329
+  },
+  {
+   "nome": "Tremembé",
+   "sub": "Jaçanã-Tremembé",
+   "reg": "Norte",
+   "p2010": 198681,
+   "p2022": 196563
+  },
+  {
+   "nome": "Anhanguera",
+   "sub": "Perus",
+   "reg": "Norte",
+   "p2010": 65859,
+   "p2022": 75360
+  },
+  {
+   "nome": "Perus",
+   "sub": "Perus",
+   "reg": "Norte",
+   "p2010": 80187,
+   "p2022": 87723
+  },
+  {
+   "nome": "Jaraguá",
+   "sub": "Pirituba-Jaraguá",
+   "reg": "Norte",
+   "p2010": 184818,
+   "p2022": 211610
+  },
+  {
+   "nome": "Pirituba",
+   "sub": "Pirituba-Jaraguá",
+   "reg": "Norte",
+   "p2010": 167931,
+   "p2022": 179724
+  },
+  {
+   "nome": "São Domingos",
+   "sub": "Pirituba-Jaraguá",
+   "reg": "Norte",
+   "p2010": 84843,
+   "p2022": 88884
+  },
+  {
+   "nome": "Mandaqui",
+   "sub": "Santana-Tucuruvi",
+   "reg": "Norte",
+   "p2010": 107580,
+   "p2022": 103665
+  },
+  {
+   "nome": "Santana",
+   "sub": "Santana-Tucuruvi",
+   "reg": "Norte",
+   "p2010": 118797,
+   "p2022": 115689
+  },
+  {
+   "nome": "Tucuruvi",
+   "sub": "Santana-Tucuruvi",
+   "reg": "Norte",
+   "p2010": 98438,
+   "p2022": 99559
+  },
+  {
+   "nome": "Vila Guilherme",
+   "sub": "Vila Maria-Vila Guilherme",
+   "reg": "Norte",
+   "p2010": 54331,
+   "p2022": 52587
+  },
+  {
+   "nome": "Vila Maria",
+   "sub": "Vila Maria-Vila Guilherme",
+   "reg": "Norte",
+   "p2010": 113463,
+   "p2022": 108543
+  },
+  {
+   "nome": "Vila Medeiros",
+   "sub": "Vila Maria-Vila Guilherme",
+   "reg": "Norte",
+   "p2010": 129919,
+   "p2022": 114939
+  },
+  {
+   "nome": "Butantã",
+   "sub": "Butantã",
+   "reg": "Oeste",
+   "p2010": 55293,
+   "p2022": 51715
+  },
+  {
+   "nome": "Morumbi",
+   "sub": "Butantã",
+   "reg": "Oeste",
+   "p2010": 46957,
+   "p2022": 43690
+  },
+  {
+   "nome": "Raposo Tavares",
+   "sub": "Butantã",
+   "reg": "Oeste",
+   "p2010": 100164,
+   "p2022": 117738
+  },
+  {
+   "nome": "Rio Pequeno",
+   "sub": "Butantã",
+   "reg": "Oeste",
+   "p2010": 117362,
+   "p2022": 131631
+  },
+  {
+   "nome": "Vila Sônia",
+   "sub": "Butantã",
+   "reg": "Oeste",
+   "p2010": 108441,
+   "p2022": 123748
+  },
+  {
+   "nome": "Barra Funda",
+   "sub": "Lapa",
+   "reg": "Oeste",
+   "p2010": 14383,
+   "p2022": 33436
+  },
+  {
+   "nome": "Jaguara",
+   "sub": "Lapa",
+   "reg": "Oeste",
+   "p2010": 24895,
+   "p2022": 24730
+  },
+  {
+   "nome": "Jaguaré",
+   "sub": "Lapa",
+   "reg": "Oeste",
+   "p2010": 49863,
+   "p2022": 55382
+  },
+  {
+   "nome": "Lapa",
+   "sub": "Lapa",
+   "reg": "Oeste",
+   "p2010": 65739,
+   "p2022": 75533
+  },
+  {
+   "nome": "Perdizes",
+   "sub": "Lapa",
+   "reg": "Oeste",
+   "p2010": 111161,
+   "p2022": 102391
+  },
+  {
+   "nome": "Vila Leopoldina",
+   "sub": "Lapa",
+   "reg": "Oeste",
+   "p2010": 39485,
+   "p2022": 46875
+  },
+  {
+   "nome": "Alto de Pinheiros",
+   "sub": "Pinheiros",
+   "reg": "Oeste",
+   "p2010": 43117,
+   "p2022": 37359
+  },
+  {
+   "nome": "Itaim Bibi",
+   "sub": "Pinheiros",
+   "reg": "Oeste",
+   "p2010": 92570,
+   "p2022": 101452
+  },
+  {
+   "nome": "Jardim Paulista",
+   "sub": "Pinheiros",
+   "reg": "Oeste",
+   "p2010": 88692,
+   "p2022": 81859
+  },
+  {
+   "nome": "Pinheiros",
+   "sub": "Pinheiros",
+   "reg": "Oeste",
+   "p2010": 65364,
+   "p2022": 65145
+  },
+  {
+   "nome": "Campo Limpo",
+   "sub": "Campo Limpo",
+   "reg": "Sul",
+   "p2010": 211361,
+   "p2022": 236162
+  },
+  {
+   "nome": "Capão Redondo",
+   "sub": "Campo Limpo",
+   "reg": "Sul",
+   "p2010": 268729,
+   "p2022": 270767
+  },
+  {
+   "nome": "Vila Andrade",
+   "sub": "Campo Limpo",
+   "reg": "Sul",
+   "p2010": 127015,
+   "p2022": 168669
+  },
+  {
+   "nome": "Cidade Dutra",
+   "sub": "Capela do Socorro",
+   "reg": "Sul",
+   "p2010": 196360,
+   "p2022": 182459
+  },
+  {
+   "nome": "Grajaú",
+   "sub": "Capela do Socorro",
+   "reg": "Sul",
+   "p2010": 360787,
+   "p2022": 384873
+  },
+  {
+   "nome": "Socorro",
+   "sub": "Capela do Socorro",
+   "reg": "Sul",
+   "p2010": 37783,
+   "p2022": 38051
+  },
+  {
+   "nome": "Cidade Ademar",
+   "sub": "Cidade Ademar",
+   "reg": "Sul",
+   "p2010": 265471,
+   "p2022": 249218
+  },
+  {
+   "nome": "Pedreira",
+   "sub": "Cidade Ademar",
+   "reg": "Sul",
+   "p2010": 145527,
+   "p2022": 163586
+  },
+  {
+   "nome": "Cursino",
+   "sub": "Ipiranga",
+   "reg": "Sul",
+   "p2010": 109088,
+   "p2022": 103171
+  },
+  {
+   "nome": "Ipiranga",
+   "sub": "Ipiranga",
+   "reg": "Sul",
+   "p2010": 106865,
+   "p2022": 116271
+  },
+  {
+   "nome": "Sacomã",
+   "sub": "Ipiranga",
+   "reg": "Sul",
+   "p2010": 247851,
+   "p2022": 261436
+  },
+  {
+   "nome": "Jabaquara",
+   "sub": "Jabaquara",
+   "reg": "Sul",
+   "p2010": 223780,
+   "p2022": 214958
+  },
+  {
+   "nome": "Jardim Ângela",
+   "sub": "M Boi Mirim",
+   "reg": "Sul",
+   "p2010": 295434,
+   "p2022": 311432
+  },
+  {
+   "nome": "Jardim São Luís",
+   "sub": "M Boi Mirim",
+   "reg": "Sul",
+   "p2010": 267871,
+   "p2022": 259377
+  },
+  {
+   "nome": "Marsilac",
+   "sub": "Parelheiros",
+   "reg": "Sul",
+   "p2010": 8258,
+   "p2022": 11443
+  },
+  {
+   "nome": "Parelheiros",
+   "sub": "Parelheiros",
+   "reg": "Sul",
+   "p2010": 131183,
+   "p2022": 153695
+  },
+  {
+   "nome": "Campo Belo",
+   "sub": "Santo Amaro",
+   "reg": "Sul",
+   "p2010": 65752,
+   "p2022": 71058
+  },
+  {
+   "nome": "Campo Grande",
+   "sub": "Santo Amaro",
+   "reg": "Sul",
+   "p2010": 100713,
+   "p2022": 115925
+  },
+  {
+   "nome": "Santo Amaro",
+   "sub": "Santo Amaro",
+   "reg": "Sul",
+   "p2010": 71560,
+   "p2022": 85349
+  },
+  {
+   "nome": "Moema",
+   "sub": "Vila Mariana",
+   "reg": "Sul",
+   "p2010": 83368,
+   "p2022": 81899
+  },
+  {
+   "nome": "Saúde",
+   "sub": "Vila Mariana",
+   "reg": "Sul",
+   "p2010": 130780,
+   "p2022": 128469
+  },
+  {
+   "nome": "Vila Mariana",
+   "sub": "Vila Mariana",
+   "reg": "Sul",
+   "p2010": 130484,
+   "p2022": 127286
+  }
+ ]
+}

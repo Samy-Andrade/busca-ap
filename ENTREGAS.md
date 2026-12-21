@@ -429,3 +429,25 @@ O contador do protótipo conta botões, campos e escolhas, mas não conta links 
 - "Voltar às premissas iniciais" restaura os valores.
 - A comparação com a renda informada aparece nos dois casos, cobre e fica abaixo.
 - Sem erros no console e sem estouro lateral em 1280 px.
+
+## Revisão de UX · etapa 4: apresentação das informações · 21/12/2026
+
+O levantamento percorreu 18 telas e mediu a altura, os títulos, os avisos, as tabelas e as repetições de cada uma. Foram corrigidos os quatro problemas que mais pesavam.
+
+1. **Códigos do escopo escondidos para o usuário.** "AP-18-02", "(AP-11-13)" e semelhantes apareciam em títulos e tabelas. Agora ficam escondidos e voltam com o botão "Mostrar códigos do escopo", no rodapé, em "Para a equipe". O mesmo botão mostra o contador "Nesta tela: X campos…", que também era só para a equipe. Em Fontes e Entregas os códigos continuam sempre visíveis, porque ali eles são o conteúdo. A rastreabilidade não se perde: com o botão ligado, a Análise mostra os 20 itens do AP-18.
+2. **Metadados em uma linha.** As 5 caixas tracejadas de metadados da página do distrito e do mapa viraram "Sobre estes dados · fonte · período". Unidade geográfica, unidade de medida, cobertura, referência, data, validade e condição continuam completos ao expandir.
+3. **Análise em quatro grupos.** Os 20 itens em caixas do mesmo peso foram agrupados:
+   - **Em resumo:** o resumo, o nível de confiança, a favor e contra, "Cabe no seu bolso?" e "Combina com o que você quer?".
+   - **O que conferir:** atenção, suspeitas, ausentes, perguntas, visita, antes de assinar e confirmar.
+   - **Em volta:** empresa, localização, semelhantes e alternativas.
+   - **"Sobre esta análise", fechado:** os fatos usados, a origem e a data.
+
+   Altura em 1280 px: de 3.662 px para 2.264 px.
+4. **Nome atualizado.** Textos que mandavam a pessoa a "Chegar lá" agora dizem "Meu plano".
+
+**Conferido:**
+- 32 de 32 testes passam.
+- Nenhum código do escopo visível nas 18 telas de usuário.
+- Fontes e Entregas continuam com os códigos.
+- Sem sobras de pontuação onde os códigos saíram.
+- Sem erros no console e sem estouro lateral em 1280 px.

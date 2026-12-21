@@ -75,7 +75,9 @@ details>div{padding:0 18px 18px}
 .st-desc{font-style:italic;color:var(--mu)}.st-na{color:var(--mu)}
 .ok{font-weight:600}
 footer{border-top:1px solid var(--ln);padding:14px 0;font-size:14px;color:var(--mu)}
-footer nav{align-items:center;margin-bottom:6px}footer nav a{padding:8px 10px}footer nav span{padding-left:8px;font-weight:600}
+footer nav{align-items:center;margin-bottom:6px}body:not(.equipe) .ap,body:not(.equipe) .so-equipe{display:none}
+details.meta{margin-top:12px;border-top:1px solid var(--ln);padding-top:6px}details.meta>summary{color:var(--mu)}
+.grupo{margin-top:20px}.grupo>h2{margin:0 0 8px}.sub3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}.sub3 h3{margin:0 0 4px;font-size:16px}.sub3>div{min-width:0}footer nav a{padding:8px 10px}footer nav span{padding-left:8px;font-weight:600}
 .hero{padding:28px}.hero h1{font-size:32px;max-width:32ch;margin:0 0 8px}.hero p{max-width:60ch}
 .busca{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin-top:20px}.busca label{flex:1;min-width:260px}
 .seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}.seg button{border:0;border-radius:0;border-right:1px solid var(--ln)}.seg button:last-child{border-right:0}.seg button[aria-pressed=true]{background:var(--st);color:var(--sti)}
@@ -97,7 +99,7 @@ pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;f
 </nav></div></header>
 <div class="demo"><div class="wrap">Protótipo: anúncios e empresas são <b>fictícios</b>; os dados dos distritos são <a href="#sp">oficiais</a>. O que você salvar fica só neste navegador.</div></div>
 <main id="app" class="wrap" tabindex="-1">Carregando…</main>
-<footer><div class="wrap"><nav aria-label="Mais páginas" class="foot"><span>Mais:</span><a href="#aprender">Aprender os termos</a><a href="#empresas">Empresas</a><a href="#sp">Dados de SP</a><span>Para a equipe:</span><a href="#fontes">Fontes</a><a href="#entregas">Entregas</a></nav><div id="cnt"></div></div></footer>
+<footer><div class="wrap"><nav aria-label="Mais páginas" class="foot"><span>Mais:</span><a href="#aprender">Aprender os termos</a><a href="#empresas">Empresas</a><a href="#sp">Dados de SP</a><span>Para a equipe:</span><a href="#fontes">Fontes</a><a href="#entregas">Entregas</a><button class="lnk" data-a="equipe" id="btn-equipe" aria-pressed="false">Mostrar códigos do escopo</button></nav><div id="cnt" class="so-equipe"></div></div></footer>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -658,7 +660,7 @@ function mapa(destaque){
  ${foco?'':`<g transform="translate(20 ${M.h-24})"><rect width="${(M.escalaKm*5).toFixed(1)}" height="4" fill="var(--ink)"/><text y="-4" font-size="10" fill="var(--ink)">5 km</text></g>`}
  </svg>`;
 }
-const metaBox=k=>{const m=META[k];return `<div class="warn sm"><b>${m.cat}</b>${dl([['Período',m.per],['Unidade geográfica',m.geo],['Unidade de medida',m.un],['Cobertura',m.cob],['Referência comparativa',m.ref],['Fonte',m.fonte],['Data',m.data],['Validade',m.val],['Condição',m.cond]])}</div>`};
+const metaBox=k=>{const m=META[k];return `<details class="meta sm"><summary>Sobre estes dados · ${m.fonte} · ${m.per}</summary>${dl([['Categoria',m.cat],['Período',m.per],['Unidade geográfica',m.geo],['Unidade de medida',m.un],['Cobertura',m.cob],['Referência comparativa',m.ref],['Fonte',m.fonte],['Data',m.data],['Validade',m.val],['Condição',m.cond]])}</details>`};
 function vRegioes(){
  const m=S.mapa;
  return `<h1>Regiões</h1><p class="mu">Mapa dos 96 distritos de São Paulo com dados oficiais. Os anúncios do protótipo são fictícios, mas estão nos distritos reais de Santana, República, Santo Amaro e Tatuapé. Ligue uma camada por vez ou várias. Os números valem para o distrito inteiro, não para um prédio. Não damos garantias de segurança.</p>
@@ -915,7 +917,7 @@ function regras(l){
  if(pr.vaga)prefs.push(l.v?'Tem a vaga que você quer.':'Não tem a vaga que você quer.');
  if(pr.pet)prefs.push(l.predio.pets?`Animais: ${l.predio.pets}.`:'Animais: não informado.');
  if(pr.q)prefs.push(l.q>=+pr.q?`Tem ${l.q} quartos, o mínimo que você quer é ${pr.q}.`:`Tem ${l.q} quartos, menos que os ${pr.q} que você quer.`);
- const fin=me.liq?(r.rendaLiq==null?'Renda de referência suspensa: falta dado do anúncio.':`Sua renda líquida informada (${R(+me.liq)}) ${+me.liq>=r.rendaLiq?'alcança':'fica abaixo d'}a renda de referência (${R(r.rendaLiq)}). Isso não é aprovação de crédito.`):'Informe seus números em Chegar lá para comparar. É opcional.';
+ const fin=me.liq?(r.rendaLiq==null?'Renda de referência suspensa: falta dado do anúncio.':`Sua renda líquida informada (${R(+me.liq)}) ${+me.liq>=r.rendaLiq?'alcança':'fica abaixo d'}a renda de referência (${R(r.rendaLiq)}). Isso não é aprovação de crédito.`):'Informe seus números em Meu plano para comparar. É opcional.';
  const mesmos=L.filter(x=>x.id!==l.id&&x.modo===l.modo&&x.q>=l.q).map(x=>({x,r:calc(x,prem(x.id))}));
  const econ=mesmos.filter(o=>!o.r.partial&&!r.partial&&o.r.sub<r.sub).sort((a,b)=>a.r.sub-b.r.sub).slice(0,2).map(o=>`<a href="#analise-${o.x.id}">${esc(o.x.titulo)}</a>: ${R(o.r.sub)} por mês`);
  const infra=mesmos.filter(o=>svTaxa(bkOf(o.x))>sv).slice(0,2).map(o=>`<a href="#analise-${o.x.id}">${esc(o.x.titulo)}</a>: ${N(svTaxa(bkOf(o.x)),1)} serviços públicos por 10 mil moradores no distrito`);
@@ -939,22 +941,24 @@ function validaIA(j,ids){
 }
 function vAnalise(l){
  const g=regras(l),pr=S.pref||{},ia=S.ia[l.id];
- const sec=(t,ap,html)=>`<div class="pn"><h3>${t} <span class="sm mu">AP-18-${ap}</span></h3>${html}</div>`;
- return head(l,'analise')+`<p class="warn sm">Primeiro, uma análise por regras fixas, que você pode auditar. Depois, se quiser, um texto da IA que só pode usar os fatos numerados abaixo. A IA explica hipóteses e lacunas: ela não calcula, não promete aprovação e não garante segurança.</p>
- <div class="grid side" style="margin-top:12px"><div class="grid">
- ${sec('Resumo geral','01',`<p>${esc(g.resumo)}</p>`)}
- <div class="grid g2">${sec('Principais vantagens','02',listaT(g.vant))}${sec('Principais desvantagens','03',listaT(g.desv))}</div>
- ${sec('Pontos de atenção','04',listaT(g.aten))}
- <div class="grid g2">${sec('Informações suspeitas','05',listaT(g.susp))}${sec('Informações ausentes','06',listaT(g.aus))}</div>
- <div class="grid g2">${sec('Compatibilidade com suas preferências','07',g.prefs.length?listaT(g.prefs):'<p class="sm mu">Defina preferências ao lado.</p>')}${sec('Compatibilidade financeira','08',`<p class="sm">${esc(g.fin)}</p>`)}</div>
- <div class="grid g2">${sec('Avaliação da empresa','09',`<p class="sm">${esc(g.emp)} <a href="#empresa-${l.emp}">Ver perfil</a></p>`)}${sec('Avaliação da localização','10',`<p class="sm">${esc(g.loc)} <a href="#regiao-${bkOf(l)}">Ver bairro</a></p>`)}</div>
- ${sec('Comparação com imóveis semelhantes','11',`<p class="sm">${esc(g.sem)} <a href="#preco-${l.id}">Ver preço</a></p>`)}
- <div class="grid g2">${sec('Alternativas mais econômicas','12',lista(g.econ))}${sec('Alternativas com mais serviços por perto','13',lista(g.infra))}</div>
- ${sec('Perguntas para o corretor','14',listaT(g.perg))}
- <div class="grid g2">${sec('O que verificar na visita','15',listaT(g.visF)+`<a class="sm" href="#visita-${l.id}">Abrir roteiro</a>`)}${sec('O que verificar antes de assinar','16',listaT(g.assin)+`<a class="sm" href="#docs-${l.id}">Abrir documentos</a>`)}</div>
- ${sec('O que precisa ser confirmado','17',listaT(g.conf))}
- ${sec('Fontes utilizadas','18',`<div class="scroll"><table class="stack"><thead><tr><th>Fato</th><th>Conteúdo</th><th>Origem</th><th>Condição</th></tr></thead><tbody>${g.fs.map(x=>`<tr><td>${x.id}</td><td class="sm">${esc(x.t)}</td><td class="sm">${esc(x.src)}</td><td class="sm">${esc(x.cond)}</td></tr>`).join('')}</tbody></table></div>`)}
- <div class="grid g2">${sec('Data da última atualização','19',`<p class="sm">Análise gerada agora, ${today.toLocaleDateString('pt-BR')}. Dados do anúncio de ${DREF}.</p>`)}${sec('Nível de confiança','20',`<p><b>${g.conf2.nivel}</b></p><p class="sm">${esc(g.conf2.motivo)}</p>`)}</div>
+ const sec=(t,ap,html)=>`<div><h3>${t} <span class="sm mu">AP-18-${ap}</span></h3>${html}</div>`;
+ return head(l,'analise')+`<p class="sm mu" style="max-width:75ch">Análise por regras fixas, que você pode auditar. A IA, se você quiser, só explica os fatos numerados: não calcula, não promete aprovação e não garante segurança.</p>
+ <div class="grid side" style="margin-top:12px"><div>
+ <section class="pn grupo" style="margin-top:0"><h2>Em resumo</h2>
+  <p style="font-size:18px;margin:0 0 6px">${esc(g.resumo)}</p>
+  <p class="sm" style="margin:0 0 14px">Nível de confiança: <b>${g.conf2.nivel}</b>. ${esc(g.conf2.motivo)} <span class="mu">(AP-18-20)</span></p>
+  <div class="sub3">${sec('A favor','02',listaT(g.vant))}${sec('Contra','03',listaT(g.desv))}</div>
+  <div class="sub3" style="margin-top:14px">${sec('Cabe no seu bolso?','08',`<p class="sm">${esc(g.fin)}</p>`)}${sec('Combina com o que você quer?','07',g.prefs.length?listaT(g.prefs):'<p class="sm mu">Defina preferências ao lado.</p>')}</div></section>
+ <section class="pn grupo"><h2>O que conferir</h2><div class="sub3">
+  ${sec('Pontos de atenção','04',listaT(g.aten))}${sec('Informações suspeitas','05',listaT(g.susp))}${sec('Informações ausentes','06',listaT(g.aus))}
+  ${sec('Perguntas para o corretor','14',listaT(g.perg))}${sec('Na visita','15',listaT(g.visF)+`<a class="sm" href="#visita-${l.id}">Abrir roteiro</a>`)}${sec('Antes de assinar','16',listaT(g.assin)+`<a class="sm" href="#docs-${l.id}">Abrir documentos</a>`)}
+  ${sec('Ainda precisa ser confirmado','17',listaT(g.conf))}</div></section>
+ <section class="pn grupo"><h2>Em volta</h2><div class="sub3">
+  ${sec('Empresa','09',`<p class="sm">${esc(g.emp)} <a href="#empresa-${l.emp}">Ver perfil</a></p>`)}${sec('Localização','10',`<p class="sm">${esc(g.loc)} <a href="#regiao-${bkOf(l)}">Ver distrito</a></p>`)}${sec('Imóveis semelhantes','11',`<p class="sm">${esc(g.sem)} <a href="#preco-${l.id}">Ver preço</a></p>`)}
+  ${sec('Alternativas mais econômicas','12',lista(g.econ))}${sec('Alternativas com mais serviços por perto','13',lista(g.infra))}</div></section>
+ <details class="pn grupo"><summary>Sobre esta análise: ${g.fs.length} fatos usados, origem e data <span class="mu">(AP-18-18, 19)</span></summary><div>
+  <p class="sm">Análise gerada agora, ${today.toLocaleDateString('pt-BR')}. Dados do anúncio de ${DREF}.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Fato</th><th>Conteúdo</th><th>Origem</th><th>Condição</th></tr></thead><tbody>${g.fs.map(x=>`<tr><td>${x.id}</td><td class="sm">${esc(x.t)}</td><td class="sm">${esc(x.src)}</td><td class="sm">${esc(x.cond)}</td></tr>`).join('')}</tbody></table></div></div></details>
  </div>
  <aside class="grid" style="align-content:start">
   <form class="pn" onsubmit="return false" aria-label="Preferências"><h3>Suas preferências</h3><p class="sm mu">Opcional. Ficam só neste navegador.</p>
@@ -1138,7 +1142,7 @@ const TELAS=[
  ['imovel-a1','Imóvel (aluguel, simulação aberta)',()=>{const o=S.open.a1;S.open.a1=true;const h=vImovel('a1');S.open.a1=o;return h},'AP-01 (17) · AP-02-01, 02, 13 · AP-03 · AP-08 · AP-13-01, 02, 04, 10 · AP-16 · AP-17-05, 17, 18, 20, 21 · AP-19-01 a 15','anúncio + premissas editáveis'],
  ['imovel-c1','Imóvel (compra pronto, simulação aberta)',()=>{const o=S.open.c1;S.open.c1=true;const h=vImovel('c1');S.open.c1=o;return h},'AP-02-04, 07 a 11, 15 a 17 · AP-03 · AP-17-01 a 04','anúncio + premissas editáveis'],
  ['imovel-o1','Imóvel (em construção, simulação aberta)',()=>{const o=S.open.o1;S.open.o1=true;const h=vImovel('o1');S.open.o1=o;return h},'AP-14 (26) · AP-17-19','anúncio + premissas editáveis'],
- ['chegar','Chegar lá',()=>vChegar(),'AP-02-05, 06, 14, 18 a 21','fichas fictícias + salário mínimo oficial'],
+ ['chegar','Meu plano (Chegar lá)',()=>vChegar(),'AP-02-05, 06, 14, 18 a 21','fichas fictícias + salário mínimo oficial'],
  ['regioes','Regiões',()=>vRegioes(),'AP-08-02 a 05 · AP-09, 10, 11 por distrito real','mapa e indicadores oficiais dos distritos; anúncios de demonstração'],
  ['empresas','Empresas',()=>vEmpresas(),'AP-12-01, 02, 17, 18, 29, 30 · AP-13-01 a 04 (Fase 3)','demonstração'],
  ['aprender','Aprender',()=>vAprender(),'Aprendizado (recurso anterior preservado)','texto do protótipo'],
@@ -1185,9 +1189,15 @@ function rota(){
  const nl=document.getElementById('nav-lista');if(nl)nl.textContent='Minha lista'+(S.salvos.im.length?` (${S.salvos.im.length})`:'');
  document.querySelectorAll('header nav a').forEach(a=>a.dataset.g===g?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.querySelectorAll('footer nav a').forEach(a=>a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(!['fontes','entregas'].includes(h))marcaAP(app);
+ document.body.classList.toggle('equipe',!!S.equipe);const be=document.getElementById('btn-equipe');if(be){be.setAttribute('aria-pressed',!!S.equipe);be.textContent=S.equipe?'Esconder códigos do escopo':'Mostrar códigos do escopo'}
  if(foco){const el=document.getElementById(foco);el&&el.focus()}
  conta();save();
 }
+// envolve "AP-08-18", "(AP-11-13)", "AP-04-06, 09, 11", "AP-18 (20)" num <span class="ap">, para esconder fora do modo equipe
+const RX_AP=/\s?\(?\bAP-\d{2}(?:-\d{2})?(?:(?:,\s?| a | e |–)\d{2})*(?:\s\(\d+\))?\)?/g;
+function marcaAP(raiz){const w=document.createTreeWalker(raiz,NodeFilter.SHOW_TEXT),ns=[];let n;while(n=w.nextNode())if(/AP-\d{2}/.test(n.nodeValue)&&!n.parentElement.closest('script,textarea,option,.ap'))ns.push(n);
+ for(const t of ns){const f=document.createDocumentFragment();let i=0;t.nodeValue.replace(RX_AP,(m,o)=>{f.append(t.nodeValue.slice(i,o));const s=document.createElement('span');s.className='ap';s.textContent=m;f.append(s);i=o+m.length;return m});f.append(t.nodeValue.slice(i));t.replaceWith(f)}}
 function conta(){
  const c=contar(app.innerHTML);
  $('#cnt').textContent=`Nesta tela: ${c.campos[0]} campos, ${c.escolhas[0]} escolhas e ${c.acoes[0]} ações visíveis juntos · mais ${c.campos[1]+c.escolhas[1]+c.acoes[1]} só ao expandir. Protótipo, dados de demonstração.`;
@@ -1209,6 +1219,7 @@ document.addEventListener('click',e=>{
  else if(a==='salvarIm'){const s=S.salvos.im;s.includes(id)?s.splice(s.indexOf(id),1):s.push(id);rota()}
  else if(a==='addLink'){const u=$('#l-url').value.trim();if(!/^https?:\/\//.test(u)){toast('Cole um endereço que comece com http:// ou https://');return}S.salvos.links.push({url:u,nota:$('#l-nota').value.trim(),quando:quando()});save();$('#l-url').value='';$('#l-nota').value='';toast('Link guardado em Minha lista');if(location.hash==='#salvos')rota()}
  else if(a==='rmLink'){S.salvos.links.splice(+b.dataset.i,1);rota()}
+ else if(a==='equipe'){S.equipe=!S.equipe;rota()}
  else if(a==='abrirSim'){S.open[id]=true;rota();$('#simh')?.focus?.()}
  else if(a==='fecharSim'){S.open[id]=false;rota()}
  else if(a==='reset'){delete S.sim[id];rota()}

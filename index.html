@@ -48,6 +48,7 @@ label>input,label>select,label>textarea{margin-top:4px;color:var(--ink)}
 .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--ln);background:var(--soft)}
 .tag.f{background:var(--st);color:var(--sti);border-color:var(--st)}
 .ph{background:var(--ph);border-radius:8px;display:grid;place-items:center;color:var(--mu);font-size:14px;aspect-ratio:16/10}
+.im-head{display:flex;justify-content:space-between;align-items:start;gap:16px;margin-bottom:8px}.sim-hero{border:2px solid var(--st);padding:24px}.resposta{background:var(--soft);border-radius:8px;padding:16px}.big-v{font-size:36px;font-weight:800;margin:2px 0 4px;line-height:1.15}.big-v span{font-size:16px;font-weight:400;color:var(--mu)}
 .card{display:flex;flex-direction:column;gap:8px;position:relative}.card .ph{aspect-ratio:16/9}.card h3 a{color:inherit;text-decoration:none}.card h3 a:hover{text-decoration:underline}.stretch::after{content:"";position:absolute;inset:0;border-radius:inherit}.card:focus-within{outline:3px solid var(--ink);outline-offset:2px}.card .stretch:focus{outline:none}.renda{margin:auto 0 0;padding-top:8px;border-top:1px solid var(--ln)}.renda b{font-size:18px}
 .price{font-size:24px;font-weight:800}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:15px}
@@ -465,26 +466,26 @@ function vImovel(id,abrir){
  const p=prem(id),r=calc(l,p),e=EMP[l.emp],rp=RESP[l.resp],op=r.op;
  const sit=l.modo==='obra'?`Em construção · ${l.obra.pct}% concluída · previsão ${ymL(ym(l.obra.prev))} · contrato ${ymL(ym(l.obra.contr))}`:'Pronto para morar';
  const pi=precoInfo(l);
- return `<p class="sm"><a href="#explorar">← Explorar</a></p>${tabsIm(l,'imovel')}
+ return `<p class="sm"><a href="#explorar">← Apartamentos</a></p>
+ <div class="im-head"><div><p class="sm mu" style="margin:0">${MODO[l.modo]}${l.tag==='novo'?' · anúncio novo':l.tag==='lancamento'?' · lançamento':''} · ${esc(l.bairro)} · anúncio de demonstração</p>
+  <h1 style="font-size:28px;margin:4px 0">${esc(l.titulo)}</h1>
+  <p style="margin:0"><span class="price">${precoTxt(l)}</span></p>
+  <p class="sm" style="margin:4px 0 0">${l.area} m² · ${l.q} quarto${l.q>1?'s':''} · ${l.b} banheiro${l.b>1?'s':''} · ${l.v?l.v+' vaga'+(l.v>1?'s':''):'sem vaga'} · metrô ${esc(l.metro.est.replace('Estação ',''))} a ${N(l.metro.dist)} m</p></div>
+  <button data-a="salvarIm" data-id="${l.id}" aria-pressed="${S.salvos.im.includes(l.id)}">${S.salvos.im.includes(l.id)?'Salvo na lista':'Salvar imóvel'}</button></div>
+ ${tabsIm(l,'imovel')}
+ <section class="pn sim-hero" id="sim" aria-labelledby="simh">
+  <h2 id="simh" style="margin:0">Quanto preciso ganhar para morar aqui?</h2>
+  <p class="mu sm" style="margin:4px 0 0">Não pedimos seus dados. A conta usa o anúncio e premissas que você pode mudar.</p>
+  ${vSim(l,p,r)}
+ </section>
+ <h2 style="margin-top:28px">Sobre o apartamento</h2>
  <section class="grid side">
   <div class="pn grid g2">
    <div class="ph" aria-hidden="true">Espaço para foto principal</div>
-   <div class="card">
-    <div class="row sm"><span class="tag">${MODO[l.modo]}</span>${tagTxt(l)}<span class="tag">Demonstração</span></div>
-    <h1 style="font-size:28px">${esc(l.titulo)}</h1>
-    <div class="price">${precoTxt(l)}</div>
-    ${dl([['Localização',`${l.bairro}, ${l.regiao}`],['Metragem',`${l.area} m² privativos`],['Quartos',l.q+(l.su?` (${l.su} suíte)`:'')],['Banheiros',l.b],['Garagem',l.v?l.v+' vaga(s)':'Sem vaga'],['Metrô',`${l.metro.est}, ${N(l.metro.dist)} m (${l.metro.min} min a pé)`],['Situação',sit]])}
-    <p class="sm mu">Endereço exato não exibido. Dados do anúncio de demonstração, ${DREF}.</p>
-   </div>
+   <div>${dl([['Localização',`${l.bairro}, ${l.regiao}`],['Metragem',`${l.area} m² privativos`],['Quartos',l.q+(l.su?` (${l.su} suíte)`:'')],['Banheiros',l.b],['Garagem',l.v?l.v+' vaga(s)':'Sem vaga'],['Metrô',`${l.metro.est}, ${N(l.metro.dist)} m (${l.metro.min} min a pé)`],['Situação',sit]])}
+    <p class="sm mu">Endereço exato não exibido. Dados do anúncio de demonstração, ${DREF}.</p></div>
   </div>
-  <aside class="pn"><h3>Pontos de atenção</h3><p class="sm mu">Resumo automático por regras fixas, sem IA.</p><ul class="sm" style="padding-inline-start:18px;margin:0">${atencao(l,r).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
-   <div class="row" style="margin-top:12px"><button data-a="salvarIm" data-id="${l.id}" aria-pressed="${S.salvos.im.includes(l.id)}">${S.salvos.im.includes(l.id)?'Salvo':'Salvar imóvel'}</button><a class="btn" href="#chegar">Quero descobrir como chegar lá</a></div></aside>
- </section>
- <section class="pn" style="margin-top:16px;border:2px solid var(--st)" id="sim" aria-labelledby="simh">
-  <div class="row" style="justify-content:space-between"><h2 id="simh" style="margin:0">Quanto preciso ganhar para morar aqui?</h2>
-  ${S.open[id]?`<button data-a="fecharSim" data-id="${id}">Recolher</button>`:`<button class="pri big" data-a="abrirSim" data-id="${id}">Ver a simulação</button>`}</div>
-  <p class="mu sm" style="margin-top:6px">Não pedimos seus dados. Usamos o anúncio e premissas que você pode mudar.</p>
-  ${S.open[id]?vSim(l,p,r):''}
+  <aside class="pn"><h3>Pontos de atenção</h3><p class="sm mu">Resumo automático por regras fixas, sem IA.</p><ul class="sm" style="padding-inline-start:18px;margin:0">${atencao(l,r).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside>
  </section>
  <section class="grid g3" style="margin-top:16px">
   <div class="pn"><h3>Preço comparado ao mercado</h3>${pi.ok?`<p class="sm"><b>${pi.diff>0?'+':''}${N(pi.diff,1)}%</b> em relação à mediana do R$/m² de ${pi.n} equivalentes anunciados. ${pi.cls}.</p>`:`<p class="sm">Amostra insuficiente: ${pi.n} de ${MINA} equivalentes. Comparação suspensa.</p>`}<p class="sm mu">Amostra de demonstração, preços anunciados.</p><a class="sm" href="#preco-${l.id}">Ver comparação</a></div>
@@ -518,52 +519,48 @@ function vLocFicha(l){const o=l.loc,c=l.custos;return `<details><summary>Condiç
 
 const inp=(id,k,label,p,suf='',extra='')=>`<label>${label}<input id="p-${id}-${k}" data-p="${k}" data-id="${id}" inputmode="decimal" value="${esc(p[k])}" ${extra}>${suf?`<span class="sm mu">${suf}</span>`:''}</label>`;
 function vSim(l,p,r){
- const id=l.id;
- let form=`<h3>Premissas que você pode mudar</h3><p class="sm mu">Todos os percentuais são fictícios, para exercício. Não são regras de banco nem de imobiliária.</p><div class="grid">`;
- form+=inp(id,'pctLiq','Quanto da renda líquida vai para a moradia (%)',p);
- form+=`<label>Calcular a renda sobre<select id="p-${id}-base" data-p="base" data-id="${id}"><option value="sub" ${p.base==='sub'?'selected':''}>Subtotal da moradia</option><option value="total" ${p.base==='total'?'selected':''}>Custo com contas da casa</option></select></label>`;
- if(l.modo==='aluguel'){
-  form+=inp(id,'mult','Critério ilustrativo de renda bruta (× aluguel + condomínio + IPTU)',p);
-  form+=`<label>Garantia<select id="p-${id}-gar" data-p="gar" data-id="${id}">${[['caucao','Caução'],['seguro','Seguro-fiança'],['fiador','Fiador']].map(([k,t])=>`<option value="${k}" ${p.gar===k?'selected':''}>${t}</option>`).join('')}</select></label>`;
+ const id=l.id,isA=l.modo==='aluguel';
+ let pri=inp(id,'pctLiq','Quanto da sua renda líquida pode ir para a moradia (%)',p);
+ let mais=`<label>Calcular a renda sobre<select id="p-${id}-base" data-p="base" data-id="${id}"><option value="sub" ${p.base==='sub'?'selected':''}>Subtotal da moradia</option><option value="total" ${p.base==='total'?'selected':''}>Custo com contas da casa</option></select></label>`;
+ if(isA){
+  pri+=`<label>Garantia<select id="p-${id}-gar" data-p="gar" data-id="${id}">${[['caucao','Caução'],['seguro','Seguro-fiança'],['fiador','Fiador']].map(([k,t])=>`<option value="${k}" ${p.gar===k?'selected':''}>${t}</option>`).join('')}</select></label>`;
+  mais+=inp(id,'mult','Critério ilustrativo de renda bruta (× aluguel + condomínio + IPTU)',p);
  } else {
-  form+=inp(id,'pctBruto','Critério ilustrativo: parcela até quanto da renda bruta (%)',p);
-  if(l.modo==='comprar')form+=inp(id,'entrada','Entrada (% do preço)',p);
-  form+=inp(id,'prazo','Prazo do financiamento (meses)',p);
-  form+=inp(id,'taxa','Taxa de juros ao ano (%)',p,'Fictícia. Consulte bancos e peça o custo efetivo total.');
-  form+=`<label>Sistema de amortização<select id="p-${id}-sis" data-p="sis" data-id="${id}"><option value="SAC" ${p.sis==='SAC'?'selected':''}>SAC (parcela cai com o tempo)</option><option value="Price" ${p.sis==='Price'?'selected':''}>Price (parcela fixa)</option></select></label>`;
-  form+=inp(id,'itbi','ITBI (% do preço)',p,'A alíquota varia por município.');
-  form+=inp(id,'cart','Escritura, registro e certidões (R$)',p);
-  form+=inp(id,'aval','Avaliação e taxas do banco (R$)',p);
+  if(l.modo==='comprar')pri+=inp(id,'entrada','Entrada (% do preço)',p);
+  pri+=inp(id,'prazo','Prazo do financiamento (meses)',p)+inp(id,'taxa','Taxa de juros ao ano (%)',p,'Fictícia. Consulte bancos e peça o custo efetivo total.');
+  if(l.modo==='obra')pri+=inp(id,'alAtual','Seu aluguel atual (R$, opcional)',p,'Fica só neste navegador.','placeholder="Não informado"');
+  mais+=inp(id,'pctBruto','Critério ilustrativo: parcela até quanto da renda bruta (%)',p);
+  mais+=`<label>Sistema de amortização<select id="p-${id}-sis" data-p="sis" data-id="${id}"><option value="SAC" ${p.sis==='SAC'?'selected':''}>SAC (parcela cai com o tempo)</option><option value="Price" ${p.sis==='Price'?'selected':''}>Price (parcela fixa)</option></select></label>`;
+  mais+=inp(id,'itbi','ITBI (% do preço)',p,'A alíquota varia por município.')+inp(id,'cart','Escritura, registro e certidões (R$)',p)+inp(id,'aval','Avaliação e taxas do banco (R$)',p);
   if(l.modo==='obra'){
-   form+=inp(id,'incc','Correção das parcelas da obra (% ao ano)',p,'Fictícia. O índice real varia.');
-   form+=`<label>Planejar a entrega pela<select id="p-${id}-mudBase" data-p="mudBase" data-id="${id}"><option value="prev" ${p.mudBase==='prev'?'selected':''}>Previsão do anúncio</option><option value="contr" ${p.mudBase==='contr'?'selected':''}>Data do contrato</option><option value="tol" ${p.mudBase==='tol'?'selected':''}>Contrato + tolerância</option></select></label>`;
-   form+=inp(id,'gap','Meses entre as chaves e a mudança',p);
-   form+=inp(id,'alAtual','Seu aluguel atual (R$, opcional)',p,'Fica só neste navegador.','placeholder="Não informado"');
+   mais+=inp(id,'incc','Correção das parcelas da obra (% ao ano)',p,'Fictícia. O índice real varia.');
+   mais+=`<label>Planejar a entrega pela<select id="p-${id}-mudBase" data-p="mudBase" data-id="${id}"><option value="prev" ${p.mudBase==='prev'?'selected':''}>Previsão do anúncio</option><option value="contr" ${p.mudBase==='contr'?'selected':''}>Data do contrato</option><option value="tol" ${p.mudBase==='tol'?'selected':''}>Contrato + tolerância</option></select></label>`;
+   mais+=inp(id,'gap','Meses entre as chaves e a mudança',p);
   }
  }
- form+=inp(id,'res','Reserva para imprevistos (meses)',p)+`<p class="sm">Mudança, instalação e reforma: <a href="#custos-${id}">editar na aba Custos até morar</a></p>`;
- form+=`<label class="chk"><input type="checkbox" id="p-${id}-contas" data-p="contas" data-id="${id}" ${p.contas?'checked':''}> Incluir contas da casa (estimativas)</label>`;
- if(p.contas){const tj=(S.salvos.traj[id]||{}).custo;form+=`<div class="grid g2">${inp(id,'energia','Energia (R$)',p)}${inp(id,'gas','Gás (R$)',p)}${inp(id,'internet','Internet (R$)',p)}${l.custos.agua==='sim'?'':inp(id,'agua','Água (R$)',p)}${inp(id,'seguro','Seguro residencial (R$)',p)}${inp(id,'transp','Transporte (R$)',p)}</div>${tj?`<button class="lnk sm" data-a="usarTj" data-id="${id}">Usar o custo de deslocamento que você anotou (${R(+tj)})</button>`:''}`}
- form+=`<button data-a="reset" data-id="${id}">Voltar às premissas iniciais</button></div>`;
- return `<div class="grid side" style="margin-top:12px"><div id="simres-${id}">${vSimRes(l,p,r)}</div><form class="pn" onsubmit="return false" aria-label="Premissas">${form}</form></div>`;
+ mais+=inp(id,'res','Reserva para imprevistos (meses)',p)+`<p class="sm" style="margin:0">Mudança, instalação e reforma: <a href="#custos-${id}">editar na aba Custos até morar</a></p>`;
+ pri+=`<label class="chk"><input type="checkbox" id="p-${id}-contas" data-p="contas" data-id="${id}" ${p.contas?'checked':''}> Incluir contas da casa (estimativas)</label>`;
+ if(p.contas){const tj=(S.salvos.traj[id]||{}).custo;pri+=`<div class="grid g2">${inp(id,'energia','Energia (R$)',p)}${inp(id,'gas','Gás (R$)',p)}${inp(id,'internet','Internet (R$)',p)}${l.custos.agua==='sim'?'':inp(id,'agua','Água (R$)',p)}${inp(id,'seguro','Seguro residencial (R$)',p)}${inp(id,'transp','Transporte (R$)',p)}</div>${tj?`<button class="lnk sm" data-a="usarTj" data-id="${id}">Usar o custo de deslocamento que você anotou (${R(+tj)})</button>`:''}`}
+ const form=`<h3 style="margin-top:0">Ajuste a conta</h3><p class="sm mu">Percentuais fictícios, para exercício. Não são regras de banco nem de imobiliária.</p><div class="grid">${pri}
+  <details data-keep="prem-${id}"${(S.keep||{})['prem-'+id]?' open':''}><summary>Mais premissas</summary><div class="grid">${mais}</div></details>
+  <button data-a="reset" data-id="${id}">Voltar às premissas iniciais</button></div>`;
+ return `<div class="grid side" style="margin-top:14px"><div id="simres-${id}">${vSimRes(l,p,r)}</div><form class="pn" onsubmit="return false" aria-label="Premissas">${form}</form></div>`;
 }
 function vSimRes(l,p,r){
  const id=l.id,isA=l.modo==='aluguel';
  const pr=pergunta(l,r);
- const blocos=`<div class="grid g3">
-  <div class="blk"><h3>Renda de referência</h3>
-   ${r.rendaLiq!=null?`<div class="v">${R(r.rendaLiq)}</div><p class="sm">de <b>renda líquida</b> por mês, para que o ${r.baseLabel} fique em ${p.pctLiq}% dela.</p>`:`<div class="v">—</div><p class="sm"><b>Conclusão suspensa</b>: falta saber ${esc(r.falta.join(' e '))}. Veja as pendências abaixo.</p>`}
-   <p class="sm" style="border-top:1px solid var(--ln);padding-top:8px">${r.rendaBruta!=null?`Critério ilustrativo de crédito: <b>${R(r.rendaBruta)}</b> de renda <b>bruta</b> ${isA?`(${p.mult}× o pacote mensal)`:`(parcela em ${p.pctBruto}% da renda bruta)`}.`:'Critério de renda bruta: não calculável sem os valores que faltam.'}</p>
-   <p class="sm mu">≈ ${r.rendaLiq!=null?N(r.rendaLiq/SM.v,1):'—'} salários mínimos (R$ 1.621, ${SM.ato}).</p></div>
-  <div class="blk"><h3>Quanto vou gastar por mês</h3>
-   <div class="v">${R(r.sub)}</div><p class="sm">${r.partial?'<b>Subtotal parcial</b>: não inclui o que é desconhecido.':`Subtotal da moradia${l.modo==='obra'?' depois da mudança':''}.`}</p>
-   ${p.contas?`<p class="sm">Com contas da casa: <b>${R(r.total)}</b>${r.partial?' (parcial)':''}</p>`:'<p class="sm mu">Sem contas de água, energia, gás e internet. Inclua nas premissas.</p>'}
-   ${l.modo==='obra'?`<p class="sm" style="border-top:1px solid var(--ln);padding-top:8px">Durante a obra: mês típico <b>${R(r.op.tip)}</b>${r.op.al==null?' (sem seu aluguel atual)':''}, mês mais pesado <b>${R(r.op.pico)}</b>.</p>`:''}</div>
-  <div class="blk"><h3>Quanto preciso ter guardado</h3>
-   <div class="v">${R(r.iniTotal)}</div><p class="sm">${r.iniPartial?'<b>Parcial</b>: há itens desconhecidos.':'Dinheiro antes e durante a mudança.'}</p>
-   <p class="sm mu">${l.modo==='comprar'?'Entrada, gastos de compra, mudança e reserva.':l.modo==='obra'?'Sinal, parcelas anuais, chaves, gastos de compra, mudança e reserva. As mensais da obra ficam no custo mensal.':'Garantia, mudança e reserva.'}</p></div>
+ const ml=+((S.meus||{}).liq)||0,gap=ml&&r.rendaLiq!=null?ml-r.rendaLiq:null;
+ const blocos=`<div class="resposta">${r.rendaLiq!=null?`<p class="sm mu" style="margin:0">Renda de referência</p><p class="big-v">${R(r.rendaLiq)} <span>líquidos por mês</span></p>
+   <p class="sm" style="margin:0">Assim o ${r.baseLabel} (${R(p.base==='total'&&p.contas?r.total:r.sub)}) fica em ${p.pctLiq}% da renda. ≈ ${N(r.rendaLiq/SM.v,1)} salários mínimos.</p>`
+   :`<p class="sm mu" style="margin:0">Renda de referência</p><p class="big-v">Ainda não dá para responder</p><p class="sm" style="margin:0">Falta saber <b>${esc(r.falta.join(' e ').replace(/\biptu\b/g,'IPTU'))}</b>. Pergunte ao anunciante: o texto pronto está logo abaixo.</p>`}
+   <p class="sm" style="margin:8px 0 0">${gap==null?(r.rendaLiq!=null?`<a href="#chegar">Comparar com a sua renda em Meu plano</a>`:''):gap>=0?`Sua renda líquida informada (${R(ml)}) <b>cobre</b> essa referência, com ${R(gap)} de folga.`:`Sua renda líquida informada (${R(ml)}) fica <b>${R(-gap)} abaixo</b> dessa referência. <a href="#chegar">Ver como chegar lá</a>`}</p></div>
+ <div class="grid g2" style="margin-top:10px">
+  <div class="blk"><h3>Gasto por mês</h3><div class="v">${R(r.sub)}</div><p class="sm">${r.partial?'<b>Parcial</b>: não inclui o que é desconhecido.':`Subtotal da moradia${l.modo==='obra'?' depois da mudança':''}.`}${p.contas?` Com contas da casa: <b>${R(r.total)}</b>${r.partial?' (parcial)':''}.`:' Sem contas da casa.'}</p>
+   ${l.modo==='obra'?`<p class="sm">Durante a obra: mês típico <b>${R(r.op.tip)}</b>${r.op.al==null?' (sem seu aluguel atual)':''}, mês mais pesado <b>${R(r.op.pico)}</b>.</p>`:''}</div>
+  <div class="blk"><h3>Dinheiro guardado</h3><div class="v">${R(r.iniTotal)}</div><p class="sm">${r.iniPartial?'<b>Parcial</b>: há itens desconhecidos. ':''}${l.modo==='comprar'?'Entrada, gastos de compra, mudança e reserva.':l.modo==='obra'?'Sinal, parcelas anuais, chaves, gastos de compra, mudança e reserva.':'Garantia, mudança e reserva.'}</p></div>
  </div>
- <p class="warn sm" style="margin-top:12px">Isto é uma conta de referência, não uma aprovação de crédito nem de locação. Cada banco ou imobiliária tem suas regras. O que é confortável para uma pessoa pode não ser para outra.</p>`;
+ <p class="sm" style="margin:10px 0 0">${r.rendaBruta!=null?`Critério ilustrativo de crédito: <b>${R(r.rendaBruta)}</b> de renda <b>bruta</b> ${isA?`(${p.mult}× o pacote mensal)`:`(parcela em ${p.pctBruto}% da renda bruta)`}.`:'Critério de renda bruta: não calculável sem os valores que faltam.'}</p>
+ <p class="warn sm" style="margin-top:10px">Conta de referência, não aprovação de crédito nem de locação. Cada banco ou imobiliária tem suas regras.</p>`;
  const lines=r.mens.concat(r.contas.map(x=>({...x,st:x.st||'ok'})));
  const tab=`<h3 style="margin-top:16px">O que entrou na conta mensal</h3><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Valor</th><th>Origem</th><th>Data</th></tr></thead><tbody>
   ${lines.map(x=>`<tr><td>${esc(x.label)}</td><td class="n ${x.st==='desc'?'st-desc':x.st==='na'||x.st==='incl'?'st-na':''}">${esc(x.txt)}</td><td class="sm">${esc(x.o||'—')}</td><td class="sm">${esc(x.d||(x.o?'hoje':'—'))}</td></tr>`).join('')}
@@ -589,7 +586,7 @@ function vSimRes(l,p,r){
   <p><b>Sem duplicação</b>: a água só entra se não estiver no condomínio. O transporte entra uma vez, nas contas da casa. Taxas do banco ficam só em gastos de aquisição.</p>
   <p><b>FGTS, subsídios habitacionais e requisitos de crédito</b>: ainda sem fonte oficial validada no protótipo. Por isso não entram na conta.</p>
   <p><b>Salário mínimo</b>: R$ 1.621, ${SM.ato}, vigente ${SM.vig}. Consultado em ${SM.consulta} em <a href="${SM.url}">planalto.gov.br</a>. ${SM.obs}</p></div></details>`;
- return blocos+pend+tab+ini+fin+obra+como+`<div class="row" style="margin-top:14px"><button class="pri" data-a="salvarSim" data-id="${id}">Salvar esta simulação</button><a class="btn" href="#chegar">Quero descobrir como chegar lá</a></div>`;
+ return blocos+pend+`<details data-keep="conta-${id}"${(S.keep||{})['conta-'+id]?' open':''}><summary>Ver a conta item por item</summary><div>`+tab+ini+fin+obra+`</div></details>`+como+`<div class="row" style="margin-top:14px"><button class="pri" data-a="salvarSim" data-id="${id}">Salvar esta simulação</button><a class="btn" href="#chegar">Quero descobrir como chegar lá</a></div>`;
 }
 
 /* ---------- Chegar lá ---------- */
@@ -1234,7 +1231,7 @@ document.addEventListener('click',e=>{
  else if(a==='apagarTudo'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para confirmar';return}S=S0();try{localStorage.removeItem(KEY)}catch{}rota();toast('Tudo apagado deste navegador')}
 });
 const num=v=>v===''?'':isNaN(+String(v).replace(',','.'))?v:+String(v).replace(',','.');
-document.addEventListener('toggle',e=>{if(e.target.matches?.('details.mais'))S.maisF=e.target.open},true);
+document.addEventListener('toggle',e=>{const t=e.target;if(t.matches?.('details.mais'))S.maisF=t.open;else if(t.dataset?.keep){S.keep=S.keep||{};S.keep[t.dataset.keep]=t.open}},true);
 document.addEventListener('input',e=>{
  const t=e.target,d=t.dataset,v=t.type==='checkbox'?t.checked:t.value;
  if(d.f){ficha()[d.f]=v;reRes()}

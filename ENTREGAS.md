@@ -389,3 +389,43 @@ O contador do protótipo conta botões, campos e escolhas, mas não conta links 
 - Foco do teclado visível no card inteiro.
 - Sem estouro lateral em 1280 px.
 - Salvar continua na página do imóvel.
+
+## Revisão de UX · etapa 3: o simulador como protagonista · 21/12/2026
+
+**Nova ordem da página do imóvel**
+1. Cabeçalho curto com modalidade, distrito, título, preço e uma linha de características. O botão "Salvar imóvel" fica ao lado.
+2. As abas do imóvel, sem mudança.
+3. **"Quanto preciso ganhar para morar aqui?"**, aberto desde o início. Antes ficava fechado atrás do botão "Ver a simulação".
+4. "Sobre o apartamento": foto, ficha resumida e pontos de atenção.
+5. Preço, empresas, região, ficha completa, localização, notas e o restante, como antes.
+
+**O simulador**
+- **A resposta vem primeiro, numa frase grande:** "R$ 12.062 líquidos por mês". Logo abaixo aparece a conta que leva a ela: "Assim o subtotal da moradia (R$ 4.222) fica em 35% da renda", com a equivalência em salários mínimos.
+- **Quando falta dado:** aparece "Ainda não dá para responder · Falta saber condomínio". As pendências e a pergunta pronta para o anunciante ficam logo abaixo.
+- **Comparação com a sua renda:** se a pessoa informou a renda em Meu plano, a página diz se ela cobre a referência, com a folga, ou quanto falta, com o link "Ver como chegar lá". Se não informou, aparece um link para comparar. Esse dado já existia em Meu plano e não é coletado de novo.
+- **Números de apoio:** gasto por mês e dinheiro guardado, em dois blocos. O critério ilustrativo de renda bruta fica numa linha.
+- **"Ajuste a conta":** só as premissas principais ficam à vista:
+  - % da renda para a moradia;
+  - entrada, prazo e taxa (compra);
+  - garantia (aluguel);
+  - seu aluguel atual (obra);
+  - contas da casa.
+
+  As demais ficam em "Mais premissas": base do cálculo, critério de renda bruta, sistema de amortização, ITBI, cartório, avaliação, correção da obra, data de entrega, intervalo até a mudança e reserva.
+- **Em "Ver a conta item por item":** as tabelas do mês e do dinheiro inicial, o financiamento e o gráfico da obra mês a mês. "Como calculamos" continua no fim.
+- As caixas "Mais premissas" e "Ver a conta item por item" continuam abertas depois que uma premissa muda.
+
+**Na página do imóvel (simulação de aluguel a1)**
+
+| | Antes | Agora |
+|---|---|---|
+| Campos visíveis | 4 | 2 |
+| Escolhas visíveis | 3 | 2 |
+| Itens só ao expandir | 4 | 7 |
+
+**Conferido:**
+- 32 de 32 testes passam.
+- Mudar o percentual recalcula a resposta: R$ 12.062 com 35% e R$ 14.073 com 30% (c1).
+- "Voltar às premissas iniciais" restaura os valores.
+- A comparação com a renda informada aparece nos dois casos, cobre e fica abaixo.
+- Sem erros no console e sem estouro lateral em 1280 px.

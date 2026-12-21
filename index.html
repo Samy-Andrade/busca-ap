@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Busca AP · Protótipo</title>
-<meta name="claude:search" content="Protótipo navegável de um buscador de apartamentos, em branco e cinzas quentes com detalhes em ameixa. A pessoa explora anúncios de demonstração para comprar, comprar na planta ou alugar, abre um imóvel e vê quanto precisaria ganhar por mês, quanto gastaria por mês e quanto precisaria ter guardado. Inclui simulador reverso de renda, comparação de preço com imóveis equivalentes, roteiro de visita, checklist de documentos, orçamento até a mudança e comparação lado a lado.">
+<title>Achapê · Protótipo</title>
+<meta name="claude:search" content="Achapê: protótipo navegável de um buscador de apartamentos, em lilás crepúsculo, roxo noite e névoa, com uma janela acesa como marca. A pessoa explora anúncios de demonstração para comprar, comprar na planta ou alugar, abre um imóvel e vê quanto precisaria ganhar por mês, quanto gastaria por mês e quanto precisaria ter guardado. Inclui simulador reverso de renda, comparação de preço com imóveis equivalentes, roteiro de visita, checklist de documentos, orçamento até a mudança e comparação lado a lado.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F6F6F7,#17151A);--pn:light-dark(#FFFFFF,#211E25);--ink:light-dark(#24232A,#EDEBF0);--mu:light-dark(#65636C,#A9A5B1);--ln:light-dark(#E5E5E9,#37333D);--lns:light-dark(#C9C7CF,#4C4753);--field:light-dark(#8A8792,#7D7886);--ph:light-dark(#ECEBEF,#2B2730);--st:light-dark(#6E4A61,#D7B3CA);--sth:light-dark(#5C3C51,#E6C8DB);--sti:light-dark(#FFFFFF,#1E141B);--acc-mid:light-dark(#8E657E,#C29BB4);--acc-soft:light-dark(#F1E5ED,#3B2B36);--acc-softer:light-dark(#F8F2F6,#2A2029);--c1:light-dark(#A9A5B1,#6A6572);--c2:light-dark(#DAD7DF,#403C46);--soft:light-dark(#F0EFF2,#1C1A20);--sh1:0 1px 2px rgba(36,35,42,.05),0 2px 8px rgba(36,35,42,.04);--focus:0 0 0 2px var(--pn),0 0 0 4px var(--acc-mid)}
+:root{color-scheme:light dark;--bg:light-dark(#F9F9FB,#241A33);--pn:light-dark(#FFFFFF,#2F2343);--ink:light-dark(#37274E,#F9F9FB);--mu:light-dark(#6B6480,#C3BCD4);--ln:light-dark(#E7E5EE,#45385C);--lns:light-dark(#CBC6D8,#5B4D74);--field:light-dark(#857E99,#9086A8);--ph:light-dark(#EFEDF5,#3A2D50);--st:light-dark(#37274E,#B9B7EA);--sth:light-dark(#241A33,#D3D2F3);--sti:light-dark(#FFFFFF,#241A33);--acc-mid:light-dark(#6F6CC4,#B9B7EA);--acc-soft:light-dark(#E6E5F7,#4A3B68);--acc-softer:light-dark(#F1F0FA,#3A2D52);--crep:#908ED7;--noite:#37274E;--luz:#FFCB8E;--telhado:#CF8ED7;--hero:light-dark(#908ED7,#37274E);--c1:light-dark(#ADA6C2,#76698F);--c2:light-dark(#DDD9E7,#45385C);--soft:light-dark(#F3F2F8,#2A1F3B);--sh1:0 1px 2px rgba(55,39,78,.06),0 2px 8px rgba(55,39,78,.05);--focus:0 0 0 2px var(--pn),0 0 0 4px var(--acc-mid);--tit:"Familjen Grotesk",Figtree,system-ui,sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 h1{font-size:clamp(28px,3vw,40px);line-height:1.08;margin:0 0 10px}
 h2{font-size:22px;line-height:1.2;margin:0 0 10px}
@@ -90,41 +90,47 @@ pre{white-space:pre-wrap;background:var(--soft);padding:12px;border-radius:8px;f
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 
-/* ---------- identidade: neutros quentes, ameixa só para ação e seleção, nunca para veredito ---------- */
+/* ---------- identidade Achapê: Crepúsculo para fundos e ícone, Noite para texto e botões, Névoa nas páginas, Luz só para o que foi achado ---------- */
 a{color:var(--st);text-underline-offset:3px}a:hover{color:var(--sth)}
+h1,h2,h3,.price,.big-v,.blk .v,.pv-r b,.logo{font-family:var(--tit)}
 h1,h2{letter-spacing:-.02em;font-weight:700}h1{text-wrap:balance}h3{font-weight:600}
 header{background:color-mix(in srgb,var(--pn) 92%,transparent);backdrop-filter:saturate(1.4) blur(10px)}
 header .wrap{min-height:68px;gap:28px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--ink);letter-spacing:-.01em}.logo:hover{color:var(--ink)}
-.logo i{width:32px;height:32px;border-radius:10px;background:var(--st);color:var(--sti);display:grid;place-items:center}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;color:var(--ink);letter-spacing:-.03em;line-height:1}.logo:hover{color:var(--ink)}
+.logo i{display:block;width:32px;height:32px}.logo svg{display:block}
 header nav a{border-radius:999px;padding:9px 16px;font-weight:500;font-size:15px;color:var(--mu)}header nav a:hover{background:var(--soft);color:var(--ink)}
 header nav a[aria-current=page]{background:var(--acc-soft);color:var(--ink);font-weight:600}
 .demo{background:var(--soft);color:var(--mu);border-bottom:1px solid var(--ln);font-size:13px}.demo b{color:var(--ink)}.demo a{color:var(--mu)}
-.pn{border-radius:14px;border-color:var(--ln);box-shadow:var(--sh1);padding:20px}
-details{border-radius:14px;border-color:var(--ln)}
+.pn{border-radius:16px;border-color:var(--ln);box-shadow:var(--sh1);padding:20px}
+details{border-radius:16px;border-color:var(--ln)}
 button,.btn{border-radius:999px;border:1.5px solid var(--lns);font-weight:600;font-size:15px;padding:9px 18px;transition:background .15s,border-color .15s,color .15s}
 button:hover,.btn:hover{border-color:var(--acc-mid);background:var(--acc-softer);color:var(--ink)}
 .pri,button.pri,.btn.pri{background:var(--st);border-color:var(--st);color:var(--sti)}.pri:hover,button.pri:hover,.btn.pri:hover{background:var(--sth);border-color:var(--sth);color:var(--sti)}
 .lnk,button.lnk{border:0;background:none;padding:0;min-height:0;color:var(--st);font-weight:500}.lnk:hover{background:none;color:var(--sth)}
 :focus-visible{outline:2px solid var(--acc-mid);outline-offset:2px}button:focus-visible,.btn:focus-visible{outline:none;box-shadow:var(--focus)}
-input,select,textarea{border:1.5px solid var(--field);border-radius:8px}input:hover,select:hover,textarea:hover{border-color:var(--mu)}
+input,select,textarea{border:1.5px solid var(--field);border-radius:10px}input:hover,select:hover,textarea:hover{border-color:var(--mu)}
 input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc-mid);outline-offset:1px;border-color:var(--acc-mid)}
 input[type=checkbox],input[type=radio]{accent-color:var(--st)}
 label{color:var(--mu);font-weight:500}
 .tag{border-radius:999px;border-color:var(--ln);background:var(--soft)}.tag.f{background:var(--acc-soft);color:var(--ink);border-color:var(--acc-soft)}
 .tabs [role=tab][aria-selected=true],.seg button[aria-pressed=true],.tabs .btn.pri{background:var(--acc-soft);color:var(--ink);border-color:var(--acc-mid)}
 .seg{border:1.5px solid var(--lns);border-radius:999px;background:var(--pn)}.seg button{border:0;border-right:1px solid var(--ln);border-radius:0;font-weight:500}.seg button[aria-pressed=true]{font-weight:600}
-.hero{background:var(--pn);padding:clamp(24px,4vw,44px)}.hero-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}}
-.previa{display:grid;gap:6px;padding:22px;border-radius:14px;background:var(--acc-softer);border:1px solid var(--acc-soft);color:var(--ink);text-decoration:none;transition:border-color .15s}.previa:hover{border-color:var(--acc-mid);color:var(--ink)}.pv-t{font-size:17px}.pv-r{display:grid;margin-top:10px;padding-top:12px;border-top:1px solid var(--acc-soft)}.pv-r b{font-size:34px;letter-spacing:-.02em;line-height:1.1}.hero h1{font-size:clamp(32px,3.4vw,44px);line-height:1.08}
-.ph{background:linear-gradient(135deg,var(--ph),var(--soft));border-radius:10px}
-.card{transition:box-shadow .2s,border-color .2s}.card:hover{border-color:var(--lns);box-shadow:0 2px 4px rgba(36,35,42,.05),0 12px 28px rgba(36,35,42,.09)}
+.hero{background:var(--hero);border:0;box-shadow:none;color:var(--ink);padding:clamp(24px,4vw,48px)}.hero h1{font-size:clamp(34px,3.6vw,48px);line-height:1.05;color:var(--ink)}.hero p,.hero .mu{color:var(--ink)}
+.hero a:not(.pri):not(.previa){color:var(--ink)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}@media(max-width:900px){.hero-in{grid-template-columns:minmax(0,1fr)}}
+.previa{display:grid;gap:6px;padding:22px;border-radius:16px;background:var(--pn);border:0;color:var(--ink);text-decoration:none;box-shadow:0 12px 28px rgba(55,39,78,.18)}.previa:hover{color:var(--ink);outline:2px solid var(--ink)}.pv-t{font-size:17px}
+.pv-r{display:grid;margin-top:6px}.pv-r b{font-size:36px;letter-spacing:-.02em;line-height:1.1}
+.fachada{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0 4px;padding:12px;border-radius:12px;background:var(--noite)}.fachada i{display:block;aspect-ratio:1/1.1;border-radius:999px 999px 4px 4px;background:#5A4A78}.fachada i.acesa{background:var(--luz)}
+.ph{background:linear-gradient(135deg,var(--ph),var(--soft));border-radius:12px}
+.card{transition:box-shadow .2s,border-color .2s}.card:hover{border-color:var(--lns);box-shadow:0 2px 4px rgba(55,39,78,.06),0 12px 28px rgba(55,39,78,.12)}
 .card:focus-within{outline:2px solid var(--acc-mid);outline-offset:2px}
 .price{font-weight:700;letter-spacing:-.01em}.renda b{color:var(--ink)}
+button[data-a=salvarIm][aria-pressed=true]{background:var(--luz);border-color:var(--luz);color:var(--noite)}
 .sim-hero{border:1px solid var(--acc-soft);background:var(--acc-softer);box-shadow:none}
-.resposta{background:var(--pn);border:1px solid var(--ln);border-radius:14px;padding:20px}
-.big-v{font-weight:700;letter-spacing:-.02em;font-size:clamp(32px,3vw,40px)}
-.blk{border:1px solid var(--ln);border-radius:14px;background:var(--pn)}.blk .v{font-weight:700;letter-spacing:-.01em}
-.warn{border:1px solid var(--lns);border-left:4px solid var(--mu);border-radius:8px;background:var(--pn)}
+.resposta{background:var(--pn);border:1px solid var(--ln);border-radius:16px;padding:20px}
+.big-v{font-weight:700;letter-spacing:-.02em;font-size:clamp(34px,3.2vw,44px)}
+.blk{border:1px solid var(--ln);border-radius:16px;background:var(--pn)}.blk .v{font-weight:700;letter-spacing:-.01em}
+.warn{border:1px solid var(--lns);border-left:4px solid var(--mu);border-radius:10px;background:var(--pn)}
 .bar{border-radius:999px;border-color:var(--ln)}
 .s1{background:var(--acc-mid)}.s2{background:var(--c1)}
 th{color:var(--mu)}th,td{border-bottom-color:var(--ln)}
@@ -136,7 +142,7 @@ footer{background:var(--pn);margin-top:24px}
 <body>
 <a class="skip" href="#app">Pular para o conteúdo</a>
 <header><div class="wrap">
-<a class="logo" href="#explorar"><i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11 12 4l8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></i>Busca AP</a>
+<a class="logo" href="#explorar" aria-label="Achapê, início"><i aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="#908ED7"/><path d="M9 12.5 16 7l7 5.5" fill="none" stroke="#37274E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 26v-5.5a5.5 5.5 0 0 1 11 0V26z" fill="#FFCB8E" stroke="#37274E" stroke-width="2"/></svg></i><span>achapê</span></a>
 <nav aria-label="Principal">
 <a href="#explorar" data-g="explorar">Apartamentos</a><a href="#regioes" data-g="regioes">Regiões</a><a href="#chegar" data-g="plano">Meu plano</a><a href="#salvos" data-g="lista" id="nav-lista">Minha lista</a>
 </nav></div></header>
@@ -479,7 +485,7 @@ function vExplorar(){
  return `<section class="pn hero"><div class="hero-in"><div><h1>Quanto você precisaria ganhar para morar aqui?</h1>
  <p class="mu">Escolha um apartamento e veja a renda mensal necessária, com todos os custos. Sem cadastro e sem pedir sua renda.</p>
  <div class="row" style="margin-top:14px"><a class="btn pri" href="#simular-a1">Ver um exemplo pronto</a><a class="sm" href="#simular-a2">ou um exemplo com dado faltando</a></div></div>
- <a class="previa" href="#simular-a1" aria-label="Exemplo: ${esc(ex.titulo)}, renda de referência ${R(er.rendaLiq)} por mês"><span class="sm mu">Exemplo · ${MODO[ex.modo]} em ${esc(ex.bairro)}</span><b class="pv-t">${esc(ex.titulo)}</b><span class="sm">${R(ex.custos.aluguel.v)} de aluguel + condomínio e IPTU = <b>${R(er.sub)}</b> por mês</span><span class="pv-r"><span class="sm mu">Renda de referência</span><b>${R(er.rendaLiq)}</b><span class="sm mu">líquidos por mês, com a moradia em 35% da renda</span></span></a></div></section>
+ <a class="previa" href="#simular-a1" aria-label="Exemplo: ${esc(ex.titulo)}, renda de referência ${R(er.rendaLiq)} por mês"><span class="sm mu">Exemplo · ${MODO[ex.modo]} em ${esc(ex.bairro)}</span><b class="pv-t">${esc(ex.titulo)}</b><span class="sm">${R(ex.custos.aluguel.v)} de aluguel + condomínio e IPTU = <b>${R(er.sub)}</b> por mês</span><span class="fachada" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i${i===9?' class="acesa"':''}></i>`).join('')}</span><span class="pv-r"><span class="sm mu">Renda de referência</span><b>${R(er.rendaLiq)}</b><span class="sm mu">líquidos por mês, com a moradia em 35% da renda</span></span></a></div></section>
  <form class="busca" id="ff" onsubmit="return false" aria-label="Buscar apartamentos">
   <div class="seg" role="group" aria-label="O que você procura">${[['comprar','Comprar pronto'],['obra','Em construção'],['aluguel','Alugar'],['todos','Todos']].map(([k,t])=>`<button type="button" data-a="modo" data-v="${k}" aria-pressed="${f.modo===k}">${t}</button>`).join('')}</div>
   <label>Bairro, estação ou texto<input id="f-q" data-f="q" value="${esc(f.q)}" placeholder="Ex.: Santana"></label>
@@ -807,7 +813,7 @@ function vSalvos(){
  <div class="pn" style="margin-top:16px"><h2>Acompanhar a mudança</h2><div class="grid g4">${MUD.map((t,i)=>`<label class="chk"><input type="checkbox" id="mud-${i}" data-mud="${i}" ${s.mud[i]?'checked':''}> ${t}</label>`).join('')}</div></div>
  <details><summary>Copiar ou apagar meus dados</summary><div><div class="row"><button data-a="copiarDados">Copiar meus dados</button><button data-a="apagarTudo">Apagar tudo deste navegador</button></div><p class="sm mu">Apagar remove buscas, salvos, notas e seus números. Os anúncios de exemplo continuam.</p></div></details>`;
 }
-const convite=()=>`Estou comparando apartamentos no Busca AP (protótipo, dados de demonstração):\n${S.salvos.im.map(id=>'• '+(byId(id)?.titulo||id)).join('\n')||'• (nenhum imóvel salvo ainda)'}\nQuer olhar comigo?`;
+const convite=()=>`Estou comparando apartamentos no Achapê (protótipo, dados de demonstração):\n${S.salvos.im.map(id=>'• '+(byId(id)?.titulo||id)).join('\n')||'• (nenhum imóvel salvo ainda)'}\nQuer olhar comigo?`;
 
 /* ---------- Fase 2: abas do imóvel ---------- */
 const SUB=[['imovel','Resumo e simulação'],['preco','Preço'],['visita','Visita'],['predio','Prédio e garagem'],['anunciante','Anunciante'],['docs','Documentos'],['custos','Custos até morar'],['analise','Análise']];

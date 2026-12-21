@@ -485,3 +485,58 @@ O foco dos campos de texto virou um contorno ameixa de 2 px, porque o anel claro
 - Sem erros de código no console.
 
 O carregamento da fonte é bloqueado no visualizador local. Nesse caso a página usa a fonte do sistema.
+
+## Identidade visual Achapê (aprovada) · 21/12/2026
+
+**Decisão:** a identidade "Achapê identidade visual V01" foi aprovada e substitui a identidade provisória da etapa 5. O produto passa a se chamar **Achapê**. O título, a marca e o texto de convite foram atualizados.
+
+**O que entrou**
+
+Cores:
+- **Crepúsculo #908ED7:** fundo do topo da página inicial e do ícone.
+- **Noite #37274E:** textos, botões principais, logotipo e fachada.
+- **Névoa #F9F9FB:** fundo das páginas.
+- **Luz #FFCB8E:** reservada ao que foi achado. Aparece só na janela acesa (marca e fachada da prévia) e no botão "Salvo na lista".
+- **Telhado #CF8ED7:** apoio, guardado para selo e brindes, ainda sem uso nas telas.
+- **Seleção:** tom claro de crepúsculo (#E6E5F7) com contorno #6F6CC4.
+- **Vereditos:** nenhuma cor da marca indica veredito. O mapa e as comparações seguem em tons neutros.
+
+Tipografia:
+- **Familjen Grotesk:** títulos, preços e valores.
+- **Figtree:** textos, filtros e botões.
+
+Marca:
+- **Ícone:** acento-telhado sobre uma janela em arco acesa, num quadrado crepúsculo.
+- **Palavra:** "achapê" em minúsculas.
+
+Página inicial:
+- O topo ficou em crepúsculo.
+- A prévia do exemplo ganhou a fachada de janelas em arco, com uma só acesa: "a luz acesa é o achado".
+
+Versão noturna:
+- Fundo #241A33, painéis #2F2343, topo em Noite.
+- Botões em crepúsculo claro (#B9B7EA) com texto escuro.
+- Ativada pelo tema do aparelho.
+
+**Ajuste para acessibilidade:** texto branco sobre Crepúsculo tem só 3,0:1. Por isso, sobre Crepúsculo o texto é sempre Noite (4,5:1), e os botões principais são Noite com texto branco (13,4:1). O Crepúsculo puro não é usado para texto sobre fundo claro (2,8:1).
+
+**Contraste medido**
+
+| Par | Claro | Noturno |
+|---|---|---|
+| Texto | 12,8:1 | 15,7:1 |
+| Texto secundário | 4,8 a 5,3:1 | 8,0:1 |
+| Botão principal | 13,4:1 | 8,7:1 |
+| Seleção | 10,8:1 | 9,4:1 |
+| Foco | 4,6:1 | 8,7:1 |
+| Borda de campo | 3,9:1 | 4,3:1 |
+| "Salvo" (Noite sobre Luz) | 9,1:1 | — |
+
+**Conferido:**
+- 32 de 32 testes passam.
+- Sem NaN ou "undefined" nas 18 telas.
+- Sem estouro lateral em 1280 e em 400 px.
+- As fontes carregam.
+- O tema noturno foi verificado.
+
+**Fora do protótipo:** o repositório e o endereço continuam como `busca-ap`. Renomear é decisão da equipe.

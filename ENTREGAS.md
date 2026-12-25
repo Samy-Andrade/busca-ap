@@ -540,3 +540,24 @@ Versão noturna:
 - O tema noturno foi verificado.
 
 **Fora do protótipo:** o repositório e o endereço continuam como `busca-ap`. Renomear é decisão da equipe.
+
+---
+
+## Mudança de direção: tudo primeiro, ficha depois · 24/12/2026
+
+Pedido: a pessoa não escolhe nada para começar. Ela entra e vê tudo o que existe, do país inteiro, por ordem de publicação e atualização. O apartamento ideal vem depois, num pop-up simples. A conta usa 80% da renda, não 35%. Faltavam nota, corretoras e fama, e a interface estava confusa.
+
+**O que mudou**
+- **Novidades** (página inicial): 309 anúncios fictícios em 41 cidades, dos 26 estados e do DF, do mais recente ao mais antigo, sem filtro ao abrir.
+- **Filtros** em janela própria, com contagem ao vivo e etiquetas removíveis.
+- **Para mim:** pop-up com dois caminhos (já tenho ideia, ainda não sei) e resultado com o motivo de cada apartamento.
+- **80% da renda** em todas as contas e no corte da ficha.
+- **Nota Achapê** do apartamento e **fama** da empresa, com regra aberta.
+- **Corretoras:** ranking de imobiliárias, construtoras e corretores.
+- **Página do imóvel** refeita: três números, nota, quem anuncia e preço antes do simulador.
+- **Conta mensal:** entraram estacionamento adicional (AP-03-09), taxas extras (AP-03-10) e manutenção (AP-03-11). O registro da Fase 1 dizia "AP-03 (todos)", e isso estava errado até hoje.
+- Nove correções, listadas na seção 15 de `PROJETO_ACHAPE.md`.
+
+**Verificado:** 39 testes passam; 443 telas em 1280 px e 60 em 390 px sem erro de valor nem estouro lateral; Novidades em 1440 px e no tema noturno; filtros, pop-up, salvar e voltar testados com cliques.
+
+**Não verificado:** uso só com teclado, leitor de tela, todas as telas em 1440 px e as fontes da marca nesta versão. Nenhuma caixa do escopo foi marcada.

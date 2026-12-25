@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Achapê · Protótipo</title>
-<meta name="claude:search" content="Achapê: protótipo navegável de um buscador de apartamentos, em lilás crepúsculo, roxo noite e névoa, com uma janela acesa como marca. A pessoa explora anúncios de demonstração para comprar, comprar na planta ou alugar, abre um imóvel e vê quanto precisaria ganhar por mês, quanto gastaria por mês e quanto precisaria ter guardado. Inclui simulador reverso de renda, comparação de preço com imóveis equivalentes, roteiro de visita, checklist de documentos, orçamento até a mudança e comparação lado a lado.">
+<meta name="claude:search" content="Achapê: protótipo de um buscador de apartamentos do Brasil inteiro. A pessoa entra e vê tudo o que foi publicado ou atualizado, do mais recente ao mais antigo, com preço, gasto por mês, nota do apartamento e fama da imobiliária ou construtora. Um pop-up opcional faz poucas perguntas e mostra os apartamentos que combinam com a pessoa. Anúncios e empresas são fictícios.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
@@ -136,6 +136,70 @@ button[data-a=salvarIm][aria-pressed=true]{background:var(--luz);border-color:va
 th{color:var(--mu)}th,td{border-bottom-color:var(--ln)}
 footer{background:var(--pn);margin-top:24px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ---------- feed, pop-ups e imóvel ---------- */
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{flex:none;display:block}
+body.travado{overflow:hidden}
+main.wrap{padding-top:20px;padding-bottom:40px}
+header .wrap{flex-wrap:nowrap}header nav a{white-space:nowrap}
+.abre{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:var(--hero);border-radius:20px;padding:clamp(18px,2vw,24px) clamp(20px,2.6vw,32px)}
+.abre h1{font-size:clamp(25px,2.5vw,32px);margin:0 0 6px}.abre p{margin:0;max-width:52ch}.abre-c{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:flex-end}.abre-c a:not(.btn){color:var(--ink)}
+.barra{display:flex;gap:10px;margin-top:18px;align-items:center}.barra label{flex:0 1 200px}.barra .b-q{flex:1 1 260px;position:relative}.b-q .ic{position:absolute;left:14px;top:13px;color:var(--mu);pointer-events:none}.barra input,.barra select{margin:0;border-radius:999px;min-height:46px;padding-inline:16px}.barra .b-q input{padding-left:42px}.barra button{min-height:46px;white-space:nowrap}
+.abas{display:flex;gap:22px;border-bottom:1px solid var(--ln);margin:16px 0 0;overflow-x:auto;scrollbar-width:none}
+.abas button,.abas a{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:10px 2px;min-height:44px;color:var(--mu);font-weight:600;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;font-size:15px}
+.abas button:hover,.abas a:hover{background:none;color:var(--ink);border-bottom-color:var(--lns)}.abas button[aria-pressed=true],.abas a[aria-current=page]{color:var(--ink);border-bottom-color:var(--acc-mid)}
+.abas button:focus-visible,.abas a:focus-visible{outline:2px solid var(--acc-mid);outline-offset:-3px;box-shadow:none}
+.chips{margin-top:12px;gap:8px}.chip{min-height:38px;padding:6px 14px;font-size:14px;font-weight:500}.chip[aria-selected=true],.chip[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc-mid)}.chips .lnk{padding:8px;min-height:38px;font-size:14px;text-decoration:underline}
+.linha-res{display:flex;justify-content:space-between;gap:16px;align-items:center;margin:16px 0 0;flex-wrap:wrap}.linha-res p{margin:0}.linha-res label{display:flex;align-items:center;gap:10px;white-space:nowrap}.linha-res select{margin:0;width:auto;min-height:44px}
+.g-t{font-size:18px;margin:26px 0 12px}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:12px}.g-t+.feed{margin-top:0}
+.card{padding:0;gap:0;background:var(--pn);border:1px solid var(--ln);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.c-foto{position:relative;aspect-ratio:16/9;background:var(--ph)}.c-foto svg:not(.ic),.im-foto svg,.mini-f svg{width:100%;height:100%;display:block}
+.c-ev{position:absolute;left:10px;top:10px;background:var(--pn);color:var(--ink);border-radius:999px;padding:4px 11px;font-size:13px;max-width:calc(100% - 74px)}
+.redondo{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;border-radius:50%;flex:none}.redondo-v{width:44px}.c-foto .redondo{position:absolute;right:8px;top:8px;z-index:2;border-color:transparent}
+button[data-a=salvarIm][aria-pressed=true] .ic{fill:currentColor}
+.c-corpo{padding:14px 16px 12px;display:grid;gap:6px;flex:1;align-content:start}.c-corpo p{margin:0;font-size:14.5px;line-height:1.45}.c-corpo h3{margin:0;font-size:17px;line-height:1.25}
+.c-l1{display:flex;justify-content:space-between;align-items:center;gap:10px}.card .price{font-size:25px;line-height:1.1}.price small,.im-p small{font:500 14px Figtree,system-ui,sans-serif;color:var(--mu);letter-spacing:0}
+.pil{background:var(--acc-soft);border-radius:999px;padding:4px 11px;font-size:13px;white-space:nowrap}.pil b{font-size:15px}
+.card .c-conta{border-top:1px solid var(--ln);padding-top:9px;margin-top:3px}
+.c-emp{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:3px 10px;align-items:center;padding:11px 16px 13px;background:var(--soft);color:var(--ink);text-decoration:none;font-size:14px;min-height:44px}.c-emp:hover .c-emp-n{text-decoration:underline}.c-emp:hover{color:var(--ink)}.c-emp-n{font-weight:600;flex:1 1 100%}
+.estrela{color:var(--acc-mid)}
+.fama{font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.fama::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--acc-mid);flex:none}.fama.f1::before{background:linear-gradient(0deg,var(--acc-mid) 70%,var(--lns) 70%)}.fama.f2::before{background:linear-gradient(0deg,var(--acc-mid) 50%,var(--lns) 50%)}.fama.f3::before{background:var(--pn);border:2px solid var(--ink)}.fama.f4{color:var(--mu);font-weight:500}.fama.f4::before{background:none;border:1.5px dashed var(--mu)}
+.mais-b{text-align:center;margin:26px 0 0}.vazio{text-align:center;padding:40px 20px;margin-top:18px}
+.comb{list-style:none;margin:4px 0 0;padding:9px 0 0;border-top:1px solid var(--ln);display:grid;gap:5px;font-size:14px}.comb li{display:flex;gap:8px;align-items:start;line-height:1.35}.comb li>.ic,.comb li>span[aria-hidden]{flex:none;width:16px;margin-top:1px;text-align:center}.comb .s .ic{color:var(--acc-mid)}.comb .n,.comb .d{color:var(--mu)}.comb.larg{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));border:0;padding:0;font-size:15px}
+dialog{border:0;padding:0;border-radius:22px;background:var(--pn);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:min(780px,calc(100dvh - 24px));box-shadow:0 24px 70px rgba(36,26,51,.35)}dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:rgba(36,26,51,.55)}
+.d-topo{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px 8px 24px}.d-topo:has(.prog){padding-left:18px}.d-topo h2{margin:0}.d-corpo{padding:8px 24px 20px;overflow-y:auto;flex:1}.d-pe{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid var(--ln)}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font:600 17px var(--tit);padding:0;margin-bottom:8px}dialog .grid.g2{gap:12px}.cks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 14px;margin-top:8px}
+.prog{flex:1;height:6px;border-radius:9px;background:var(--ph);overflow:hidden}.prog span{display:block;height:100%;background:var(--acc-mid);border-radius:9px;transition:width .25s}
+.wiz{padding-top:18px;min-height:330px}.wiz h2{font-size:28px;margin-bottom:6px;outline:none}.wiz .ops{display:grid;gap:10px;margin-top:18px}.wiz .ops.cur{grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}.opc{display:grid;gap:2px;justify-items:start;text-align:start;border-radius:14px;padding:13px 18px;min-height:56px;align-content:center;font-weight:500}.opc b{font-size:17px;font-weight:600}.opc span{color:var(--mu);font-size:14px}.opc[aria-pressed=true]{background:var(--acc-soft);border-color:var(--acc-mid)}.sug{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 14px}.wiz .grid{margin-top:18px}
+.convite{max-width:640px;margin:8vh auto;text-align:center;display:grid;gap:12px;justify-items:center}.convite p{margin:0}
+.volta{margin:0 0 10px}.mini{display:flex;gap:14px;align-items:center}.mini>div:nth-child(2){flex:1}.mini-f{width:84px;height:56px;border-radius:10px;overflow:hidden;flex:none}.mini a{text-decoration:none}
+.abas.im-abas{margin:8px 0 20px}
+.im{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(18px,3vw,36px);align-items:center}.im-foto{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/11;background:var(--ph)}.im-res h1{font-size:clamp(26px,2.6vw,34px);margin:4px 0 6px}.im-p{font:700 clamp(32px,3.2vw,42px)/1.1 var(--tit);letter-spacing:-.02em;margin:0 0 6px}.im-f{margin:0 0 14px}
+.contas3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--ln);margin-bottom:16px}.contas3>div{padding:12px 14px;border-left:1px solid var(--ln);display:grid;gap:2px;align-content:start}.contas3>div:first-child{border:0;padding-left:0}.contas3 span{font-size:14px;color:var(--mu)}.contas3 b{font:700 22px/1.15 var(--tit)}.contas3 small{font-size:13px;color:var(--mu);line-height:1.35}
+.im2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}.im2 p{margin:0 0 8px}.q-n{font-size:17px}.q-n a{font-weight:600}
+.tit-n{display:flex;justify-content:space-between;align-items:center}.nota-g{font:700 38px/1 var(--tit);letter-spacing:-.02em}
+.nb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 34px;gap:10px;align-items:center;font-size:14px;padding:5px 0}.nb b{text-align:end}.nb-b{height:8px;border-radius:9px;background:var(--ph);overflow:hidden}.nb-b i{display:block;height:100%;background:var(--acc-mid);border-radius:9px}
+details.leve{border:0;background:none;margin-top:6px}details.leve>summary{padding:10px 0;font-size:14px;color:var(--mu)}details.leve>div{padding:0}
+.h-sec{margin:30px 0 12px}.fatos3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 40px}.fatos3 .kv{gap:7px 14px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}.fatos3 dd{overflow-wrap:anywhere}.fatos3 p{margin:10px 0 0}
+.sim-hero{margin-top:26px}.sim-hero>h2{outline:none}.olho{margin:0;padding-left:20px}.olho li{margin:5px 0}
+.emps{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:16px;margin-top:20px}.emp{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px}.emp h2{font-size:20px;margin:0 0 4px}.emp h2 a{text-decoration:none}.emp h2 a:hover{text-decoration:underline}.emp p{margin:0 0 6px}.emp-n{display:grid;gap:4px;align-content:start}.emp button{margin-top:6px}
+.ufs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}.ufs button{justify-content:space-between;border-radius:12px;font-weight:500}
+@media(max-width:1000px){.im2,.fatos3{grid-template-columns:minmax(0,1fr)}.im{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+ .wrap{padding-inline:16px}.abre{grid-template-columns:minmax(0,1fr);gap:14px}.abre-c{justify-content:flex-start}
+ header{position:static}header .wrap{min-height:56px}
+ header nav{position:fixed;inset:auto 0 0 0;z-index:6;background:var(--pn);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(5,1fr);gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom))}header nav a{padding:12px 2px;font-size:12.5px;text-align:center;border-radius:10px}
+ header{backdrop-filter:none}body{padding-bottom:62px}.toast{bottom:76px}
+ .barra{flex-wrap:wrap}.barra .b-q{flex-basis:100%}.barra label:not(.b-q){flex:1 1 40%}.barra button{flex:1 1 auto;justify-content:center}
+ .contas3{grid-template-columns:minmax(0,1fr)}.contas3>div,.contas3>div:first-child{border:0;border-top:1px solid var(--ln);padding:10px 0;grid-template-columns:minmax(0,1fr) auto;column-gap:12px}.contas3>div:first-child{border-top:0}.contas3 small{grid-column:1/-1}
+ .emps,.feed{grid-template-columns:minmax(0,1fr)}.emp{grid-template-columns:84px minmax(0,1fr)}
+ dialog{width:100vw;max-width:100vw;max-height:92dvh;margin:auto 0 0;border-radius:22px 22px 0 0}
+}
+.abas{flex-wrap:nowrap}.abas a[aria-current=page]{background:none}::placeholder{color:var(--mu);opacity:1}
+@media(max-width:760px){.abre p{display:none}.abre h1{margin:0}}
+.emp-t{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:0 0 18px}.emp-t button{margin-left:auto}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -144,11 +208,12 @@ footer{background:var(--pn);margin-top:24px}
 <header><div class="wrap">
 <a class="logo" href="#explorar" aria-label="Achapê, início"><i aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="#908ED7"/><path d="M9 12.5 16 7l7 5.5" fill="none" stroke="#37274E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5 26v-5.5a5.5 5.5 0 0 1 11 0V26z" fill="#FFCB8E" stroke="#37274E" stroke-width="2"/></svg></i><span>achapê</span></a>
 <nav aria-label="Principal">
-<a href="#explorar" data-g="explorar">Apartamentos</a><a href="#regioes" data-g="regioes">Regiões</a><a href="#chegar" data-g="plano">Meu plano</a><a href="#salvos" data-g="lista" id="nav-lista">Minha lista</a>
+<a href="#explorar" data-g="explorar">Novidades</a><a href="#ideal" data-g="ideal">Para mim</a><a href="#empresas" data-g="empresas">Corretoras</a><a href="#regioes" data-g="regioes">Regiões</a><a href="#salvos" data-g="lista" id="nav-lista">Salvos</a>
 </nav></div></header>
-<div class="demo"><div class="wrap">Protótipo: anúncios e empresas são <b>fictícios</b>; os dados dos distritos são <a href="#sp">oficiais</a>. O que você salvar fica só neste navegador.</div></div>
+<div class="demo"><div class="wrap">Protótipo: anúncios, horários, empresas e notas são <b>fictícios</b>. Só os <a href="#sp">dados dos distritos de São Paulo</a> são oficiais.</div></div>
 <main id="app" class="wrap" tabindex="-1">Carregando…</main>
-<footer><div class="wrap"><nav aria-label="Mais páginas" class="foot"><span>Mais:</span><a href="#aprender">Aprender os termos</a><a href="#empresas">Empresas</a><a href="#sp">Dados de SP</a><span>Para a equipe:</span><a href="#fontes">Fontes</a><a href="#entregas">Entregas</a><button class="lnk" data-a="equipe" id="btn-equipe" aria-pressed="false">Mostrar códigos do escopo</button></nav><div id="cnt" class="so-equipe"></div></div></footer>
+<footer><div class="wrap"><nav aria-label="Mais páginas" class="foot"><span>Mais:</span><a href="#aprender">Aprender os termos</a><a href="#chegar">Meu plano</a><a href="#sp">Dados de SP</a><span>Para a equipe:</span><a href="#fontes">Fontes</a><a href="#entregas">Entregas</a><button class="lnk" data-a="equipe" id="btn-equipe" aria-pressed="false">Mostrar códigos do escopo</button></nav><div id="cnt" class="so-equipe"></div></div></footer>
+<dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
 <script>
 {
@@ -241,14 +306,15 @@ const MINA=5;
 const dias=d=>Math.round((today-new Date(d+'T12:00'))/864e5);
 const dataBR=d=>new Date(d+'T12:00').toLocaleDateString('pt-BR');
 const cv=f=>f.s==='ok'?R(f.v):f.s==='zero'?'R$ 0':f.s==='na'?'não se aplica':'desconhecido';
-function dupes(l){return L.filter(x=>x.id!==l.id&&x.bairro===l.bairro&&x.modo===l.modo&&x.q===l.q&&x.andar===l.andar&&Math.abs(x.area-l.area)<=3)}
+function dupes(l){return L.filter(x=>x.id!==l.id&&praca(x)===praca(l)&&x.bairro===l.bairro&&x.modo===l.modo&&x.q===l.q&&x.andar===l.andar&&Math.abs(x.area-l.area)<=3)}
 function diverg(a,b){const d=[];if(valorDe(a)!==valorDe(b))d.push(`valor ${R(valorDe(a))} × ${R(valorDe(b))}`);if(a.area!==b.area)d.push(`área ${a.area} × ${b.area} m²`);if(a.v!==b.v)d.push(`vagas ${a.v} × ${b.v}`);if(cv(a.custos.condominio)!==cv(b.custos.condominio))d.push(`condomínio ${cv(a.custos.condominio)} × ${cv(b.custos.condominio)}`);return d}
-function equiv(l,modo=l.modo){const dup=new Set(dupes(l).map(x=>x.id));
- const pool=[...AMOSTRA.map(x=>({...x,fonte:'Amostra de demonstração'})),...L.filter(x=>x.id!==l.id&&!dup.has(x.id)).map(x=>({bairro:x.bairro,modo:x.modo,q:x.q,area:x.area,valor:valorDe(x),fonte:x.titulo,id:x.id}))];
- return pool.filter(x=>x.bairro===l.bairro&&x.modo===modo&&x.q===l.q&&Math.abs(x.area-l.area)<=l.area*.25)}
-function precoInfo(l){
+function equiv(l,modo=l.modo){const dup=new Set(dupes(l).map(x=>x.id)),pl=praca(l),ok=x=>x.modo===modo&&x.q===l.q&&Math.abs(x.area-l.area)<=l.area*.25;
+ return[...AMOSTRA.filter(x=>x.bairro===pl&&ok(x)).map(x=>({...x,fonte:'Amostra de demonstração'})),...L.filter(x=>x.id!==l.id&&!dup.has(x.id)&&praca(x)===pl&&ok(x)).map(x=>({bairro:x.bairro,modo:x.modo,q:x.q,area:x.area,valor:valorDe(x),fonte:x.titulo,id:x.id}))]}
+const CP=new Map(),pracaN=l=>l.praca?l.cidade:l.bairro;
+function precoInfo(l){if(!CP.has(l.id))CP.set(l.id,precoCalc(l));return CP.get(l.id)}
+function precoCalc(l){
  const eq=equiv(l),md=eq.length?med(eq.map(x=>x.valor/x.area)):null,mine=valorDe(l)/l.area,ok=eq.length>=MINA,diff=ok?(mine-md)/md*100:null;
- const reg=[...AMOSTRA,...L.map(x=>({bairro:x.bairro,modo:x.modo,area:x.area,valor:valorDe(x)}))].filter(x=>x.bairro===l.bairro&&x.modo===l.modo);
+ const reg=[...AMOSTRA,...L.map(x=>({bairro:praca(x),modo:x.modo,area:x.area,valor:valorDe(x)}))].filter(x=>x.bairro===praca(l)&&x.modo===l.modo);
  let yld=null,nAl=0;if(l.modo!=='aluguel'){const al=equiv(l,'aluguel');nAl=al.length;if(nAl>=MINA)yld=med(al.map(x=>x.valor/x.area))*l.area*12/valorDe(l)*100}
  const red=l.hist.filter((h,i)=>i&&h[1]<l.hist[i-1][1]).length,tempo=dias(l.desde);
  const cls=diff==null?null:diff<-5?'Abaixo da mediana dos equivalentes':diff>5?'Acima da mediana dos equivalentes':'Na faixa dos equivalentes';
@@ -291,14 +357,14 @@ const META={
  mob:{cat:'Mobilidade',per:'Estações em operação no GeoSampa em 21/12/2026',geo:'Distrito municipal inteiro',cob:'Metrô e trem. Ônibus, trânsito e projetos não estão integrados.',ref:'—',un:'estações',fonte:'GeoSampa, Prefeitura de São Paulo (CC-BY-SA 4.0)',data:'baixado em 21/12/2026',val:'Conferir a cada 6 meses',cond:'oficial'},
  val:{cat:'Preço pago em vendas',per:'Guias de ITBI pagas de jan a out/2026',geo:'Distrito municipal (pela quadra fiscal)',cob:'Compra e venda de apartamentos, 100% transmitidos',ref:'Cidade de São Paulo',un:'R$ por m² de área construída do IPTU (inclui parte comum)',fonte:'Prefeitura de São Paulo, Secretaria da Fazenda: transações com ITBI',data:'baixado em 21/12/2026',val:'Até o próximo arquivo mensal',cond:'oficial, valor declarado pelo contribuinte'}};
 const TRAJ={a1:{incl:'Plano',calc:'Boa',ilum:'Boa'},a2:{incl:'Subida de cerca de 8% em 300 m',calc:'Irregular em trechos',ilum:'Parcial'},a3:{incl:'Leve descida',calc:'Boa',ilum:'Boa'},c1:{incl:'Plano',calc:'Boa',ilum:'Boa'},c2:{incl:'Subida leve',calc:'Boa',ilum:'Parcial'},c3:{incl:'Subida de cerca de 10% em 400 m',calc:'Irregular',ilum:'Parcial'},c4:{incl:'Plano',calc:'Boa',ilum:'Boa'},o1:{incl:'Plano',calc:'Em obras',ilum:'Parcial'},o2:{incl:'Plano',calc:'Boa',ilum:'Boa'}}; // trajeto do anúncio: demonstração
-const bkOf=l=>BK[l.bairro];
+const bkOf=l=>l.cidade!=='São Paulo'?null:BK[l.bairro]||(distRow(l.bairro)?l.bairro:null);
 function riscoVista(l){const andar=+l.andar;
  if(!isFinite(andar))return'Não calculado: andar a escolher';
  return(andar<4?'Maior pela regra simples: andar baixo':'Menor pela regra simples')+'. Alvarás de novas construções: sem fonte integrada.';}
 
 /* ---------- Fase 3: empresas e responsáveis (fictícios) ---------- */
 const EMPD={
- e1:{anos:18,fund:2008,porte:'Médio (fictício)',hist:'Fundada em 2008. Atua em lançamentos residenciais de médio padrão em 3 bairros da cidade fictícia.',entregues:14,obra:3,
+ e1:{anos:18,fund:2008,porte:'Médio (fictício)',hist:'Fundada em 2008. Atua em lançamentos residenciais de médio padrão em 3 bairros.',entregues:14,obra:3,
   prazos:[['Residencial Alfa I','2019-06','2019-11'],['Residencial Alfa II','2021-03','2021-03'],['Residencial Alfa III','2023-09','2024-04'],['Residencial Alfa IV','2025-05','2025-06']],interrompidas:0,
   estrut:[['Infiltração em garagem (Alfa I, 2021)','Reparado, segundo a empresa']],proc:[['Consumidor: atraso na entrega','Encerrado','Acordo entre as partes'],['Consumidor: vícios de construção','Em andamento','Sem decisão'],['Trabalhista','Encerrado','Improcedente'],['Consumidor: cobrança de taxa','Em andamento','Sem decisão']],
   fin:null,rj:'Nenhum pedido encontrado na fonte fictícia',rec:{n:84,resp:92,sol:71,recorr:['Demora na entrega de documentos','Assistência técnica demorada','Cobrança de taxas na entrega das chaves']},aval:{antes:4.1,durante:3.6,apos:3.4,n:23},assist:'Prazo médio de atendimento informado: 15 dias',assistN:64},
@@ -320,12 +386,73 @@ function confiab(id){const d=EMPD[id],c=[];
  return{c,nota,n:ok.length,motivo:nota==null?`Suspenso: só ${ok.length} de 5 componentes têm dados suficientes (mínimo 4).`:null};
 }
 
+/* ---------- Brasil inteiro: anúncios, empresas e corretores fictícios, gerados de forma fixa ---------- */
+const UFS={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
+// cidade, UF, R$/m² de venda e de aluguel (inventados), tem metrô ou trem urbano, peso, bairros
+const CID=[['São Paulo','SP',9800,58,1,9,['Moema','Pinheiros','Vila Mariana','Itaquera','Lapa','Butantã','Penha','Campo Limpo','Mooca','Itaim Bibi']],['Campinas','SP',6900,36,0,3,['Cambuí','Taquaral','Centro']],['Santos','SP',7600,42,0,2,['Gonzaga','Boqueirão']],['Ribeirão Preto','SP',5400,28,0,2,['Centro','Jardim Botânico']],['São José dos Campos','SP',7100,35,0,2,['Jardim Aquarius','Centro']],['Rio de Janeiro','RJ',9200,52,1,7,['Botafogo','Tijuca','Copacabana','Barra da Tijuca','Méier','Centro']],['Niterói','RJ',7400,36,0,2,['Icaraí','Centro']],['Belo Horizonte','MG',8100,40,1,5,['Savassi','Pampulha','Funcionários','Barreiro']],['Uberlândia','MG',5300,25,0,2,['Santa Mônica','Centro']],['Juiz de Fora','MG',4900,23,0,1,['São Mateus','Centro']],['Vitória','ES',9400,42,0,2,['Jardim Camburi','Praia do Canto']],['Vila Velha','ES',7700,35,0,1,['Praia da Costa','Itapuã']],['Curitiba','PR',8600,38,0,5,['Batel','Água Verde','Portão','Centro']],['Londrina','PR',5600,26,0,2,['Gleba Palhano','Centro']],['Florianópolis','SC',9900,48,0,3,['Trindade','Centro','Campeche']],['Joinville','SC',6500,31,0,2,['América','Centro']],['Balneário Camboriú','SC',12800,55,0,2,['Centro','Pioneiros']],['Porto Alegre','RS',6900,37,1,4,['Moinhos de Vento','Cidade Baixa','Petrópolis','Centro Histórico']],['Caxias do Sul','RS',5700,25,0,1,['Centro','São Pelegrino']],['Brasília','DF',9000,48,1,4,['Asa Sul','Asa Norte','Águas Claras','Taguatinga']],['Goiânia','GO',7300,36,0,4,['Setor Bueno','Setor Oeste','Jardim Goiás']],['Cuiabá','MT',6100,32,0,2,['Jardim das Américas','Centro']],['Campo Grande','MS',5700,29,0,2,['Centro','Jardim dos Estados']],['Salvador','BA',6300,38,1,4,['Pituba','Barra','Itapuã','Brotas']],['Feira de Santana','BA',4300,20,0,1,['Centro','Santa Mônica']],['Recife','PE',7600,45,1,4,['Boa Viagem','Casa Forte','Boa Vista']],['Fortaleza','CE',5600,34,1,4,['Centro','Meireles','Aldeota','Messejana']],['Natal','RN',5400,31,0,2,['Ponta Negra','Tirol']],['João Pessoa','PB',6200,33,0,2,['Manaíra','Bancários']],['Campina Grande','PB',4200,20,0,1,['Centro','Catolé']],['Maceió','AL',7900,41,0,2,['Pajuçara','Ponta Verde']],['Aracaju','SE',5000,26,0,2,['Atalaia','Jardins']],['Teresina','PI',4900,24,0,2,['Jóquei','Centro']],['São Luís','MA',6300,35,0,2,['Renascença','Calhau']],['Belém','PA',6400,37,0,3,['Umarizal','Nazaré','Marco']],['Manaus','AM',6200,36,0,3,['Adrianópolis','Ponta Negra','Centro']],['Macapá','AP',4600,24,0,1,['Centro','Trem']],['Boa Vista','RR',4400,23,0,1,['Centro','Caçari']],['Porto Velho','RO',4700,25,0,1,['Olaria','Centro']],['Rio Branco','AC',4500,23,0,1,['Bosque','Centro']],['Palmas','TO',5500,29,0,1,['Plano Diretor Sul','Plano Diretor Norte']]];
+const T0=Date.now();
+const diaDe=min=>{const d=new Date(T0-min*6e4);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ymS=i=>Math.floor(i/12)+'-'+String(i%12+1).padStart(2,'0');
+{let s=20261;const rnd=()=>(s=s*16807%2147483647)/2147483647,pick=a=>a[Math.floor(rnd()*a.length)],ent=(a,b)=>Math.round(a+rnd()*(b-a)),ch=p=>rnd()<p;
+ // empresas: nomes inventados, sempre com o aviso de fictícia no perfil
+ const REC=['Demora para responder','Demora na devolução de caução','Cobrança na vistoria de saída','Anúncio desatualizado','Atraso de obra','Assistência técnica demorada','Taxas na entrega das chaves'];
+ [['Imobiliária Vulpim',4.8,412,94],['Lar Trimbó Imóveis',4.6,238,91],['Corretora Zunquera',4.4,176,86],['Imobiliária Oquirá',4.2,305,83],['Casa Belufa Imóveis',4.0,97,79],['Imobiliária Tarumim',3.8,154,72],['Corretora Jandiró',3.5,268,61],['Imobiliária Quelbo',3.1,331,48],['Imobiliária Fumbeca',2.4,189,29],['Corretora Miruaba',4.7,11,null],['Imobiliária Pexotá',null,0,null],['Morada Xinguelê',4.3,64,88]].forEach(([n,nota,q,sol],i)=>{const k='e'+(5+i),an=ent(3,28);EMP[k]={nome:n+' (fictícia)',tipo:'Imobiliária'};EMPD[k]={anos:nota?an:null,fund:nota?2026-an:null,porte:nota?(q>200?'Grande':q>90?'Médio':'Pequeno')+' (fictício)':null,hist:nota?'Imobiliária fictícia, com venda e locação.':null,imob:true,proc:q>250?[['Consumidor: cobrança','Em andamento','Sem decisão'],['Consumidor: devolução de caução','Encerrado','Acordo entre as partes']]:[],fin:null,rj:nota?'Nenhum pedido encontrado na fonte fictícia':null,rec:sol==null?null:{n:Math.max(20,Math.round(q*.3)),resp:Math.min(99,sol+8),sol,recorr:[REC[i%4],REC[(i+2)%4]]},aval:nota?{antes:nota,durante:null,apos:nota,n:q}:null,assist:null}});
+ [['Construtora Ubaranga',4.6,143,89,34,3],['Incorporadora Selvim',4.1,88,80,19,4],['Construtora Batuíra Nova',3.4,207,57,27,5],['Construtora Grumixo',2.6,126,33,12,2],['Incorporadora Tocaiá',4.5,31,85,8,2]].forEach(([n,nota,q,sol,en,ob],i)=>{const k='e'+(17+i),an=ent(8,34);EMP[k]={nome:n+' (fictícia)',tipo:'Construtora e incorporadora'};const atr=[0,3,9,14,2][i];EMPD[k]={anos:an,fund:2026-an,porte:(en>20?'Grande':'Médio')+' (fictício)',hist:'Construtora fictícia de prédios residenciais.',entregues:en,obra:ob,prazos:[1,2,3,4].map(j=>{const p=2018*12+j*17+i;return['Residencial '+n.split(' ')[1]+' '+j,ymS(p),ymS(p+Math.max(0,atr-j+1))]}),interrompidas:i===3?1:0,estrut:i===3?[['Infiltração em fachada','Em reparo, segundo a empresa']]:[],proc:atr>5?[['Consumidor: atraso na entrega','Em andamento','Sem decisão'],['Consumidor: vícios de construção','Encerrado','Acordo entre as partes']]:[],fin:null,rj:'Nenhum pedido encontrado na fonte fictícia',rec:{n:Math.max(20,Math.round(q*.4)),resp:Math.min(99,sol+6),sol,recorr:[REC[4],REC[5]]},aval:{antes:nota,durante:+(nota-.2).toFixed(1),apos:nota,n:q},assist:'Informado pela empresa fictícia',assistN:Math.round(sol*.9)}});
+ const NOM=['Alê M.','Ariel S.','Cris P.','Dani R.','Duda F.','Gabi N.','Iraê L.','Jaci B.','Juba C.','Kauê T.','Lu A.','Noa V.','Nico D.','Rafa G.','Rê O.','Sasha E.','Téo Q.','Val H.','Yuri J.','Zeca I.','Cléo U.','Manu K.'];
+ NOM.forEach((n,i)=>{const k='r'+(4+i),emp='e'+(5+i%17),q=[86,9,142,34,57,3,210,41][i%8],m=EMPD[emp].aval?Math.min(5,Math.max(1.8,EMPD[emp].aval.apos+(rnd()-.5)*.8)):null;RESP[k]={nome:n,emp};RESPD[k]={desde:2026-ent(1,20),hist:'Informado pelo profissional (fictício)',aval:m?{n:q,media:+m.toFixed(1)}:null}});
+ // amostra de comparação por cidade
+ const FA={1:[18,52],2:[44,74],3:[64,112],4:[108,230]};
+ for(const[c,uf,v,a]of CID)for(const modo of['comprar','aluguel'])for(const q of[1,2,3,4])for(let i=0,n=q===1?16:11;i<n;i++){const[x,y]=FA[q],area=Math.round(x*(y/x)**((i+rnd())/n)),st=modo==='comprar'?1000:10,f=(.86+rnd()*.28)*(modo==='aluguel'?(area<35?1.35:area>110?.85:1):1);AMOSTRA.push({bairro:c+'/'+uf,modo,q,area,valor:Math.round(area*(modo==='comprar'?v:a)*f/st)*st})}
+ const roda=CID.flatMap(c=>Array(c[5]).fill(c)),QTD=300,ini=NOW+1;
+ const TIPOS=[['Quitinete',1,18,30],['Estúdio',1,24,38],['Apartamento',1,34,52],['Apartamento',2,44,72],['Apartamento',2,46,74],['Apartamento',3,64,110],['Apartamento',3,66,112],['Apartamento',4,110,190],['Cobertura',4,130,230]];
+ for(let i=0;i<QTD;i++){
+  const fixo=i===0?['São Paulo','Moema',7,185,2000000]:i===1?['Fortaleza','Centro',0,20,100000]:null;
+  const c=fixo?CID.find(x=>x[0]===fixo[0]):i<27+2?CID.filter((x,j,a)=>a.findIndex(y=>y[1]===x[1])===j)[(i*11)%27]:pick(roda),[cidade,uf,pv,pa,trilho,,bs]=c;
+  const bairro=fixo?fixo[1]:pick(bs),[tipo,q,a0,a1]=TIPOS[fixo?fixo[2]:Math.floor(rnd()*TIPOS.length)],area=fixo?fixo[3]:ent(a0,a1);
+  const x=rnd(),modo=fixo?'comprar':x<.4?'aluguel':x<.84||tipo==='Quitinete'?'comprar':'obra';
+  const f=ch(.05)?.72:.86+rnd()*.3,fa=area<35?1.35:area>110?.85:1,valor=fixo?fixo[4]:modo==='aluguel'?Math.round(area*pa*f*fa/10)*10:Math.round(area*pv*f/1000)*1000;
+  const min=i<2?[1,3][i]:Math.round(3+i*i*.72+rnd()*i*2),y=rnd(),ev=modo==='obra'?(y<.6?'lancamento':'atualizou'):i<2||y<.62?'novo':y<.84?'baixou':y<.92?'subiu':'atualizou';
+  const desdeMin=ev==='novo'||ev==='lancamento'?min:min+ent(6,150)*1440,ant=ev==='baixou'?1+.02+rnd()*.09:ev==='subiu'?1-.02-rnd()*.05:1,st=modo==='aluguel'?10:1000,antes=Math.round(valor*ant/st)*st;
+  const alto=valor>(modo==='aluguel'?5000:900000),lz=alto?.85:.45,su=q>=4?ent(2,3):q===3?1:q===2&&ch(.3)?1:0,vagas=q===1?+ch(.35):q>=4?ent(2,3):+ch(.78)+(q===3&&ch(.3)?1:0);
+  const cons=modo==='obra'?'Novo na entrega':pick(['Bom','Bom','Muito bom','Reformado','Precisa de reforma','Novo']),mob=modo==='obra'?'Vazio':pick(['Vazio','Vazio','Mobiliado','Semimobiliado','Armários planejados']),varanda=ch(q>1?.7:.25)?'Sim':'Não',pets=ch(.6)?'Sim':ch(.5)?'Não':undefined;
+  const dist=trilho&&ch(.75)?ent(3,28)*100:NaN,condV=Math.round((area*(alto?9:6.4)*(.75+rnd()*.5)+60)/10)*10;
+  const ec='e'+(17+Math.floor(rnd()*5)),resps=Object.keys(RESP).filter(k=>modo==='obra'?RESP[k].emp===ec:/Imob/.test(EMP[RESP[k].emp].tipo)&&!['e3','e4'].includes(RESP[k].emp)),resp=pick(resps.length?resps:['r16']),emp=modo==='obra'?ec:RESP[resp].emp;
+  const extra=[varanda==='Sim'&&'varanda',vagas&&'vaga',mob==='Mobiliado'&&'móveis',pets==='Sim'&&'espaço para pet',cons==='Reformado'&&'reforma nova'].filter(Boolean),compl=extra.length?' com '+pick(extra):'';
+  const titulo=(tipo==='Apartamento'?`Apartamento de ${q} quarto${q>1?'s':''}`:tipo==='Cobertura'?`Cobertura de ${q} quartos`:tipo)+compl;
+  const l={id:'n'+(i+1),modo,tipo,titulo,cidade,uf,bairro,regiao:cidade+' · '+uf,praca:cidade+'/'+uf,area,areaT:ch(.6)?Math.round(area*1.45):null,q,su,b:Math.max(1,su+(q>2||ch(.2)?1:0)),v:vagas,varanda,andar:modo==='obra'?'A escolher':ent(1,tipo==='Cobertura'?22:16),ano:modo==='obra'?'NA':ent(1975,2025),cons,mob,nu:modo==='obra'||cons==='Novo'?'Novo':'Usado',st:modo==='obra'?'Em construção':'Pronto',tag:ev==='lancamento'?'lancamento':ev==='novo'?'novo':null,min,ev,antes,pub:diaDe(min),desde:diaDe(desdeMin),
+   hist:antes!==valor?[[diaDe(desdeMin),antes],[diaDe(min),valor]]:[[diaDe(desdeMin),valor]],metro:{est:trilho?'Estação mais próxima (nome não informado)':'Cidade sem metrô neste cadastro',linha:'Não informado',dist,min:Math.round(dist/80)},onibus:ch(.7)?ent(1,5)+' pontos a até '+ent(1,5)*100+' m':'Não informado',trem:'Não informado',ciclo:ch(.3)?'Ciclovia por perto (anúncio)':'Não informado',emp,resp,
+   custos:{condominio:ch(.09)?D():tipo==='Quitinete'&&ch(.2)?Z():F(condV,modo==='obra'?'estimativa da construtora':'anúncio'),iptu:ch(modo==='obra'?.3:.08)?D():ch(.08)?Z():F(Math.max(20,Math.round(valor*(modo==='aluguel'?.045:.0003)/5)*5)),agua:pick(['sim','nao',null])},
+   predio:{torres:ent(1,3),andares:ent(4,25),porAndar:ent(2,8),elev:ch(.8)?ent(1,3):0,portaria:pick(['Presencial 24 h','Eletrônica','Interfone']),seg24:alto||ch(.4)?'Sim':undefined,cameras:ch(.7)?'Sim':undefined,lazer:Object.fromEntries(LZ.filter(()=>ch(.8)).map(k=>[k,ch(lz)?'Sim':'Não'])),pets},interno:{sol:pick(['Manhã','Tarde',undefined]),cozinha:pick(['Integrada','Separada']),servico:ch(.7)?'Sim':undefined},gar:vagas?{gprop:'Própria',gcob:pick(['Coberta','Descoberta']),ginc:'Sim'}:{},corret:{quem:modo==='aluguel'?'na':ch(.85)?(modo==='obra'?'Construtora':'Vendedor'):null}};
+  l.predio.total=l.predio.torres*l.predio.andares*l.predio.porAndar;if(isFinite(+l.andar))l.predio.andares=Math.max(l.predio.andares,+l.andar);
+  l.custos[modo==='aluguel'?'aluguel':'preco']=F(valor);
+  if(modo==='aluguel')l.loc={caucao:ch(.8)?F(ent(1,3)):D(),seguro:ch(.5)?F(Math.round(valor*1.1/10)*10):D(),fiador:ch(.6)?'Aceita':'Não informado',renda:'Não informado',prazo:'30 meses',multa:'Não informado',indice:'Não informado',dataReaj:'Não informado',negoc:ch(.4)?'Aceita propostas':'Não informado',reformas:'Não informado',animais:pets||'Não informado',manut:'Não informado',vistE:ch(.5)?'Sim':'Não informado',vistS:'Não informado',disp:'Imediata'};
+  if(modo==='obra'){const pct=ev==='lancamento'?0:ent(10,85),m=Math.max(8,Math.round((100-pct)*.36)),n=m-2,r5=v=>Math.round(v/50)*50;l.obra={lanc:ymS(NOW-Math.round(pct*.4)),iniObra:ymS(pct?NOW-Math.round(pct*.35):NOW+4),iniPag:ymS(ini),pct,prev:ymS(NOW+m),contr:ymS(NOW+m+ent(3,8)),tol:180,hist:pct?'Obra em andamento (anúncio)':'Obra ainda não iniciada',fotos:'Não informado',registro:'Informado no anúncio; conferir no cartório',afet:'Não informado',banco:'Não informado',sinal:r5(valor*.04),mens:{n,v:r5(valor*.09/n)},anu:{n:Math.floor(m/12),v:r5(valor*.02)},inter:'Não se aplica',chaves:r5(valor*.05),memorial:'Pedir à construtora',decorado:'Não informado',acab:'Não informado',gar:'Não informado',desist:'Não informado: pedir minuta do contrato',atraso:'Não informado: pedir minuta do contrato'}}
+  L.push(l);
+ }
+}
+L.forEach(l=>{if(!l.uf){l.cidade='São Paulo';l.uf='SP';l.tipo='Apartamento';l.min=Math.max(60,Math.round((T0-new Date(l.pub+'T09:00'))/6e4));const h=l.hist;l.antes=h.length>1?h.at(-2)[1]:valorDe(l);l.ev=l.modo==='obra'&&l.tag==='lancamento'?'lancamento':h.length>1?(h.at(-1)[1]<l.antes?'baixou':'subiu'):'novo'}});
+const DEMO9=L.filter(l=>!l.praca);
+const praca=l=>l.praca||l.bairro;
+const nomeE=id=>EMP[id].nome.replace(/ \(fictícia\)/,'');
+const nomeR=id=>RESP[id].nome.replace(/^Corretor\(a\) de demonstração/,'Corretor(a)').replace(' (demonstração)','');
+const imob=id=>/Imob/.test(EMP[id].tipo);
+// fama: 70% nota de quem usou, 30% reclamações resolvidas; precisa de 20 avaliações
+const FAMAS=['Muito bem falada','Bem falada','Opiniões divididas','Mal falada','Pouco conhecida'];
+const notaE=id=>{const a=EMPD[id].aval;return a?{v:a.apos??a.antes,n:a.n}:null};
+function fama(id){const a=notaE(id),r=EMPD[id].rec;if(!a||a.n<20)return{i:4,t:FAMAS[4]};const s=r?a.v*.7+r.sol/20*.3:a.v,i=s>=4.4?0:s>=3.8?1:s>=3?2:3;return{i,t:FAMAS[i],s}}
+// Nota Achapê: 0 a 10, com pelo menos 3 partes conhecidas; o peso do que falta é redistribuído
+const NPESO=[['Preço perto do mercado',35],['Fama da empresa',30],['Perto do metrô ou trem',15],['Anúncio completo',20]];
+const compl=l=>{const p=l.predio||{},v=[l.custos.condominio.s!=='desc',l.custos.iptu.s!=='desc',l.custos.agua!=null,l.areaT!=null,p.portaria!=null,p.elev!=null,p.pets!=null,p.lazer&&Object.keys(p.lazer).length>4,l.interno.sol!=null,l.corret.quem!=null];return v.filter(Boolean).length/v.length};
+const CN=new Map();
+function notaAp(l){if(CN.has(l.id))return CN.get(l.id);const pi=precoInfo(l),a=notaE(l.emp),lim=x=>Math.max(0,Math.min(10,x)),d=l.metro.dist;
+ const v=[pi.ok?lim(7-pi.diff*.2):null,a&&a.n>=20?a.v*2:null,isFinite(d)?lim(d<=400?10:10-(d-400)/280):null,compl(l)*10];
+ const c=NPESO.map(([n,p],i)=>({n,p,v:v[i]})),ok=c.filter(x=>x.v!=null),nota=ok.length>=3?ok.reduce((s,x)=>s+x.v*x.p,0)/ok.reduce((s,x)=>s+x.p,0):null,r={c,nota,n:ok.length};CN.set(l.id,r);return r}
 function orcLinhas(p,orc={}){return ORC.map(([k,label,ap])=>{const o=orc[k]||{},def=k==='transporte'?+p.mud:k==='ligacoes'?+p.lig:null,usaDef=o.v===undefined||o.v==='';return{k,label,ap,np:!!o.np,v:o.np?null:usaDef?def:+o.v,def:usaDef}})}
 
 /* ---------- estado e armazenamento local ---------- */
 const KEY='buscaap.v1';
-const P0={base:'sub',pctLiq:35,pctBruto:30,mult:3,entrada:20,prazo:360,taxa:11,sis:'SAC',itbi:3,cart:5000,aval:3000,mud:2500,lig:300,res:3,contas:false,energia:180,gas:60,internet:110,agua:90,seguro:25,transp:0,gar:'caucao',alAtual:'',incc:5,mudBase:'tol',gap:2};
-const S0=()=>({fichas:[{id:1,nome:'Busca 1',q:'',modo:'todos',quartos:'0',max:'',metro:false}],ativa:1,nid:2,cmp:false,sim:{},open:{},salvos:{im:[],sims:[],links:[],notas:{},traj:{},mud:{}},meus:{},usarMeus:false,chegar:{im:'c1',p:'sm'},vis:{},docs:{},orc:{},creci:{},cmpIm:null,mapa:{transp:true,seg:false,serv:false,risco:false,ind:'roubo'},opin:{},pref:{},ia:{},iaMeus:false,pesq:{},valid:{},vform:null});
+const P0={base:'sub',pctLiq:80,pctBruto:30,mult:3,entrada:20,prazo:360,taxa:11,sis:'SAC',itbi:3,cart:5000,aval:3000,mud:2500,lig:300,res:3,contas:false,energia:180,gas:60,internet:110,agua:90,seguro:25,transp:0,estac:0,manut:100,extras:0,gar:'caucao',alAtual:'',incc:5,mudBase:'tol',gap:2};
+const S0=()=>({fichas:[{id:1,nome:'Busca 1',q:'',modo:'todos',quartos:'0',max:'',metro:false}],ativa:1,nid:2,cmp:false,sim:{},open:{},salvos:{im:[],sims:[],links:[],notas:{},traj:{},mud:{}},meus:{},usarMeus:false,chegar:{im:'c1',p:'sm'},vis:{},docs:{},orc:{},creci:{},cmpIm:null,mapa:{transp:true,seg:false,serv:false,risco:false,ind:'roubo'},perfil:null,opin:{},pref:{},ia:{},iaMeus:false,pesq:{},valid:{},vform:null});
 let S=S0();
 let canStore=true;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{canStore=false}};
@@ -392,7 +519,7 @@ function calc(l,p,orc=(S.orc||{})[l.id]||{}){
   if(c.agua==='sim')out.contas.push({label:'Água',txt:'Incluída no condomínio: não somada de novo',st:'incl'});
   else add(c.agua==null?'Água (o anúncio não diz se está no condomínio)':'Água',+p.agua);
   add('Energia elétrica',+p.energia);add('Gás',+p.gas);add('Internet',+p.internet);add('Seguro residencial',+p.seguro);
-  if(+p.transp>0)add('Transporte',+p.transp);
+  if(+p.transp>0)add('Transporte',+p.transp);if(+p.estac>0)add('Estacionamento adicional',+p.estac);if(+p.manut>0)add('Manutenção do imóvel',+p.manut);if(+p.extras>0)add('Taxas extras do condomínio',+p.extras);
   if(c.agua==null)out.pend.push('Se a água está incluída no condomínio');
  }
  out.cs=cs;out.total=out.sub+cs;
@@ -447,7 +574,8 @@ function atencao(l,r){
  const dp=dupes(l);if(dp.length)a.push(`Possível anúncio duplicado, com diferenças: ${dp.map(x=>x.titulo).join(', ')}.`);
  const it=(S.vis[l.id]||{}).it||{},rv=VIS.filter(x=>it[x[0]]?.r==='Ruim'||it[x[0]]?.r==='Atenção').map(x=>x[1]);if(rv.length)a.push(`Na sua visita, marcados como ruim ou atenção: ${rv.join(', ')}.`);
  const dc=S.docs[l.id]||{},pb=docsDe(l).filter(x=>dc[x[0]]?.st==='Conferido: problema').map(x=>x[1]);if(pb.length)a.push(`Documentos com problema: ${pb.join(', ')}.`);
- a.push('Reputação das empresas e segurança da região ainda não têm fonte validada.');
+ {const f=fama(l.emp);if(f.i===3)a.push(`${nomeE(l.emp)} é mal falada: veja as reclamações antes de fechar.`);if(f.i===4)a.push(`${nomeE(l.emp)} tem poucas avaliações. Pesquise antes de pagar qualquer valor.`)}
+ if(!a.length)a.push('Nada chamou atenção pelas nossas regras. Mesmo assim, visite e confira os documentos.');
  return a;
 }
 function pergunta(l,r){
@@ -459,50 +587,152 @@ function pergunta(l,r){
 const precoTxt=l=>l.modo==='aluguel'?`${R(l.custos.aluguel.v)}<span class="sm mu"> /mês de aluguel</span>`:`${R(l.custos.preco.v)}<span class="sm mu"> preço anunciado</span>`;
 const m2=l=>l.modo==='aluguel'?null:l.custos.preco.v/l.area;
 const tagTxt=l=>(l.tag==='novo'?'<span class="tag">Anúncio novo</span>':l.tag==='lancamento'?'<span class="tag f">Lançamento de empreendimento</span>':'')+(l.ex?` <span class="tag">${esc(l.ex)}</span>`:'');
-const card=l=>{const r=calc(l,prem(l.id)),sv=S.salvos.im.includes(l.id),st=l.tag==='novo'?' · anúncio novo':l.tag==='lancamento'?' · lançamento':'';
- return `<article class="pn card" aria-labelledby="t-${l.id}">
- <div class="ph" aria-hidden="true">Foto</div>
- <p class="sm mu" style="margin:0">${MODO[l.modo]}${st}${sv?' · <b>salvo</b>':''}</p>
- <h3 id="t-${l.id}" style="margin:0"><a class="stretch" href="#imovel-${l.id}">${esc(l.titulo)}</a></h3>
- <div class="price">${precoTxt(l)}</div>
- <p class="sm" style="margin:0">${l.area} m² · ${l.q} quarto${l.q>1?'s':''} · ${l.v?l.v+' vaga'+(l.v>1?'s':''):'sem vaga'}<br><span class="mu">${esc(l.bairro)} · metrô a ${N(l.metro.dist)} m</span></p>
- <p class="renda sm">${r.rendaLiq!=null?`Renda de referência<br><b>${R(r.rendaLiq)}</b> líquidos por mês`:`Renda de referência<br><b>suspensa</b>: falta ${esc(r.falta.join(' e ').replace(/\biptu\b/g,'IPTU'))}`}</p>
-</article>`};
+/* ---------- componentes do feed ---------- */
+const N1=v=>v==null?'–':v.toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1});
+const IC={coracao:'<path d="M12 20s-7-4.4-7-9.6A4.1 4.1 0 0 1 12 7.6a4.1 4.1 0 0 1 7 2.8C19 15.6 12 20 12 20z"/>',filtro:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',busca:'<circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',volta:'<path d="M15 5l-7 7 7 7"/>',ok:'<path d="M5 12.5 10 17l9-10"/>'};
+const ic=(k,t=20)=>`<svg class="ic" viewBox="0 0 24 24" width="${t}" height="${t}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const minDe=l=>l.min+Math.floor((Date.now()-T0)/6e4);
+const haQto=m=>m<60?`há ${m} min`:m<1440?`há ${Math.floor(m/60)} h`:m<2880?'ontem':m<43200?`há ${Math.floor(m/1440)} dias`:m<86400?'há 1 mês':`há ${Math.floor(m/43200)} meses`;
+const EV={novo:'Anúncio novo',lancamento:'Lançamento',baixou:'Baixou o preço',subiu:'Subiu o preço',atualizou:'Anúncio atualizado'};
+const evTxt=l=>l.ev==='baixou'?`Baixou ${R(l.antes-valorDe(l))}`:l.ev==='subiu'?`Subiu ${R(valorDe(l)-l.antes)}`:EV[l.ev];
+const lugar=l=>`${esc(l.bairro)}, ${esc(l.cidade)} · ${l.uf}`;
+const metroTxt=l=>isFinite(l.metro.dist)?`${l.metro.est.includes('não informado')?'metrô ou trem':esc(l.metro.est.replace('Estação ',''))} a ${N(l.metro.dist)} m`:'';
+// fachada desenhada no lugar da foto; a janela só acende quando a pessoa salva
+function ilus(l){let h=0;for(const c of l.id+l.titulo)h=(h*31+c.charCodeAt(0))>>>0;const r=n=>{h=(h*1103515245+12345)>>>0;return(h>>>8)%n},sv=S.salvos.im.includes(l.id),ceu=['#B9B7EA','#908ED7','#D9C7EE','#CFCDF0'][r(4)],pr=['#37274E','#4A3868','#5C4A80'][r(3)],viz='#FFFFFF';
+ const obra=l.modo==='obra',an=3+r(4),co=(l.q>=3?5:l.q===2?4:3)+r(2),tel=r(3),w=co*22+14,x0=160-w/2,H=an*22+16,y0=180-H,feito=obra?Math.max(1,Math.round(an*(l.obra.pct||0)/100)):an,ac=r(an*co);let s='';
+ for(let i=0;i<an;i++)for(let j=0;j<co;j++){const y=y0+12+i*22,x=x0+11+j*22;if(obra&&an-i>feito){s+=`<rect x="${x-4}" y="${y-5}" width="22" height="22" fill="none" stroke="${pr}" stroke-width="2"/>`;continue}const on=sv&&i*co+j===ac;s+=`<rect x="${x}" y="${y}" width="13" height="14" rx="${l.id.length%2?6:2}" fill="${on?'#FFCB8E':'rgba(255,255,255,.24)'}"/>`}
+ const topo=obra?180-feito*22-12:y0;
+ return `<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="320" height="180" fill="${ceu}"/><g fill="${viz}" opacity=".32"><rect x="${10+r(14)}" y="${84+r(36)}" width="52" height="110" rx="4"/><rect x="${244+r(12)}" y="${70+r(44)}" width="58" height="120" rx="4"/></g><rect x="${x0}" y="${topo}" width="${w}" height="${180-topo}" rx="4" fill="${pr}"/>${obra?'':tel===0?`<path d="M${x0-5} ${y0+3}L160 ${y0-24}L${x0+w+5} ${y0+3}z" fill="${pr}"/>`:tel===1?`<rect x="${x0+w/2-15}" y="${y0-14}" width="30" height="16" rx="3" fill="${pr}"/>`:`<path d="M${x0} ${y0+6}V${y0-20}L${x0+w} ${y0+6}z" fill="${pr}"/>`}${s}</svg>`}
+const btSalvar=(l,grande)=>{const sv=S.salvos.im.includes(l.id);return `<button class="${grande?'':'redondo'}" id="sv-${l.id}" data-a="salvarIm" data-id="${l.id}" aria-pressed="${sv}" aria-label="${sv?'Tirar dos salvos':'Salvar'}: ${esc(l.titulo)}">${ic('coracao')}${grande?(sv?'Salvo na lista':'Salvar'):''}</button>`};
+const estrela=(v,n)=>v==null?'<span class="mu">sem nota</span>':`<span class="estrela" aria-hidden="true">★</span> <b>${N1(v)}</b><span class="mu"> de 5${n?` (${N(n)})`:''}</span>`;
+const selo=id=>{const f=fama(id);return `<span class="fama f${f.i}">${f.t}</span>`};
+const empLinha=l=>{const a=notaE(l.emp);return `<a class="c-emp" href="#empresa-${l.emp}"><span class="c-emp-n">${esc(nomeE(l.emp))}</span><span>${estrela(a?.v,a?.n)}</span>${selo(l.emp)}</a>`};
+const pilNota=l=>{const n=notaAp(l).nota;return `<span class="pil" title="Nota Achapê, de 0 a 10">${n==null?'Sem nota':`Nota <b>${N1(n)}</b>`}</span>`};
+const precoG=l=>l.modo==='aluguel'?`${R(valorDe(l))}<small> por mês</small>`:R(valorDe(l));
+const card=(l,extra='')=>{const p=prem(l.id),r=calc(l,p);
+ return `<article class="card" aria-labelledby="t-${l.id}">
+ <div class="c-foto">${ilus(l)}<span class="c-ev e-${l.ev}"><b data-t="${l.id}">${haQto(minDe(l))}</b> · ${evTxt(l)}</span>${btSalvar(l)}</div>
+ <div class="c-corpo"><div class="c-l1"><span class="price">${precoG(l)}</span>${pilNota(l)}</div>
+ <h3 id="t-${l.id}"><a class="stretch" href="#imovel-${l.id}">${esc(l.titulo)}</a></h3>
+ <p class="mu">${lugar(l)}</p>
+ <p>${l.area} m² · ${l.q} quarto${l.q>1?'s':''} · ${l.b} banh. · ${l.v?l.v+' vaga'+(l.v>1?'s':''):'sem vaga'}${metroTxt(l)?`<br><span class="mu">${metroTxt(l)}</span>`:''}</p>
+ <p class="c-conta">${r.partial?`<b>${R(r.sub)}</b> por mês, sem ${esc(r.falta.join(' e ').replace(/\biptu\b/g,'IPTU'))}, que o anúncio não informou`:`<b>${R(r.sub)}</b> por mês${l.modo==='aluguel'?' com condomínio e IPTU':l.modo==='comprar'?`, dando ${p.entrada}% de entrada`:' depois da obra'}<br>Pede renda de <b>${R(r.rendaLiq)}</b>`}</p>${extra}</div>
+ ${empLinha(l)}</article>`};
 const dl=rows=>`<dl class="kv">${rows.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const show=v=>v==null||v==='Não informado'?'<span class="st-desc">Desconhecido</span>':v==='NA'?'<span class="st-na">Não se aplica</span>':esc(v);
 const fstate=f=>f.s==='desc'?'<span class="st-desc">Desconhecido</span>':f.s==='na'?'<span class="st-na">Não se aplica</span>':f.s==='zero'?'R$ 0 (zero)':R(f.v);
 
-/* ---------- Explorar ---------- */
-const ficha=()=>S.fichas.find(f=>f.id===S.ativa)||S.fichas[0];
-function filtra(f){
- return L.filter(l=>(f.modo==='todos'||l.modo===f.modo)&&(f.quartos==='0'||l.q==+f.quartos)&&(!f.metro||l.metro.dist<=800)
-  &&(!f.max||(l.modo==='aluguel'?l.custos.aluguel.v:l.custos.preco.v)<=+f.max)
-  &&(!f.q||(l.titulo+' '+l.bairro+' '+l.regiao+' '+l.metro.est).toLowerCase().includes(f.q.toLowerCase()))).sort((a,b)=>b.pub.localeCompare(a.pub));
+/* ---------- Feed: tudo o que existe, do mais recente ao mais antigo ---------- */
+const FD={nome:'Busca 1',q:'',modo:'todos',quartos:'0',max:'',minv:'',metro:false,uf:'',cidade:'',tipo:'',area:'',b:'0',vaga:false,varanda:false,pet:false,mob:false,lazer:false,ev:'',nota:'',fama:'',emp:'',ord:'novo'};
+const ficha=()=>{const f=S.fichas.find(f=>f.id===S.ativa)||S.fichas[0];for(const k in FD)if(f[k]===undefined)f[k]=FD[k];return f};
+let LIM=24;
+const nmin=(v,m)=>!v||m>=+v;
+const temLazer=l=>Object.values(l.predio.lazer||{}).filter(x=>x==='Sim').length>=3;
+const petOk=l=>/^Sim/.test(l.predio.pets||l.loc?.animais||'');
+function filtra(f){f={...FD,...f};const q=semAc(f.q||'').trim();
+ const o={novo:(a,b)=>minDe(a)-minDe(b),barato:(a,b)=>valorDe(a)-valorDe(b),caro:(a,b)=>valorDe(b)-valorDe(a),nota:(a,b)=>(notaAp(b).nota??-1)-(notaAp(a).nota??-1),conta:(a,b)=>calc(a,prem(a.id)).sub-calc(b,prem(b.id)).sub}[f.ord]||(()=>0);
+ return L.filter(l=>(f.modo==='todos'||l.modo===f.modo)&&(!f.uf||l.uf===f.uf)&&(!f.cidade||l.cidade===f.cidade)&&(!f.tipo||l.tipo===f.tipo)&&(f.quartos==='0'||(f.quartos==='4'?l.q>=4:l.q==+f.quartos))&&(!f.metro||l.metro.dist<=800)
+  &&nmin(f.minv,valorDe(l))&&(!f.max||valorDe(l)<=+f.max)&&nmin(f.area,l.area)&&l.b>=+f.b&&(!f.vaga||l.v>0)&&(!f.varanda||/^Sim/.test(l.varanda))&&(!f.pet||petOk(l))&&(!f.mob||/obiliado/.test(l.mob))&&(!f.lazer||temLazer(l))
+  &&(!f.ev||l.ev===f.ev)&&(!f.nota||(notaAp(l).nota??-1)>=+f.nota)&&(!f.fama||fama(l.emp).i<=+f.fama)&&(!f.emp||l.emp===f.emp)
+  &&(!q||q.split(/\s+/).every(p=>semAc([l.titulo,l.bairro,l.cidade,l.uf,UFS[l.uf],l.metro.est,nomeE(l.emp)].join(' ')).includes(p)))).sort(o);
 }
+const opts=(a,v)=>a.map(([k,t])=>`<option value="${esc(k)}" ${String(v)===String(k)?'selected':''}>${esc(t)}</option>`).join('');
+const UFO=[['','Brasil inteiro'],...Object.entries(UFS).sort((a,b)=>a[1].localeCompare(b[1],'pt'))];
+const cidO=uf=>[['','Todas as cidades'],...[...new Set(L.filter(l=>l.uf===uf).map(l=>l.cidade))].sort((a,b)=>a.localeCompare(b,'pt')).map(c=>[c,c])];
+const FAMO=[['','Qualquer fama'],['0','Só muito bem faladas'],['1','Bem faladas ou melhor'],['2','Tudo, menos mal faladas']];
+const CHIP=f=>[['quartos',f.quartos!=='0'&&(f.quartos==='4'?'4 quartos ou mais':f.quartos+' quarto'+(f.quartos>1?'s':''))],['tipo',f.tipo],['minv',f.minv&&'A partir de '+R(+f.minv)],['max',f.max&&'Até '+R(+f.max)],['area',f.area&&'Mais de '+f.area+' m²'],['b',f.b!=='0'&&f.b+' banheiros ou mais'],['metro',f.metro&&'Perto do metrô'],['vaga',f.vaga&&'Com vaga'],['varanda',f.varanda&&'Com varanda'],['pet',f.pet&&'Aceita animais'],['mob',f.mob&&'Mobiliado'],['lazer',f.lazer&&'Prédio com lazer'],['ev',f.ev&&EV[f.ev]],['nota',f.nota&&'Nota '+f.nota+' ou mais'],['fama',f.fama&&FAMO.find(x=>x[0]===f.fama)?.[1]],['emp',f.emp&&EMP[f.emp]&&nomeE(f.emp)]].filter(x=>x[1]);
+const GRUPO=m=>m<60?'Na última hora':m<1440?'Nas últimas 24 horas':m<10080?'Nesta semana':m<43200?'Neste mês':'Mais antigos';
+function vRes(f=ficha()){
+ const res=filtra(f),n=res.length,vis=res.slice(0,LIM);let g='',h='';
+ if(!n)return `<div class="pn vazio"><h2>Nada com esses filtros</h2><p>Tire algum filtro para ver mais.</p><button class="pri" data-a="limpar">Ver tudo de novo</button></div>`;
+ if(f.ord!=='novo')h=`<div class="feed">${vis.map(l=>card(l)).join('')}</div>`;
+ else{for(const l of vis){const k=GRUPO(minDe(l));if(k!==g){h+=(g?'</div>':'')+`<h2 class="g-t">${k}</h2><div class="feed">`;g=k}h+=card(l)}h+='</div>'}
+ return h+(n>LIM?`<div class="mais-b"><p class="mu sm">Você viu ${vis.length} de ${N(n)}</p><button data-a="maisres" id="maisres">Mostrar mais apartamentos</button></div>`:`<p class="mu sm mais-b">Fim da lista: ${N(n)} apartamento${n>1?'s':''}.</p>`);
+}
+const vChips=f=>{const c=CHIP(f);return c.length?`<div class="row chips">${c.map(([k,t])=>`<button class="chip" data-a="tira" data-v="${k}" aria-label="Tirar filtro: ${esc(t)}">${esc(t)} ${ic('x',14)}</button>`).join('')}<button class="lnk" data-a="limpar">Limpar tudo</button></div>`:''};
+const resumoF=f=>{const n=filtra(f).length,h=L.filter(l=>minDe(l)<1440).length;return `<b>${N(n)}</b> apartamento${n===1?'':'s'} ${f.uf?'· '+esc(f.cidade?f.cidade+', '+f.uf:UFS[f.uf]):'no Brasil inteiro'}${!CHIP(f).length&&!f.q&&!f.uf&&f.modo==='todos'?` · <b>${h}</b> nas últimas 24 horas`:''}`};
 function vExplorar(){
- const f=ficha(),res=filtra(f),nf=[f.quartos!=='0',!!f.max,!!f.metro].filter(Boolean).length,varias=S.fichas.length>1;
- const ex=byId('a1'),er=calc(ex,prem('a1'));
- return `<section class="pn hero"><div class="hero-in"><div><h1>Quanto você precisaria ganhar para morar aqui?</h1>
- <p class="mu">Escolha um apartamento e veja a renda mensal necessária, com todos os custos. Sem cadastro e sem pedir sua renda.</p>
- <div class="row" style="margin-top:14px"><a class="btn pri" href="#simular-a1">Ver um exemplo pronto</a><a class="sm" href="#simular-a2">ou um exemplo com dado faltando</a></div></div>
- <a class="previa" href="#simular-a1" aria-label="Exemplo: ${esc(ex.titulo)}, renda de referência ${R(er.rendaLiq)} por mês"><span class="sm mu">Exemplo · ${MODO[ex.modo]} em ${esc(ex.bairro)}</span><b class="pv-t">${esc(ex.titulo)}</b><span class="sm">${R(ex.custos.aluguel.v)} de aluguel + condomínio e IPTU = <b>${R(er.sub)}</b> por mês</span><span class="fachada" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i${i===9?' class="acesa"':''}></i>`).join('')}</span><span class="pv-r"><span class="sm mu">Renda de referência</span><b>${R(er.rendaLiq)}</b><span class="sm mu">líquidos por mês, com a moradia em 35% da renda</span></span></a></div></section>
- <form class="busca" id="ff" onsubmit="return false" aria-label="Buscar apartamentos">
-  <div class="seg" role="group" aria-label="O que você procura">${[['comprar','Comprar pronto'],['obra','Em construção'],['aluguel','Alugar'],['todos','Todos']].map(([k,t])=>`<button type="button" data-a="modo" data-v="${k}" aria-pressed="${f.modo===k}">${t}</button>`).join('')}</div>
-  <label>Bairro, estação ou texto<input id="f-q" data-f="q" value="${esc(f.q)}" placeholder="Ex.: Santana"></label>
+ const f=ficha(),nc=CHIP(f).length,varias=S.fichas.length>1;
+ return `<section class="abre"><div><h1>Tudo o que apareceu, do mais novo ao mais antigo</h1><p>Apartamentos do Brasil inteiro, de quitinete a cobertura, com a conta completa e a fama de quem anuncia.</p></div>
+  <div class="abre-c"><button class="pri" data-a="wiz">${S.perfil?'Mudar minha ficha':'Achar o apê ideal para mim'}</button>${S.perfil?'<a href="#ideal">Ver meus apês</a>':''}</div></section>
+ <form class="barra" onsubmit="return false" aria-label="Filtrar apartamentos">
+  <label class="b-q"><span class="vh">Buscar</span>${ic('busca')}<input id="f-q" data-f="q" type="search" value="${esc(f.q)}" placeholder="Cidade, bairro ou imobiliária"></label>
+  <label><span class="vh">Estado</span><select id="f-uf" data-f="uf">${opts(UFO,f.uf)}</select></label>
+  ${f.uf?`<label><span class="vh">Cidade</span><select id="f-cidade" data-f="cidade">${opts(cidO(f.uf),f.cidade)}</select></label>`:''}
+  <button type="button" data-a="filtros" id="bt-filtros">${ic('filtro')} Filtros${nc?` (${nc})`:''}</button>
  </form>
- <details class="mais"${S.maisF?' open':''}><summary>Mais filtros e buscas salvas${nf?` (${nf} filtro${nf>1?'s':''} ativo${nf>1?'s':''})`:''}</summary><div>
-  <div class="grid g4"><label>Quartos<select id="f-quartos" data-f="quartos">${[['0','Qualquer'],['1','1'],['2','2'],['3','3']].map(([k,t])=>`<option value="${k}" ${f.quartos===k?'selected':''}>${t}</option>`).join('')}</select></label>
-  <label>Valor máximo (preço ou aluguel)<input id="f-max" data-f="max" inputmode="numeric" value="${esc(f.max)}" placeholder="Opcional"></label>
-  <label class="chk" style="align-self:end"><input type="checkbox" id="f-metro" data-f="metro" ${f.metro?'checked':''}> Até 800 m do metrô</label></div>
-  <div><h3 style="margin:0 0 4px">Buscas salvas</h3><p class="sm mu" style="margin:0">Guarde combinações de filtros. Cada busca é independente: mudar uma não altera as outras.</p>
-  <div class="tabs" role="tablist" aria-label="Fichas de busca" style="margin-top:8px">${S.fichas.map(x=>`<button role="tab" aria-selected="${x.id===f.id}" data-a="ficha" data-id="${x.id}">${esc(x.nome)} <span class="sm">(${filtra(x).length})</span></button>`).join('')}
-  <button data-a="nova">+ Nova busca</button><button data-a="dup">Duplicar</button>${varias?`<button data-a="cmp" aria-pressed="${S.cmp}">${S.cmp?'Fechar comparação':'Comparar buscas'}</button><button data-a="fechar">Fechar esta busca</button>`:''}</div>
-  <label style="max-width:320px;margin-top:8px">Nome desta busca<input id="f-nome" data-f="nome" value="${esc(f.nome)}"></label></div>
- </div></details>
+ <div class="abas" role="group" aria-label="Tipo de negócio">${[['todos','Tudo'],['comprar','Comprar pronto'],['obra','Em construção'],['aluguel','Alugar']].map(([k,t])=>`<button data-a="modo" data-v="${k}" id="md-${k}" aria-pressed="${f.modo===k}">${t}</button>`).join('')}</div>
+ ${varias?`<div class="row chips" role="tablist" aria-label="Buscas salvas">${S.fichas.map(x=>`<button class="chip" role="tab" aria-selected="${x.id===f.id}" data-a="ficha" data-id="${x.id}">${esc(x.nome)} (${filtra(x).length})</button>`).join('')}<button class="lnk" data-a="cmp" aria-pressed="${S.cmp}">${S.cmp?'Fechar comparação':'Comparar buscas'}</button><button class="lnk" data-a="fechar">Apagar esta busca</button></div>`:''}
+ <div id="chips">${vChips(f)}</div>
  <div id="cmpbox">${S.cmp&&varias?vCmpFichas():''}</div>
- <h2 class="sm mu" style="margin:18px 0 0;font-weight:600">${varias?esc(f.nome)+': ':''}${res.length} apartamento${res.length===1?'':'s'} de demonstração, do anúncio mais recente ao mais antigo. Toque em um para ver a conta completa.</h2>
- <div id="res" class="grid g4" style="margin-top:8px" aria-live="polite">${res.map(card).join('')||'<p class="pn">Nenhum anúncio com esses filtros. Tente outro valor ou abra Mais filtros.</p>'}</div>`;
+ <div class="linha-res"><p id="resumo" aria-live="polite">${resumoF(f)}</p><label>Ordenar<select id="f-ord" data-f="ord">${opts([['novo','Mais recentes'],['nota','Maior nota'],['conta','Menor gasto por mês'],['barato','Menor valor'],['caro','Maior valor']],f.ord)}</select></label></div>
+ <div id="res">${vRes(f)}</div>`;
 }
+/* ---------- janela de filtros ---------- */
+const dlg=()=>$('#dlg');
+function abre(html,rot){const d=dlg();d.innerHTML=html;d.setAttribute('aria-label',rot);if(!d.open)d.showModal();document.body.classList.add('travado')}
+function fecha(){const d=dlg();if(d.open)d.close()}
+const sel=(k,t,o,f)=>`<label>${t}<select id="g-${k}" data-f="${k}">${opts(o,f[k])}</select></label>`;
+const chk=(k,t,f)=>`<label class="chk"><input type="checkbox" id="g-${k}" data-f="${k}" ${f[k]?'checked':''}> ${t}</label>`;
+const btVer=f=>{const n=filtra(f).length;return n?`Ver ${N(n)} apartamento${n>1?'s':''}`:'Nenhum com esses filtros'};
+function vFiltros(){const f=ficha();
+ return `<div class="d-topo"><h2>Filtros</h2><button class="redondo" data-a="fecha" aria-label="Fechar">${ic('x')}</button></div>
+ <form class="d-corpo" onsubmit="return false">
+ <fieldset><legend>Onde</legend><div class="grid g2">${sel('uf','Estado',UFO,f)}${f.uf?sel('cidade','Cidade',cidO(f.uf),f):''}</div></fieldset>
+ <fieldset><legend>O apartamento</legend><div class="grid g2">${sel('tipo','Tipo',[['','Qualquer tipo'],...['Quitinete','Estúdio','Apartamento','Cobertura'].map(x=>[x,x])],f)}${sel('quartos','Quartos',[['0','Tanto faz'],['1','1'],['2','2'],['3','3'],['4','4 ou mais']],f)}${sel('b','Banheiros',[['0','Tanto faz'],['2','2 ou mais'],['3','3 ou mais']],f)}<label>Tamanho mínimo (m²)<input id="g-area" data-f="area" inputmode="numeric" value="${esc(f.area)}" placeholder="Tanto faz"></label></div>
+  <div class="cks">${chk('vaga','Com vaga',f)}${chk('varanda','Com varanda',f)}${chk('mob','Mobiliado',f)}${chk('pet','Aceita animais',f)}${chk('lazer','Prédio com lazer',f)}${chk('metro','Metrô ou trem a até 800 m',f)}</div></fieldset>
+ <fieldset><legend>Preço ou aluguel</legend><div class="grid g2"><label>De (R$)<input id="g-minv" data-f="minv" inputmode="numeric" value="${esc(f.minv)}" placeholder="Qualquer valor"></label><label>Até (R$)<input id="g-max" data-f="max" inputmode="numeric" value="${esc(f.max)}" placeholder="Qualquer valor"></label></div></fieldset>
+ <fieldset><legend>Nota e fama</legend><div class="grid g2">${sel('nota','Nota Achapê do apartamento',[['','Qualquer nota'],['6','6 ou mais'],['7','7 ou mais'],['8','8 ou mais']],f)}${sel('fama','Fama de quem anuncia',FAMO,f)}${sel('emp','Imobiliária ou construtora',[['','Todas'],...Object.keys(EMP).map(k=>[k,nomeE(k)]).sort((a,b)=>a[1].localeCompare(b[1],'pt'))],f)}${sel('ev','Novidade',[['','Todas'],...Object.entries(EV)],f)}</div></fieldset>
+ <fieldset><legend>Guardar esta busca</legend><div class="row"><label style="flex:1">Nome<input id="g-nome" data-f="nome" value="${esc(f.nome)}"></label><button type="button" data-a="dup">Guardar uma cópia</button></div></fieldset></form>
+ <div class="d-pe"><button data-a="limpar">Limpar tudo</button><button class="pri" data-a="fecha" id="ver-n">${btVer(f)}</button></div>`}
+
+/* ---------- pop-up: achar o apê ideal ---------- */
+const PDEF={sabe:'',quem:'',modo:'',uf:'',cidade:'',quartos:'',max:'',quer:[]};
+let W=null;
+const QUER=[['metro','Metrô ou trem perto',l=>isFinite(l.metro.dist)?l.metro.dist<=800:false],['vaga','Vaga de garagem',l=>l.v>0],['pet','Aceita animais',l=>l.predio.pets==null&&l.loc?.animais==null?null:petOk(l)],['varanda','Varanda',l=>/^Sim/.test(l.varanda)],['mob','Já mobiliado',l=>/obiliado/.test(l.mob)],['lazer','Prédio com lazer',l=>l.predio.lazer?temLazer(l):null],['fama','Empresa bem falada',l=>fama(l.emp).i===4?null:fama(l.emp).i<=1],['preco','Preço bom para a região',l=>{const p=precoInfo(l);return p.ok?p.diff<=0:null}]];
+const QUEM=[['so','Só eu','1'],['casal','Eu e mais uma pessoa','1'],['filhos','Família com criança','2'],['grande','Família grande','3'],['amigos','Vou dividir com amigos','2']];
+const PASSOS=()=>W.p.sabe==='sim'?['sabe','modo','onde','quartos','max','renda','quer']:W.p.sabe==='nao'?['sabe','quem','modo','onde','renda','guard','quer']:['sabe'];
+const op=(k,v,t,d='')=>`<button class="opc" data-a="wset" data-k="${k}" data-v="${v}" aria-pressed="${String(W.p[k])===v}"><b>${t}</b>${d?`<span>${d}</span>`:''}</button>`;
+const din=(k,v,ph,sug)=>`<div class="sug">${sug.map(x=>`<button class="chip" data-a="wdin" data-k="${k}" data-v="${x}" aria-pressed="${+v===x}">${R(x)}</button>`).join('')}</div><label>Ou escreva o valor (R$)<input id="w-${k}" data-w="${k}" inputmode="numeric" value="${esc(v||'')}" placeholder="${ph}"></label>`;
+function vWiz(){const ps=PASSOS(),k=ps[W.i],p=W.p;
+ const T={
+  sabe:['Você já tem ideia do que procura?','Não tem resposta errada, e dá para mudar tudo depois.',()=>`<div class="ops">${op('sabe','sim','Já tenho uma ideia','Sei mais ou menos o lugar, o tamanho ou o valor')}${op('sabe','nao','Ainda não sei','Me ajude com perguntas simples')}</div>`],
+  quem:['Quem vai morar com você?','Serve para sugerir o tamanho.',()=>`<div class="ops">${QUEM.map(x=>op('quem',x[0],x[1])).join('')}</div>`],
+  modo:['Comprar ou alugar?','',()=>`<div class="ops">${op('modo','aluguel','Alugar')}${op('modo','comprar','Comprar pronto')}${op('modo','obra','Comprar em construção','Paga aos poucos e espera ficar pronto')}${op('modo','','Ainda não sei','Mostre os três')}</div>`],
+  onde:['Onde você quer morar?','',()=>`<div class="grid"><label>Estado<select id="w-uf" data-w="uf">${opts([['','Qualquer lugar do Brasil'],...UFO.slice(1)],p.uf)}</select></label>${p.uf?`<label>Cidade<select id="w-cidade" data-w="cidade">${opts(cidO(p.uf),p.cidade)}</select></label>`:''}</div>`],
+  quartos:['Quantos quartos, no mínimo?','',()=>`<div class="ops cur">${[['1','1'],['2','2'],['3','3'],['4','4']].map(x=>op('quartos',...x)).join('')}${op('quartos','','Tanto faz')}</div>`],
+  max:[p.modo==='aluguel'?'Até quanto de aluguel?':p.modo?'Até que preço?':'Até quanto por mês, contando tudo?',p.modo?'':'Aluguel ou parcela, mais condomínio e IPTU.',()=>din('max',p.max,'Tanto faz',p.modo&&p.modo!=='aluguel'?[200000,350000,500000,800000]:[1000,1500,2500,4000])],
+  renda:['Quanto entra por mês em casa, mais ou menos?','Conte tudo o que cai na conta. Fica só neste navegador.',()=>din('liq',W.liq,'Prefiro não dizer',[SM.v,2500,4000,6000,10000])],
+  guard:['Tem algum dinheiro guardado?','Ajuda a ver o que cabe na entrada ou na garantia. Zero também vale.',()=>din('guard',W.guard,'Prefiro não dizer',[0,3000,15000,50000,150000])],
+  quer:['O que faz diferença para você?','Escolha quantos quiser.',()=>`<div class="ops cur">${QUER.map(([q,t])=>`<button class="opc" data-a="wquer" data-v="${q}" aria-pressed="${p.quer.includes(q)}"><b>${t}</b></button>`).join('')}</div>`]}[k],ult=W.i===ps.length-1&&k!=='sabe';
+ return `<div class="d-topo">${W.i?`<button class="redondo" data-a="wvolta" aria-label="Voltar">${ic('volta')}</button>`:'<span class="redondo-v"></span>'}<div class="prog" role="img" aria-label="${k==='sabe'?'Começo':`Pergunta ${W.i} de ${ps.length-1}`}"><span style="width:${k==='sabe'?4:W.i/(ps.length-1)*100}%"></span></div><button class="redondo" data-a="fecha" aria-label="Fechar">${ic('x')}</button></div>
+ <div class="d-corpo wiz"><h2 id="w-t" tabindex="-1">${T[0]}</h2>${T[1]?`<p class="mu">${T[1]}</p>`:''}${T[2]()}</div>
+ <div class="d-pe">${k==='sabe'?'<span class="mu sm">São até 6 perguntas curtas.</span>':`<button class="lnk" data-a="wfim">Ver o que já dá</button><button class="${ult?'pri':''}" data-a="${ult?'wfim':'wvai'}" id="w-vai">${ult?'Ver meus apês':wTem(k)?'Continuar':'Pular'}</button>`}</div>`}
+const wTem=k=>k==='renda'?W.liq!=='':k==='guard'?W.guard!=='':k==='onde'?!!W.p.uf:k==='modo'?false:!!W.p[k]&&W.p[k].length!==0;
+const wAbre=(i=0)=>{const m=S.meus||{};W={i,p:{...PDEF,...(S.perfil||{}),quer:[...(S.perfil?.quer||[])]},liq:m.liq??'',guard:m.guard??''};wMostra()};
+const wMostra=()=>{abre(vWiz(),'Achar o apê ideal');$('#w-t')?.focus()};
+function wFim(){S.perfil=W.p;for(const[k,v]of[['liq',W.liq],['guard',W.guard]]){if(v===''){delete S.meus[k]}else S.meus[k]=v}LIMI=12;save();fecha();if(location.hash==='#ideal')rota();else location.hash='#ideal'}
+const PCT=()=>P0.pctLiq;
+function combina(l,p=S.perfil){
+ const me=S.meus||{},r=calc(l,prem(l.id)),it=[],q=+p.quartos||+(QUEM.find(x=>x[0]===p.quem)||[])[2]||0,liq=+me.liq||0,pc=liq?r.sub/liq*100:0;
+ if(liq)it.push(r.partial?[null,`O gasto por mês está incompleto: falta ${r.falta.join(' e ').replace(/\biptu\b/g,'IPTU')}`]:[pc<=prem(l.id).pctLiq,pc<=100?`Usa ${N(pc)}% da sua renda`:'Custa mais do que entra por mês']);
+ if(me.guard!==undefined&&me.guard!=='')it.push(r.iniPartial?[null,`Para entrar, pelo menos ${R(r.iniTotal)}`]:[r.iniTotal<=+me.guard,r.iniTotal<=+me.guard?'Seu dinheiro guardado cobre a entrada no imóvel':`Falta juntar ${R(r.iniTotal-me.guard)} para entrar`]);
+ if(q)it.push([l.q>=q,l.q>=q?`${l.q} quarto${l.q>1?'s':''}`:`Só ${l.q} quarto${l.q>1?'s':''}`]);
+ if(p.max){const v=p.modo?valorDe(l):r.sub;it.push([v<=+p.max,v<=+p.max?'Dentro do valor que você marcou':`Passa ${R(v-p.max)} do seu valor`])}
+ for(const k of p.quer||[]){const[,t,fn]=QUER.find(x=>x[0]===k),v=fn(l);it.push([v,v==null?t+': não informado':v?t:'Sem: '+t.toLowerCase()])}
+ return{l,it,sim:it.filter(x=>x[0]===true).length,nao:it.filter(x=>x[0]===false).length,estoura:liq>0&&(r.partial?r.sub:r.sub)>liq*prem(l.id).pctLiq/100};
+}
+function ideais(){const p=S.perfil;return L.filter(l=>(!p.modo||l.modo===p.modo)&&(!p.uf||l.uf===p.uf)&&(!p.cidade||l.cidade===p.cidade)).map(l=>combina(l)).sort((a,b)=>(a.nao-b.nao)||(b.sim-a.sim)||(minDe(a.l)-minDe(b.l)))}
+let LIMI=12;
+function vIdeal(){const p=S.perfil;
+ if(!p)return `<section class="convite"><h1>Seu apê ideal começa com duas ou três respostas</h1><p>Diga o que souber. Se ainda não tiver ideia, as perguntas ajudam. Nada é obrigatório e nada sai deste navegador.</p><button class="pri" data-a="wiz">Começar</button><p><a href="#explorar">Prefiro ver tudo primeiro</a></p></section>`;
+ const me=S.meus||{},todos=ideais(),cabe=todos.filter(x=>!x.estoura),fora=todos.length-cabe.length,ls=S.idTudo?todos:cabe,ps=(W=W||{p,i:0},W.p=p,PASSOS());
+ const f=[['quem',p.quem&&QUEM.find(x=>x[0]===p.quem)[1]],['modo',p.modo?MODO[p.modo]:'Comprar ou alugar'],['onde',p.cidade||UFS[p.uf]||'Brasil inteiro'],['quartos',p.quartos&&p.quartos+' quarto'+(p.quartos>1?'s':'')+' ou mais'],['max',p.max&&'Até '+R(+p.max)],['renda',me.liq?'Renda de '+R(+me.liq):'Sem renda informada'],['guard',me.guard!==undefined&&me.guard!==''&&R(+me.guard)+' guardados'],...(p.quer||[]).map(k=>['quer',QUER.find(x=>x[0]===k)[1]])].filter(x=>x[1]);
+ return `<h1>Os apês que combinam com você</h1><div class="row chips">${f.map(([k,t])=>`<button class="chip" data-a="wiz" data-v="${Math.max(0,ps.indexOf(k))}" aria-label="Mudar: ${esc(t)}">${esc(t)}</button>`).join('')}<button class="lnk" data-a="wiz">Refazer</button><button class="lnk" data-a="wapaga">Apagar minha ficha</button></div>
+ <p style="margin:14px 0 10px">${cabe.length?`<b>${N(cabe.length)}</b> ${cabe.length===1?'apartamento':'apartamentos'}, do que mais combina ao que menos combina.`:'Nenhum apartamento coube com essas respostas.'}${me.liq?` Consideramos até ${PCT()}% da renda com a moradia.`:''}</p>
+ ${fora&&me.liq?`<p><button data-a="idtudo" aria-pressed="${!!S.idTudo}">${S.idTudo?'Esconder os que passam da renda':`Mostrar também ${N(fora)} que passa${fora>1?'m':''} da renda`}</button></p>`:''}
+ <div class="feed">${ls.slice(0,LIMI).map(x=>card(x.l,x.it.length?`<ul class="comb">${x.it.map(([v,t])=>`<li class="${v===true?'s':v===false?'n':'d'}">${v===true?ic('ok',16):v===false?ic('x',16):'<span aria-hidden="true">?</span>'}<span><span class="vh">${v===true?'Combina: ':v===false?'Não combina: ':'Não se sabe: '}</span>${esc(t)}</span></li>`).join('')}</ul>`:'')).join('')}</div>
+ ${ls.length>LIMI?`<div class="mais-b"><button data-a="maisid" id="maisid">Mostrar mais</button></div>`:!ls.length?`<div class="pn vazio"><p>Tente outra cidade, outro valor ou menos exigências.</p><button class="pri" data-a="wiz">Mudar respostas</button></div>`:''}`}
 function vCmpFichas(){
  const rows=S.fichas.map(f=>{const r=filtra(f),modos=[...new Set(r.map(l=>l.modo))];const um=modos.length===1;
   const val=r.map(l=>l.modo==='aluguel'?l.custos.aluguel.v:l.custos.preco.v),pm=r.filter(l=>l.modo!=='aluguel').map(m2);
@@ -511,56 +741,48 @@ function vCmpFichas(){
  <p class="sm mu">Valores anunciados, não de negócios fechados. Amostra de demonstração muito pequena: serve para testar a tela, não para avaliar preço. Só comparamos valores quando a busca tem uma única modalidade.</p></div>`;
 }
 
-/* ---------- Imóvel e simulação ---------- */
+/* ---------- Imóvel ---------- */
+const topo=(l,cur)=>`<p class="sm volta"><a href="${S.veio==='ideal'?'#ideal':'#explorar'}">← ${S.veio==='ideal'?'Seus apês':'Todos os apartamentos'}</a></p>${cur==='imovel'?'':`<div class="mini"><div class="mini-f">${ilus(l)}</div><div><b><a href="#imovel-${l.id}">${esc(l.titulo)}</a></b><br><span class="mu sm">${precoG(l).replace(/<\/?small>/g,'')} · ${lugar(l)}</span></div>${btSalvar(l)}</div>`}${tabsIm(l,cur)}`;
+const barras=c=>c.map(x=>`<div class="nb"><span>${x.n}</span><span class="nb-b"><i style="width:${x.v==null?0:x.v*10}%"></i></span><b>${x.v==null?'–':N1(x.v)}</b></div>`).join('');
+const lkDist=l=>{const b=bkOf(l);return !b?null:BK[b]||BN[b]?`href="#regiao-${BN[b]?b:BK[b]}"`:`href="#sp" data-a="spd" data-k="${esc(b)}"`};
 function vImovel(id,abrir){
- const l=byId(id);if(!l)return '<p>Anúncio não encontrado. <a href="#explorar">Voltar para Explorar</a></p>';
+ const l=byId(id);if(!l)return '<p>Anúncio não encontrado. <a href="#explorar">Ver todos os apartamentos</a></p>';
  S.chegar.im=id;
- if(abrir)S.open[id]=true;
- const p=prem(id),r=calc(l,p),e=EMP[l.emp],rp=RESP[l.resp],op=r.op;
- const sit=l.modo==='obra'?`Em construção · ${l.obra.pct}% concluída · previsão ${ymL(ym(l.obra.prev))} · contrato ${ymL(ym(l.obra.contr))}`:'Pronto para morar';
- const pi=precoInfo(l);
- return `<p class="sm"><a href="#explorar">← Apartamentos</a></p>
- <div class="im-head"><div><p class="sm mu" style="margin:0">${MODO[l.modo]}${l.tag==='novo'?' · anúncio novo':l.tag==='lancamento'?' · lançamento':''} · ${esc(l.bairro)} · anúncio de demonstração</p>
-  <h1 style="font-size:28px;margin:4px 0">${esc(l.titulo)}</h1>
-  <p style="margin:0"><span class="price">${precoTxt(l)}</span></p>
-  <p class="sm" style="margin:4px 0 0">${l.area} m² · ${l.q} quarto${l.q>1?'s':''} · ${l.b} banheiro${l.b>1?'s':''} · ${l.v?l.v+' vaga'+(l.v>1?'s':''):'sem vaga'} · metrô ${esc(l.metro.est.replace('Estação ',''))} a ${N(l.metro.dist)} m</p></div>
-  <button data-a="salvarIm" data-id="${l.id}" aria-pressed="${S.salvos.im.includes(l.id)}">${S.salvos.im.includes(l.id)?'Salvo na lista':'Salvar imóvel'}</button></div>
- ${tabsIm(l,'imovel')}
- <section class="pn sim-hero" id="sim" aria-labelledby="simh">
-  <h2 id="simh" style="margin:0">Quanto preciso ganhar para morar aqui?</h2>
-  <p class="mu sm" style="margin:4px 0 0">Não pedimos seus dados. A conta usa o anúncio e premissas que você pode mudar.</p>
-  ${vSim(l,p,r)}
+ const p=prem(id),r=calc(l,p),rp=RESP[l.resp],nt=notaAp(l),pi=precoInfo(l),e=l.emp,ne=notaE(e),nr=RESPD[l.resp]?.aval,rec=EMPD[e].rec,b=bkOf(l),lz=Object.entries(l.predio.lazer||{}).filter(x=>x[1]==='Sim').map(x=>x[0]);
+ const sit=l.modo==='obra'?`${l.obra.pct}% pronta · previsão ${ymL(ym(l.obra.prev))} · contrato ${ymL(ym(l.obra.contr))}`:'Pronto para morar';
+ const cmb=S.perfil?combina(l):null;
+ return topo(l,'imovel')+`<section class="im">
+  <div class="im-foto">${ilus(l)}<span class="c-ev e-${l.ev}"><b data-t="${l.id}">${haQto(minDe(l))}</b> · ${evTxt(l)}</span></div>
+  <div class="im-res"><p class="mu" style="margin:0">${MODO[l.modo]} · ${lugar(l)}</p><h1>${esc(l.titulo)}</h1>
+   <p class="im-p">${precoG(l)}</p>
+   <p class="im-f">${l.area} m² · ${l.q} quarto${l.q>1?'s':''} · ${l.b} banheiro${l.b>1?'s':''} · ${l.v?l.v+' vaga'+(l.v>1?'s':''):'sem vaga'}${metroTxt(l)?' · '+metroTxt(l):''}</p>
+   <div class="contas3"><div><span>Gasto por mês</span><b>${R(r.sub)}</b><small>${r.partial?`falta ${esc(r.falta.join(' e ').replace(/\biptu\b/g,'IPTU'))}`:l.modo==='aluguel'?'aluguel, condomínio e IPTU':'parcela, condomínio e IPTU'}</small></div>
+    <div><span>Renda para morar aqui</span><b>${r.rendaLiq==null?'Não dá para saber':R(r.rendaLiq)}</b><small>${r.rendaLiq==null?'o anúncio não informou tudo':`usando ${p.pctLiq}% dela; sobram ${R(r.rendaLiq-r.sub)}`}</small></div>
+    <div><span>Dinheiro para entrar</span><b>${R(r.iniTotal)}</b><small>${r.iniPartial?'pelo menos; falta informação':l.modo==='aluguel'?'garantia, mudança e reserva':l.modo==='obra'?'sinal, chaves, taxas e reserva':`entrada de ${p.entrada}%, taxas e reserva`}</small></div></div>
+   <div class="row">${btSalvar(l,1)}<a class="btn" href="#sim" data-a="irSim">Ver e mudar a conta</a><a class="btn" href="#visita-${id}">Preparar visita</a></div></div>
  </section>
- <h2 style="margin-top:28px">Sobre o apartamento</h2>
- <section class="grid side">
-  <div class="pn grid g2">
-   <div class="ph" aria-hidden="true">Espaço para foto principal</div>
-   <div>${dl([['Localização',`${l.bairro}, ${l.regiao}`],['Metragem',`${l.area} m² privativos`],['Quartos',l.q+(l.su?` (${l.su} suíte)`:'')],['Banheiros',l.b],['Garagem',l.v?l.v+' vaga(s)':'Sem vaga'],['Metrô',`${l.metro.est}, ${N(l.metro.dist)} m (${l.metro.min} min a pé)`],['Situação',sit]])}
-    <p class="sm mu">Endereço exato não exibido. Dados do anúncio de demonstração, ${DREF}.</p></div>
-  </div>
-  <aside class="pn"><h3>Pontos de atenção</h3><p class="sm mu">Resumo automático por regras fixas, sem IA.</p><ul class="sm" style="padding-inline-start:18px;margin:0">${atencao(l,r).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></aside>
+ <section class="im2">
+  <div class="pn"><div class="tit-n"><h2>Nota Achapê</h2><span class="nota-g">${nt.nota==null?'–':N1(nt.nota)}</span></div>${nt.nota==null?`<p>Sem nota: só conhecemos ${nt.n} das 4 partes, e o mínimo é 3.</p>`:''}${barras(nt.c)}
+   <details class="leve"><summary>Como a nota é feita</summary><div class="sm"><p>Preço vale 35%, fama da empresa 30%, anúncio completo 20% e distância do metrô ou trem 15%. O que não tem dado sai da conta e o peso é dividido entre o resto. Preço na mediana vale 7; cada 5% abaixo soma 1 ponto e cada 5% acima tira 1.</p><p>É uma nota nossa, calculada por regra fixa, com dados de demonstração.</p></div></details></div>
+  <div class="pn"><h2>Quem anuncia</h2><p class="q-n"><a href="#empresa-${e}">${esc(nomeE(e))}</a> ${selo(e)}</p><p>${estrela(ne?.v,ne?.n)}${ne?' avaliações':''}</p>
+   <p>${rec?`Resolve <b>${rec.sol}%</b> das reclamações (${N(rec.n)} em 12 meses).`:'Sem dados de reclamações.'}</p>
+   <p>Contato: <b>${esc(nomeR(l.resp))}</b>${nr?` · ${estrela(nr.media,nr.n)}`:' · <span class="mu">sem avaliações</span>'}</p>
+   <p class="row"><a class="btn" href="#empresa-${e}">Ver a empresa</a><a class="btn" href="#anunciante-${id}">Conferir o CRECI</a></p></div>
+  <div class="pn"><h2>O preço está bom?</h2>${pi.ok?`<p class="q-n"><b>${Math.abs(pi.diff)<1?'Igual':N(Math.abs(pi.diff),0)+'% '+(pi.diff>0?'mais caro':'mais barato')}</b> ${Math.abs(pi.diff)<1?'à':'que a'} mediana de ${pi.n} parecidos.</p>`:`<p>Temos só ${pi.n} parecido${pi.n===1?'':'s'}. Para comparar, precisamos de ${MINA}.</p>`}
+   <p>${R(pi.mine)} por m²${l.modo==='aluguel'?' ao mês':''}. ${l.hist.length>1?`Já custou ${R(l.hist[0][1])}.`:'O preço não mudou desde a publicação.'} Anunciado ${pi.tempo<1?'hoje':pi.tempo===1?'há 1 dia':`há ${N(pi.tempo)} dias`}.</p><p><a class="btn" href="#preco-${id}">Comparar o preço</a></p></div>
  </section>
- <section class="grid g3" style="margin-top:16px">
-  <div class="pn"><h3>Preço comparado ao mercado</h3>${pi.ok?`<p class="sm"><b>${pi.diff>0?'+':''}${N(pi.diff,1)}%</b> em relação à mediana do R$/m² de ${pi.n} equivalentes anunciados. ${pi.cls}.</p>`:`<p class="sm">Amostra insuficiente: ${pi.n} de ${MINA} equivalentes. Comparação suspensa.</p>`}<p class="sm mu">Amostra de demonstração, preços anunciados.</p><a class="sm" href="#preco-${l.id}">Ver comparação</a></div>
-  <div class="pn"><h3>Reputação das empresas</h3><p class="sm">${(()=>{const c=confiab(l.emp);return c.nota==null?`${esc(e.nome)}: indicador suspenso por falta de dados.`:`${esc(e.nome)}: ${N(c.nota,0)} de 100 no indicador próprio.`})()}</p><p class="sm mu">Dados fictícios.</p><a class="sm" href="#empresa-${l.emp}">Ver o perfil da empresa</a></div>
-  <div class="pn"><h3>Segurança da região</h3><p class="sm">${(()=>{const c=segComp('roubo',bkOf(l));return c.parcial?`Distrito ${esc(l.bairro)}: ${c.parcial}, sem comparação.`:`Roubos registrados no distrito ${esc(l.bairro)} em 2025: ${N(c.v,0)} por 100 mil moradores, ${c.diff>0?'+':''}${N(c.diff,0)}% em relação à cidade.`})()}</p><p class="sm mu">Dado oficial (SSP-SP) do distrito inteiro, não do prédio. Não é garantia de segurança.</p><a class="sm" href="#regiao-${bkOf(l)}">Ver o distrito</a></div>
- </section>
- <details><summary>Ficha completa do apartamento</summary><div>${dl([
-  ['Valor de compra',l.modo==='aluguel'?'<span class="st-na">Não se aplica</span>':fstate(l.custos.preco)],
-  ['Valor de aluguel',l.modo==='aluguel'?fstate(l.custos.aluguel):'<span class="st-na">Não se aplica</span>'],
-  ['Valor por m²',l.modo==='aluguel'?'<span class="st-na">Não se aplica</span>':R(m2(l))+' <span class="sm mu">(cálculo)</span>'],
-  ['Área privativa',l.area+' m²'],['Área total',l.areaT?l.areaT+' m²':show(null)],['Quartos',l.q],['Suítes',l.su],['Banheiros',l.b],['Vagas',l.v],
-  ['Varanda',show(l.varanda)],['Andar',show(String(l.andar))],['Planta','<span class="st-desc">Imagem não enviada pelo anunciante</span>'],['Ano de construção',l.ano==='NA'?'<span class="st-na">Não se aplica: em construção</span>':show(String(l.ano))],
-  ['Estado de conservação',show(l.cons)],['Mobiliado ou vazio',show(l.mob)],['Novo ou usado',show(l.nu)],['Pronto ou em construção',show(l.st)]])}
-  <p class="sm mu" style="margin-top:8px">Origem: anúncio de demonstração · ${DREF} · condição: não verificado.</p></div></details>
- <details><summary>Localização e trajetos</summary><div>${dl([['Endereço','<span class="st-na">Não exibido (privado)</span>'],['Bairro',l.bairro],['Região',l.regiao],['Estação de metrô mais próxima',l.metro.est],['Linha',l.metro.linha],['Distância a pé (anúncio)',N(l.metro.dist)+' m'],['Tempo de caminhada (anúncio)',l.metro.min+' min'],['Ônibus',show(l.onibus)],['Trem',show(l.trem)],['Ciclovias',show(l.ciclo)],['Inclinação, calçadas e iluminação do trajeto',TRAJ[l.id]?esc(TRAJ[l.id].incl+'; calçadas '+TRAJ[l.id].calc.toLowerCase()+'; iluminação '+TRAJ[l.id].ilum.toLowerCase())+' <span class="sm mu">(fictício)</span>':'—'],['Segurança do trajeto',`<a href="#regiao-${bkOf(l)}">Indicadores do distrito</a> <span class="sm mu">(do distrito, não da rua)</span>`],['Estações de metrô no distrito',dOf(bkOf(l))[8].map(esc).join(', ')||'Nenhuma'],['Trânsito no pico',sf()],['Projetos de transporte',sf()]])}
-  <h3 style="margin-top:14px">Seus trajetos <span class="sm mu">(anotação sua, opcional)</span></h3>
+ ${cmb&&cmb.it.length?`<section class="pn" style="margin-top:16px"><h2>Combina com a sua ficha?</h2><ul class="comb larg">${cmb.it.map(([v,t])=>`<li class="${v===true?'s':v===false?'n':'d'}">${v===true?ic('ok',16):v===false?ic('x',16):'<span aria-hidden="true">?</span>'}<span>${esc(t)}</span></li>`).join('')}</ul></section>`:''}
+ <h2 class="h-sec">Tudo o que o anúncio informa</h2>
+ <section class="fatos3"><div><h3>Apartamento</h3>${dl([['Área privativa',l.area+' m²'],['Área total',l.areaT?l.areaT+' m²':show(null)],['Quartos',l.q+(l.su?` (${l.su} suíte${l.su>1?'s':''})`:'')],['Andar',show(String(l.andar))],['Varanda',show(l.varanda)],['Conservação',show(l.cons)],['Mobília',show(l.mob)],['Construção',l.ano==='NA'?'Em obra':show(String(l.ano))],['Situação',sit]])}</div>
+  <div><h3>Prédio</h3>${dl([['Condomínio',fstate(l.custos.condominio)],['IPTU por mês',fstate(l.custos.iptu)],['Água no condomínio',l.custos.agua==null?show(null):l.custos.agua==='sim'?'Sim':'Não'],['Portaria',show(l.predio.portaria)],['Elevadores',l.predio.elev==null?show(null):l.predio.elev],['Animais',show(l.predio.pets)],['Lazer',lz.length?lz.map(esc).join(', '):show(l.predio.lazer?'Nenhum informado':null)]])}<p><a href="#predio-${id}">Ver prédio e garagem</a></p></div>
+  <div><h3>Lugar</h3>${dl([['Bairro',esc(l.bairro)],['Cidade',esc(l.cidade)+' · '+l.uf],['Metrô ou trem',isFinite(l.metro.dist)?`${N(l.metro.dist)} m (${l.metro.min} min a pé)`:show(null)],['Ônibus',show(l.onibus)],['Ciclovia',show(l.ciclo)],...(b?(()=>{const c=segComp('roubo',b);return[['Roubos no distrito em 2025',c.parcial?c.parcial:`${N(c.v,0)} por 100 mil moradores (${c.diff>0?'+':''}${N(c.diff,0)}% que a cidade)`]]})():[['Segurança da região',show(null)]])])}${b?`<p class="sm mu">Dado oficial do distrito inteiro, não do prédio. <a ${lkDist(l)}>Ver o distrito</a></p>`:'<p class="sm mu">Só temos dados oficiais de região para a cidade de São Paulo.</p>'}</div></section>
+ <section class="pn sim-hero" id="sim" aria-labelledby="simh"><h2 id="simh" tabindex="-1">Mude a conta do seu jeito</h2>${vSim(l,p,r)}</section>
+ <section class="pn" style="margin-top:16px"><h2>Fique de olho</h2><ul class="olho">${atencao(l,r).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>
+ <details data-keep="tj-${id}"${(S.keep||{})['tj-'+id]?' open':''}><summary>Seus trajetos</summary><div>
   <div class="grid g3">${[['trab','Tempo até o trabalho (min)'],['fac','Tempo até a faculdade (min)'],['fam','Tempo até familiares (min)'],['custo','Custo mensal de deslocamento (R$)']].map(([k,t])=>`<label>${t}<input id="tj-${l.id}-${k}" data-tj="${k}" data-id="${l.id}" inputmode="numeric" value="${esc((S.salvos.traj[l.id]||{})[k]||'')}"></label>`).join('')}</div>
-  <p class="sm mu">O custo de deslocamento que você informar aqui pode ir para a simulação, no campo Transporte.</p></div></details>
- ${l.modo==='obra'?vObraFicha(l):''}
- ${l.modo==='aluguel'?vLocFicha(l):''}
- <p class="sm" style="margin-top:12px">Anunciado por ${esc(rp.nome)} (${esc(EMP[rp.emp].nome)}). <a href="#anunciante-${l.id}">Ver anunciante e verificação</a></p>
- <div class="pn" style="margin-top:12px"><label>Suas notas sobre este imóvel<textarea id="nota-${l.id}" data-nota="${l.id}" rows="3" placeholder="Só você vê. Fica salvo neste navegador.">${esc(S.salvos.notas[l.id]||'')}</textarea></label></div>`;
+  ${TRAJ[id]?`<p class="sm" style="margin-top:10px">Caminho até o metrô: ${esc(TRAJ[id].incl.toLowerCase())}; calçadas: ${esc(TRAJ[id].calc.toLowerCase())}; iluminação: ${esc(TRAJ[id].ilum.toLowerCase())}.</p>`:''}<p class="sm mu">Só você vê. O custo pode entrar na conta, no campo Transporte.</p></div></details>
+ ${l.modo==='obra'?vObraFicha(l):''}${l.modo==='aluguel'?vLocFicha(l):''}
+ <div class="pn" style="margin-top:12px"><label>Suas notas sobre este apartamento<textarea id="nota-${l.id}" data-nota="${l.id}" rows="3" placeholder="Só você vê. Fica salvo neste navegador.">${esc(S.salvos.notas[l.id]||'')}</textarea></label></div>`;
 }
 function vObraFicha(l){const o=l.obra;return `<details><summary>Obra e calendário do empreendimento</summary><div>${dl([
  ['Lançamento',ymL(ym(o.lanc))],['Início da construção',ymL(ym(o.iniObra))],['Percentual concluído',o.pct+'% (anúncio)'],['Previsão de entrega',ymL(ym(o.prev))+' <span class="sm mu">(previsão)</span>'],['Entrega no contrato',ymL(ym(o.contr))+' <span class="sm mu">(contrato)</span>'],['Tolerância no contrato',o.tol+' dias'],
@@ -593,8 +815,8 @@ function vSim(l,p,r){
  }
  mais+=inp(id,'res','Reserva para imprevistos (meses)',p)+`<p class="sm" style="margin:0">Mudança, instalação e reforma: <a href="#custos-${id}">editar na aba Custos até morar</a></p>`;
  pri+=`<label class="chk"><input type="checkbox" id="p-${id}-contas" data-p="contas" data-id="${id}" ${p.contas?'checked':''}> Incluir contas da casa (estimativas)</label>`;
- if(p.contas){const tj=(S.salvos.traj[id]||{}).custo;pri+=`<div class="grid g2">${inp(id,'energia','Energia (R$)',p)}${inp(id,'gas','Gás (R$)',p)}${inp(id,'internet','Internet (R$)',p)}${l.custos.agua==='sim'?'':inp(id,'agua','Água (R$)',p)}${inp(id,'seguro','Seguro residencial (R$)',p)}${inp(id,'transp','Transporte (R$)',p)}</div>${tj?`<button class="lnk sm" data-a="usarTj" data-id="${id}">Usar o custo de deslocamento que você anotou (${R(+tj)})</button>`:''}`}
- const form=`<h3 style="margin-top:0">Ajuste a conta</h3><p class="sm mu">Percentuais fictícios, para exercício. Não são regras de banco nem de imobiliária.</p><div class="grid">${pri}
+ if(p.contas){const tj=(S.salvos.traj[id]||{}).custo;pri+=`<div class="grid g2">${inp(id,'energia','Energia (R$)',p)}${inp(id,'gas','Gás (R$)',p)}${inp(id,'internet','Internet (R$)',p)}${l.custos.agua==='sim'?'':inp(id,'agua','Água (R$)',p)}${inp(id,'seguro','Seguro residencial (R$)',p)}${inp(id,'transp','Transporte (R$)',p)}${inp(id,'estac','Estacionamento adicional (R$)',p)}${inp(id,'manut','Manutenção do imóvel (R$)',p)}${inp(id,'extras','Taxas extras do condomínio (R$)',p)}</div>${tj?`<button class="lnk sm" data-a="usarTj" data-id="${id}">Usar o custo de deslocamento que você anotou (${R(+tj)})</button>`:''}`}
+ const form=`<h3 style="margin-top:0">Ajuste a conta</h3><p class="sm mu">A conta começa em 80% da renda, porque é o que costuma acontecer na prática. Mude para o seu caso.</p><div class="grid">${pri}
   <details data-keep="prem-${id}"${(S.keep||{})['prem-'+id]?' open':''}><summary>Mais premissas</summary><div class="grid">${mais}</div></details>
   <button data-a="reset" data-id="${id}">Voltar às premissas iniciais</button></div>`;
  return `<div class="grid side" style="margin-top:14px"><div id="simres-${id}">${vSimRes(l,p,r)}</div><form class="pn" onsubmit="return false" aria-label="Premissas">${form}</form></div>`;
@@ -604,7 +826,7 @@ function vSimRes(l,p,r){
  const pr=pergunta(l,r);
  const ml=+((S.meus||{}).liq)||0,gap=ml&&r.rendaLiq!=null?ml-r.rendaLiq:null;
  const blocos=`<div class="resposta">${r.rendaLiq!=null?`<p class="sm mu" style="margin:0">Renda de referência</p><p class="big-v">${R(r.rendaLiq)} <span>líquidos por mês</span></p>
-   <p class="sm" style="margin:0">Assim o ${r.baseLabel} (${R(p.base==='total'&&p.contas?r.total:r.sub)}) fica em ${p.pctLiq}% da renda. ≈ ${N(r.rendaLiq/SM.v,1)} salários mínimos.</p>`
+   <p class="sm" style="margin:0">Assim o ${r.baseLabel} (${R(p.base==='total'&&p.contas?r.total:r.sub)}) fica em ${p.pctLiq}% da renda e sobram <b>${R(r.rendaLiq-(p.base==='total'&&p.contas?r.total:r.sub))}</b> para o resto do mês. ≈ ${N(r.rendaLiq/SM.v,1)} salários mínimos.</p>`
    :`<p class="sm mu" style="margin:0">Renda de referência</p><p class="big-v">Ainda não dá para responder</p><p class="sm" style="margin:0">Falta saber <b>${esc(r.falta.join(' e ').replace(/\biptu\b/g,'IPTU'))}</b>. Pergunte ao anunciante: o texto pronto está logo abaixo.</p>`}
    <p class="sm" style="margin:8px 0 0">${gap==null?(r.rendaLiq!=null?`<a href="#chegar">Comparar com a sua renda em Meu plano</a>`:''):gap>=0?`Sua renda líquida informada (${R(ml)}) <b>cobre</b> essa referência, com ${R(gap)} de folga.`:`Sua renda líquida informada (${R(ml)}) fica <b>${R(-gap)} abaixo</b> dessa referência. <a href="#chegar">Ver como chegar lá</a>`}</p></div>
  <div class="grid g2" style="margin-top:10px">
@@ -612,7 +834,7 @@ function vSimRes(l,p,r){
    ${l.modo==='obra'?`<p class="sm">Durante a obra: mês típico <b>${R(r.op.tip)}</b>${r.op.al==null?' (sem seu aluguel atual)':''}, mês mais pesado <b>${R(r.op.pico)}</b>.</p>`:''}</div>
   <div class="blk"><h3>Dinheiro guardado</h3><div class="v">${R(r.iniTotal)}</div><p class="sm">${r.iniPartial?'<b>Parcial</b>: há itens desconhecidos. ':''}${l.modo==='comprar'?'Entrada, gastos de compra, mudança e reserva.':l.modo==='obra'?'Sinal, parcelas anuais, chaves, gastos de compra, mudança e reserva.':'Garantia, mudança e reserva.'}</p></div>
  </div>
- <p class="sm" style="margin:10px 0 0">${r.rendaBruta!=null?`Critério ilustrativo de crédito: <b>${R(r.rendaBruta)}</b> de renda <b>bruta</b> ${isA?`(${p.mult}× o pacote mensal)`:`(parcela em ${p.pctBruto}% da renda bruta)`}.`:'Critério de renda bruta: não calculável sem os valores que faltam.'}</p>
+ <p class="sm" style="margin:10px 0 0">${r.rendaBruta!=null?`${isA?'A imobiliária':'O banco'} pode pedir mais: cerca de <b>${R(r.rendaBruta)}</b> de renda <b>bruta</b> ${isA?`(${p.mult}× o pacote mensal)`:`(parcela em ${p.pctBruto}% da renda bruta)`}.`:'Critério de renda bruta: não calculável sem os valores que faltam.'}</p>
  <p class="warn sm" style="margin-top:10px">Conta de referência, não aprovação de crédito nem de locação. Cada banco ou imobiliária tem suas regras.</p>`;
  const lines=r.mens.concat(r.contas.map(x=>({...x,st:x.st||'ok'})));
  const tab=`<h3 style="margin-top:16px">O que entrou na conta mensal</h3><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Valor</th><th>Origem</th><th>Data</th></tr></thead><tbody>
@@ -633,7 +855,7 @@ function vSimRes(l,p,r){
   <p class="sm mu">Barras altas são o sinal, as parcelas anuais e as chaves. Valores corrigidos por ${p.incc}% ao ano (fictício).</p>`}
  const pend=r.pend.length||r.meu?`<div class="pn" style="margin-top:16px"><h3>Pendências</h3>${r.pend.length?`<p class="sm">Perguntar ao anunciante:</p><ul class="sm">${r.pend.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><pre id="perg-${id}">${esc(pr)}</pre><button data-a="copiarPerg" data-id="${id}">Copiar pergunta para o anunciante</button>`:''}${r.meu?`<p class="sm" style="margin-top:8px">Seu, opcional: ${esc(r.meu.join('; '))}</p>`:''}</div>`:'';
  const como=`<details><summary>Como calculamos e de onde vêm os valores</summary><div class="sm">
-  <p><b>Renda líquida de referência</b> = ${r.baseLabel} ÷ ${p.pctLiq}%. Exemplo: R$ 2.450 ÷ 35% = R$ 7.000.</p>
+  <p><b>Renda líquida de referência</b> = ${r.baseLabel} ÷ ${p.pctLiq}%. Exemplo: R$ 2.450 ÷ 80% = R$ 3.063.</p>
   <p><b>Renda bruta</b> é a de antes dos descontos, usada por bancos e imobiliárias. <b>Renda líquida</b> é a que cai na conta, usada no seu plano pessoal. Os dois critérios daqui são ilustrativos.</p>
   ${r.fi?`<p><b>Parcela</b>: SAC = valor financiado ÷ prazo + juros do mês sobre o saldo. Price = parcela fixa. Juros mensais = (1 + taxa anual)^(1/12) − 1.</p>`:''}
   <p><b>Sem duplicação</b>: a água só entra se não estiver no condomínio. O transporte entra uma vez, nas contas da casa. Taxas do banco ficam só em gastos de aquisição.</p>
@@ -670,12 +892,12 @@ function vChegar(){
  else linhas.push(['Renda líquida da ficha',R(x.liq)],['Renda bruta da ficha',R(x.bruta)],['Comparação',cmp(x.liq)],['Critério ilustrativo de renda bruta',r.rendaBruta==null?'—':R(r.rendaBruta)+' de renda bruta']);
  if(!pe.perda)linhas.push(['Dinheiro inicial de referência',R(r.iniTotal)+(r.iniPartial?' (parcial)':'')],['Já guardado',R(x.guard||0)],['Tempo para juntar o que falta',tempo]);
  const zeroNota=pe.zero?`<p class="warn sm">${l.modo==='comprar'?'Simulamos 0% de entrada só para ver o efeito. Não confirmamos que algum banco financie 100%, nem as regras de programas habitacionais ou do FGTS. Isso depende de fonte oficial ainda não validada.':l.modo==='obra'?'Na planta, a entrada costuma ser parcelada durante a obra. Mesmo assim, há sinal e parcela das chaves: veja a tabela de dinheiro inicial.':'No aluguel não há entrada, mas pode haver garantia (caução ou seguro-fiança).'}</p>`:'';
- const alts=L.filter(y=>y.modo==='aluguel'&&y.q===l.q&&y.id!==l.id)[0];
+ const alts=L.filter(y=>y.modo==='aluguel'&&y.q===l.q&&y.cidade===l.cidade&&!calc(y,prem(y.id)).partial).sort((a,b)=>Math.abs(a.area-l.area)-Math.abs(b.area-l.area))[0];
  let cva='';
- if(l.modo!=='aluguel'&&alts){const ra=calc(alts,prem(alts.id));cva=`<div class="pn" style="margin-top:16px"><h3>Comprar ou alugar algo parecido?</h3><div class="scroll"><table class="stack"><thead><tr><th></th><th class="n">${esc(l.titulo)}</th><th class="n">${esc(alts.titulo)} (aluguel)</th></tr></thead><tbody><tr><td>Custo mensal</td><td class="n">${R(r.sub)}</td><td class="n">${R(ra.sub)}</td></tr><tr><td>Dinheiro inicial</td><td class="n">${R(r.iniTotal)}</td><td class="n">${R(ra.iniTotal)}</td></tr><tr><td>Renda líquida de referência</td><td class="n">${R(r.rendaLiq)}</td><td class="n">${R(ra.rendaLiq)}</td></tr></tbody></table></div><p class="sm mu">Imóveis diferentes, bairros diferentes, dados fictícios. Comparação só de fluxo de caixa: não inclui valorização, rendimento do dinheiro guardado ou patrimônio.</p></div>`}
- return `<h1>Quero descobrir como chegar lá</h1><p class="mu">Escolha um imóvel e uma ficha de exemplo. As fichas são fictícias. Só use seus números se quiser.</p>
+ if(l.modo!=='aluguel'&&alts){const ra=calc(alts,prem(alts.id));cva=`<div class="pn" style="margin-top:16px"><h3>Comprar ou alugar algo parecido?</h3><div class="scroll"><table class="stack"><thead><tr><th></th><th class="n">${esc(l.titulo)}</th><th class="n">${esc(alts.titulo)} (aluguel)</th></tr></thead><tbody><tr><td>Custo mensal</td><td class="n">${R(r.sub)}</td><td class="n">${R(ra.sub)}</td></tr><tr><td>Dinheiro inicial</td><td class="n">${R(r.iniTotal)}</td><td class="n">${R(ra.iniTotal)}</td></tr><tr><td>Renda líquida de referência</td><td class="n">${R(r.rendaLiq)}</td><td class="n">${R(ra.rendaLiq)}</td></tr></tbody></table></div><p class="sm mu">Imóveis diferentes da mesma cidade, dados fictícios. Comparação só de fluxo de caixa: não inclui valorização, rendimento do dinheiro guardado ou patrimônio.</p></div>`}
+ return `<h1>Como chegar lá</h1><p class="mu">Escolha um apartamento e uma situação de exemplo, ou use os seus números.</p>
  <div class="grid side"><div>
-  <label>Imóvel<select id="ch-im" data-ch="im">${L.map(y=>`<option value="${y.id}" ${y.id===l.id?'selected':''}>${esc(y.titulo)} · ${MODO[y.modo]}</option>`).join('')}</select></label>
+  <label>Imóvel<select id="ch-im" data-ch="im">${[...new Set([l.id,...S.salvos.im,...DEMO9.map(x=>x.id)])].map(byId).filter(Boolean).map(y=>`<option value="${y.id}" ${y.id===l.id?'selected':''}>${esc(y.titulo)} · ${MODO[y.modo]}</option>`).join('')}</select></label>
   <div class="row" role="group" aria-label="Fichas de renda" style="margin-top:12px">${PERS.map(y=>`<button data-a="pers" data-v="${y.id}" aria-pressed="${y.id===pe.id}" class="${y.id===pe.id?'pri':''}">${y.nome}</button>`).join('')}</div>
   <div class="pn" style="margin-top:12px"><h2>${pe.nome}</h2><p class="sm">${esc(pe.d)}</p>${corpo}${zeroNota}
    <div class="grid g3" style="margin:10px 0"><div class="blk"><h3>Renda líquida de referência</h3><div class="v">${R(r.rendaLiq)}</div></div><div class="blk"><h3>Custo mensal</h3><div class="v">${R(custo)}</div></div><div class="blk"><h3>Dinheiro inicial</h3><div class="v">${R(r.iniTotal)}</div></div></div>
@@ -690,14 +912,14 @@ function vChegar(){
 /* ---------- Fase 3: mapa e regiões ---------- */
 const sf=t=>`<span class="st-desc">${t||'Sem fonte integrada'}</span>`;
 const estXY=nome=>{const n=String(nome).replace(/^Estação /,'').toUpperCase();const e=SP_MAPA.est.find(x=>x[0]===n);return e?[e[3],e[4]]:null};
-const nivel=nome=>{const d=distRow(nome),j=segIdx(S.mapa.ind||'roubo'),n=d[6][j];if(n<10)return'parcial';const v=n/d[3]*1e5,c=segCid(S.mapa.ind||'roubo'),p=(v-c)/c*100;return p>15?'acima':p<-5?'abaixo':'perto'};
+const nivel=nome=>{const d=distRow(nome),j=segIdx(S.mapa.ind||'roubo'),n=d[6][j];if(n<10)return'parcial';const v=n/d[3]*1e5,c=segCid(S.mapa.ind||'roubo'),p=(v-c)/c*100;return p>15?'acima':p<-15?'abaixo':'perto'};
 function mapa(destaque){
  const m=S.mapa,M=SP_MAPA,fill={acima:'var(--c1)',perto:'var(--c2)',abaixo:'var(--pn)',parcial:'url(#hatch)'},foco=destaque?BN[destaque]:null;
  let vb=[0,0,M.w,M.h];
  if(foco){const ns=[foco,...(M.viz[foco]||[])],bs=ns.map(n=>M.bb[n]);let x0=Math.min(...bs.map(b=>b[0])),y0=Math.min(...bs.map(b=>b[1])),x1=Math.max(...bs.map(b=>b[2])),y1=Math.max(...bs.map(b=>b[3]));const w=x1-x0,h=y1-y0,s=Math.max(w,h*.8);vb=[x0-(s-w)/2-6,y0-6,s+12,Math.max(h,s/.8)*1+12]}
  const k=vb[2]/M.w,fs=f=>+(f*Math.max(k,.18)).toFixed(2),sw=f=>+(f*Math.max(k,.18)).toFixed(2);
  const porEst={};
- const pins=L.map(l=>{const p=estXY(l.metro.est);if(!p)return null;const i=porEst[l.metro.est]=(porEst[l.metro.est]||0)+1,a=i*1.25+.4,r=fs(9)+i*fs(3.5);return{l,x:p[0]+Math.cos(a)*r,y:p[1]+Math.sin(a)*r}}).filter(Boolean);
+ const pins=DEMO9.map(l=>{const p=estXY(l.metro.est);if(!p)return null;const i=porEst[l.metro.est]=(porEst[l.metro.est]||0)+1,a=i*1.25+.4,r=fs(9)+i*fs(3.5);return{l,x:p[0]+Math.cos(a)*r,y:p[1]+Math.sin(a)*r}}).filter(Boolean);
  const ind=m.ind||'roubo';
  const desc=[foco?`Mapa do distrito ${foco} e vizinhos.`:'Mapa dos 96 distritos de São Paulo.',m.transp?'Estações de metrô e trem ligadas.':'',m.seg?`Segurança: ${segNome(ind)} por 100 mil moradores em 2025, comparado com a cidade.${foco?' '+foco+': '+{acima:'acima',perto:'perto da média',abaixo:'abaixo',parcial:'poucos casos'}[nivel(foco)]+'.':''}`:'',m.serv?'UBS e hospitais ligados.':'',m.risco?'Áreas de risco alto ligadas.':''].join(' ');
  return `<svg viewBox="${vb.map(v=>+v.toFixed(1)).join(' ')}" role="img" aria-label="${esc(desc)}" style="width:100%;height:auto;max-height:640px;display:block;background:var(--soft);border-radius:8px">
@@ -714,10 +936,10 @@ function mapa(destaque){
 const metaBox=k=>{const m=META[k];return `<details class="meta sm"><summary>Sobre estes dados · ${m.fonte} · ${m.per}</summary>${dl([['Categoria',m.cat],['Período',m.per],['Unidade geográfica',m.geo],['Unidade de medida',m.un],['Cobertura',m.cob],['Referência comparativa',m.ref],['Fonte',m.fonte],['Data',m.data],['Validade',m.val],['Condição',m.cond]])}</details>`};
 function vRegioes(){
  const m=S.mapa;
- return `<h1>Regiões</h1><p class="mu">Mapa dos 96 distritos de São Paulo com dados oficiais. Os anúncios do protótipo são fictícios, mas estão nos distritos reais de Santana, República, Santo Amaro e Tatuapé. Ligue uma camada por vez ou várias. Os números valem para o distrito inteiro, não para um prédio. Não damos garantias de segurança.</p>
+ return `<h1>Regiões</h1><h2>Anúncios por estado</h2><div class="ufs">${Object.entries(UFS).map(([u,n])=>[u,n,L.filter(l=>l.uf===u).length]).filter(x=>x[2]).sort((a,b)=>b[2]-a[2]||a[1].localeCompare(b[1],'pt')).map(([u,n,q])=>`<button data-a="verUF" data-k="${u}">${n} <b>${q}</b></button>`).join('')}</div><h2 style="margin-top:28px">São Paulo por dentro</h2><p class="mu">É a única cidade com dados oficiais de região por enquanto: 96 distritos, com segurança, saúde, transporte e risco. No mapa estão os 9 anúncios de teste de Santana, República, Santo Amaro e Tatuapé. Ligue uma camada por vez ou várias. Os números valem para o distrito inteiro, não para um prédio. Não damos garantias de segurança.</p>
  <div class="grid side"><div class="pn">${mapa()}<p class="sm mu" style="margin-top:6px">As caixas escuras são os anúncios, posicionados perto da estação informada. Toque num distrito ou num anúncio para abrir. Fonte: ${esc(SP_MAPA.fonte)}.</p></div>
  <aside class="pn"><h3>Camadas</h3>${[['transp','Estações de metrô e trem'],['seg','Segurança'],['serv','UBS e hospitais'],['risco','Áreas de risco alto (R3 e R4)']].map(([k,t])=>`<label class="chk"><input type="checkbox" id="mp-${k}" data-mp="${k}" ${m[k]?'checked':''}> ${t}</label>`).join('')}
-  ${m.seg?`<label>Indicador de segurança<select id="mp-ind" data-mpi="1">${SP_DIST.ind.map(([k,n])=>`<option value="${k}" ${m.ind===k?'selected':''}>${n}</option>`).join('')}</select></label><div class="leg" style="margin-top:8px"><span><i style="background:var(--c1)"></i>Mais de 15% acima da cidade</span><span><i style="background:var(--c2)"></i>Perto da média</span><span><i style="background:var(--pn);border:1px solid var(--ln)"></i>Mais de 5% abaixo</span><span><i class="s3"></i>Menos de 10 casos</span></div><p class="sm mu">Taxa por morador: distritos centrais e comerciais aparecem acima porque muita gente circula sem morar ali.</p>`:''}
+  ${m.seg?`<label>Indicador de segurança<select id="mp-ind" data-mpi="1">${SP_DIST.ind.map(([k,n])=>`<option value="${k}" ${m.ind===k?'selected':''}>${n}</option>`).join('')}</select></label><div class="leg" style="margin-top:8px"><span><i style="background:var(--c1)"></i>Mais de 15% acima da cidade</span><span><i style="background:var(--c2)"></i>Perto da média</span><span><i style="background:var(--pn);border:1px solid var(--ln)"></i>Mais de 15% abaixo</span><span><i class="s3"></i>Menos de 10 casos</span></div><p class="sm mu">Taxa por morador: distritos centrais e comerciais aparecem acima porque muita gente circula sem morar ali.</p>`:''}
   ${m.serv?'<div class="leg"><span><i style="background:var(--mu);border-radius:50%"></i>UBS</span><span>+ Hospital</span></div>':''}${m.risco?'<div class="leg"><span>◆ Risco geológico</span><span>○ Risco de alagamento</span></div>':''}
   <div class="grid" style="margin-top:12px">${BI.map(b=>`<a class="btn" href="#regiao-${b}">${BN[b]}</a>`).join('')}<a class="btn" href="#sp">Todos os distritos</a></div></aside></div>
  <div class="grid g2" style="margin-top:16px">${m.transp?metaBox('mob'):''}${m.seg?metaBox('seg'):''}${m.serv?metaBox('qv'):''}${m.risco?metaBox('risco'):''}</div>`;
@@ -746,28 +968,34 @@ function vRegiao(b){
   <div class="grid g2"><label>Sua nota para o distrito<select id="op-b-${b}" data-op="b-${b}">${['','1','2','3','4','5'].map(o=>`<option value="${o}" ${(op.n||'')===o?'selected':''}>${o?o+' de 5':'Sem nota'}</option>`).join('')}</select></label><label>Seu comentário<input id="opc-b-${b}" data-opc="b-${b}" value="${esc(op.c||'')}"></label></div>${metaBox('qv')}</div></details>
  <details><summary>Riscos ambientais e urbanos</summary><div>${dl(riscos(b).map(([t,ap,v])=>[`${t} <span class="sm mu">AP-${ap}</span>`,v==null?sf():v]))}
   <h3 style="margin-top:14px">Risco de perder a vista (AP-11-13), por anúncio</h3>${dl(ls.map(l=>[esc(l.titulo)+` <span class="sm mu">(andar ${esc(String(l.andar))})</span>`,riscoVista(l)]))}<p class="sm mu">Confira os terrenos em frente na visita.</p>${metaBox('risco')}</div></details>
- <details><summary>Preço pago e valorização</summary><div>${dl([['Preço pago em vendas de apartamentos (AP-08-18)',it?`${R(it[1])}/m² · metade entre ${R(it[2])} e ${R(it[3])} · ${N(it[0],0)} vendas · ${it[5]}% com financiamento`:sf('Menos de 20 vendas')],['Comparado com a cidade',it?`${it[1]>ci.mediana?'+':''}${N((it[1]-ci.mediana)/ci.mediana*100,0)}% (cidade ${R(ci.mediana)}/m²)`:'—'],['Histórico de valorização (AP-04-06)',sf('Sem série integrada: a Prefeitura publica o ITBI desde 2006, ainda não processado')],['Potencial de valorização (AP-04-09)','Sem previsão. Não fazemos projeção de preço.'],['Facilidade de revenda (AP-04-11)',sf()]])}
+ <details><summary>Preço pago e valorização</summary><div>${dl([['Preço pago em vendas de apartamentos (AP-04-02)',it?`${R(it[1])}/m² · metade entre ${R(it[2])} e ${R(it[3])} · ${N(it[0],0)} vendas · ${it[5]}% com financiamento`:sf('Menos de 20 vendas')],['Comparado com a cidade',it?`${it[1]>ci.mediana?'+':''}${N((it[1]-ci.mediana)/ci.mediana*100,0)}% (cidade ${R(ci.mediana)}/m²)`:'—'],['Histórico de valorização (AP-04-06)',sf('Sem série integrada: a Prefeitura publica o ITBI desde 2006, ainda não processado')],['Potencial de valorização (AP-04-09)','Sem previsão. Não fazemos projeção de preço.'],['Facilidade de revenda (AP-04-11)',sf()]])}
   <p class="sm mu">O ITBI usa a área construída do IPTU, que inclui a parte comum. O preço por m² dos anúncios usa área privativa e fica acima. Não compare os dois diretamente.</p>${metaBox('val')}</div></details>`;
 }
 
 /* ---------- Fase 3: empresas ---------- */
 const nd=t=>`<span class="st-desc">${t||'Sem dado'}</span>`;
+/* ---------- Corretoras e construtoras ---------- */
 function vEmpresas(){
- const ids=Object.keys(EMP);
- return `<h1>Empresas</h1><p class="mu">Empresas e responsáveis aparecem separados. Notas externas, nossa avaliação e a sua opinião ficam em lugares diferentes. Sem dados suficientes, a nota fica suspensa. Todas as empresas são fictícias.</p>
- <div class="pn scroll"><h2>Comparação entre empresas</h2><table class="stack"><thead><tr><th>Empresa</th><th>Tipo</th><th class="n">Anos</th><th class="n">Entregues</th><th class="n">Reclamações (12 meses)</th><th class="n">Solucionadas</th><th class="n">Processos em andamento</th><th>Indicador de confiabilidade</th></tr></thead><tbody>${ids.map(k=>{const e=EMP[k],d=EMPD[k],c=confiab(k);return `<tr><td><a href="#empresa-${k}">${esc(e.nome)}</a></td><td>${esc(e.tipo)}</td><td class="n">${d.anos??'—'}</td><td class="n">${d.imob?'n/a':d.entregues??'—'}</td><td class="n">${d.rec?d.rec.n:'—'}</td><td class="n">${d.rec?d.rec.sol+'%':'—'}</td><td class="n">${d.proc.filter(p=>p[1]==='Em andamento').length}</td><td>${c.nota==null?'<span class="st-desc">Suspenso</span>':N(c.nota,0)+' de 100'}</td></tr>`}).join('')}</tbody></table><p class="sm mu">Número de processos não é sinal de culpa. Veja fase e desfecho no perfil.</p></div>
- <div class="pn" style="margin-top:16px"><h2>Responsáveis pelos anúncios</h2><div class="scroll"><table class="stack"><thead><tr><th>Nome</th><th>CRECI</th><th>Empresa vinculada</th><th>Histórico</th><th>Avaliações de clientes</th></tr></thead><tbody>${Object.entries(RESP).map(([k,r])=>{const d=RESPD[k]||{};return `<tr><td>${esc(r.nome)}</td><td>${S.creci[k]?esc(S.creci[k].st)+' (consulta sua)':'<span class="st-desc">Não verificado</span>'}</td><td>${esc(EMP[r.emp].nome)}</td><td>${d.hist?esc(d.hist):nd()}</td><td>${d.aval?`${N(d.aval.media,1)} de 5 (${d.aval.n} avaliações, plataforma fictícia)`:nd()}</td></tr>`}).join('')}</tbody></table></div></div>`;
+ const ab=S.abaE||'imob',me={};L.forEach(l=>{me[l.emp]=(me[l.emp]||0)+1});
+ const ids=Object.keys(EMP).filter(k=>ab==='imob'?imob(k):!imob(k)).sort((a,b)=>(fama(a).i===4)-(fama(b).i===4)||(notaE(b)?.v??0)-(notaE(a)?.v??0));
+ const abas=[['imob','Imobiliárias'],['constr','Construtoras'],['corr','Corretores']];
+ const cartE=k=>{const d=EMPD[k],a=notaE(k),q=me[k]||0,ufs=[...new Set(L.filter(l=>l.emp===k).map(l=>l.uf))];return `<article class="pn emp"><div class="emp-n"><span class="nota-g">${a?N1(a.v):'–'}</span><span class="sm mu">${a?`${N(a.n)} avaliações`:'sem avaliações'}</span></div><div><h2><a href="#empresa-${k}">${esc(nomeE(k))}</a></h2><p>${selo(k)}</p><p class="sm">${d.rec?`Resolve <b>${d.rec.sol}%</b> das reclamações`:'Reclamações: sem dados'}${d.anos?` · ${d.anos} anos de mercado`:''}${d.entregues!=null?` · ${d.entregues} prédios entregues`:''}</p><p class="sm mu">${ufs.length?`Atua em ${ufs.slice(0,6).join(', ')}${ufs.length>6?` e mais ${ufs.length-6}`:''}`:'Sem anúncios agora'}</p>${q?`<button data-a="verEmp" data-k="${k}">Ver ${q} anúncio${q>1?'s':''}</button>`:''}</div></article>`};
+ const cs=Object.entries(RESP).map(([k,r])=>({k,r,a:RESPD[k]?.aval,q:L.filter(l=>l.resp===k).length})).sort((x,y)=>((y.a?.n>=20)-(x.a?.n>=20))||(y.a?.media||0)-(x.a?.media||0));
+ return `<h1>Quem anuncia, e a fama de cada um</h1><p class="mu">Da maior nota para a menor. Quem tem menos de 20 avaliações fica no fim, como pouco conhecido. Empresas, pessoas e notas são fictícias.</p>
+ <div class="abas" role="group" aria-label="Quem você quer ver">${abas.map(([k,t])=>`<button data-a="abaE" data-v="${k}" id="ae-${k}" aria-pressed="${ab===k}">${t}</button>`).join('')}</div>
+ ${ab!=='corr'?`<div class="emps">${ids.map(cartE).join('')}</div>`:`<div class="pn scroll"><table class="stack"><thead><tr><th>Corretor</th><th>Nota</th><th>Imobiliária ou construtora</th><th>CRECI</th><th class="n">Anúncios</th></tr></thead><tbody>${cs.map(({k,r,a,q})=>`<tr><td><b>${esc(nomeR(k))}</b></td><td>${estrela(a?.media,a?.n)}</td><td><a href="#empresa-${r.emp}">${esc(nomeE(r.emp))}</a> ${selo(r.emp)}</td><td>${S.creci[k]?esc(S.creci[k].st)+' (consulta sua)':'<span class="st-desc">Não verificado</span>'}</td><td class="n">${q}</td></tr>`).join('')}</tbody></table></div>`}
+ <details style="margin-top:20px"><summary>Como a fama é calculada</summary><div><p>A fama junta a nota de quem usou (70%) e a parte das reclamações que foi resolvida (30%). Precisa de pelo menos 20 avaliações.</p>${dl([['Muito bem falada','4,4 ou mais'],['Bem falada','de 3,8 a 4,3'],['Opiniões divididas','de 3 a 3,7'],['Mal falada','menos de 3'],['Pouco conhecida','menos de 20 avaliações']])}<p class="sm mu">Processos na justiça não entram na conta: aparecem no perfil, com a fase e o resultado.</p></div></details>`;
 }
 function vEmpresa(id){
  const e=EMP[id],d=EMPD[id];if(!e)return '<p>Empresa não encontrada.</p>';
  const c=confiab(id),ls=L.filter(l=>l.emp===id),op=S.opin['e-'+id]||{},imob=d.imob;
  const na='<span class="st-na">Não se aplica: imobiliária</span>';
  const atraso=d.prazos?d.prazos.map(([n,p,en])=>[n,p,en,ym(en)-ym(p)]):[];
- return `<p class="sm"><a href="#empresas">← Empresas</a></p><h1>${esc(e.nome)}</h1><p class="mu">${esc(e.tipo)} · dados fictícios</p>
+ return `<p class="sm"><a href="#empresas">← Corretoras e construtoras</a></p><h1>${esc(nomeE(id))}</h1><p class="mu">${esc(e.tipo)} · empresa e dados fictícios</p><div class="emp-t"><span class="nota-g">${notaE(id)?N1(notaE(id).v):'–'}</span><span>${selo(id)}<br><span class="mu sm">${notaE(id)?`${N(notaE(id).n)} avaliações de quem usou`:'Ainda sem avaliações'}</span></span>${ls.length?`<button class="pri" data-a="verEmp" data-k="${id}">Ver ${ls.length} anúncio${ls.length>1?'s':''}</button>`:''}</div>
  <div class="grid g3"><div class="blk"><h3>Indicador de confiabilidade</h3><div class="v">${c.nota==null?'—':N(c.nota,0)+' de 100'}</div><p class="sm">${c.nota==null?esc(c.motivo):`Calculado com ${c.n} de 5 componentes. Pesos redistribuídos.`}</p><p class="sm mu">Avaliação própria do protótipo, não nota externa.</p></div>
  <div class="blk"><h3>Reclamações</h3><div class="v">${d.rec?d.rec.n:'—'}</div><p class="sm">${d.rec?`nos últimos 12 meses · ${d.rec.resp}% respondidas · ${d.rec.sol}% solucionadas`:'Sem dado'}</p><p class="sm mu">Plataforma de reclamações fictícia.</p></div>
  <div class="blk"><h3>Sua opinião</h3><label>Sua nota<select id="op-e-${id}" data-op="e-${id}">${['','1','2','3','4','5'].map(o=>`<option value="${o}" ${(op.n||'')===o?'selected':''}>${o?o+' de 5':'Sem nota'}</option>`).join('')}</select></label><p class="sm mu">Fica só com você e não entra no indicador.</p></div></div>
- <details open><summary>Identificação</summary><div>${dl([['Nome',esc(e.nome)],['CNPJ',nd('Não exibido: empresa fictícia')],['Anos de atuação',d.anos?`${d.anos} (desde ${d.fund})`:nd()],['Histórico',d.hist?esc(d.hist):nd()],['Porte',d.porte?esc(d.porte):nd()],['Anúncios aqui',ls.map(l=>`<a href="#imovel-${l.id}">${esc(l.titulo)}</a>`).join('<br>')||'—']])}</div></details>
+ <details open><summary>Identificação</summary><div>${dl([['Nome',esc(e.nome)],['CNPJ',nd('Não exibido: empresa fictícia')],['Anos de atuação',d.anos?`${d.anos} (desde ${d.fund})`:nd()],['Histórico',d.hist?esc(d.hist):nd()],['Porte',d.porte?esc(d.porte):nd()],['Corretores',Object.keys(RESP).filter(k=>RESP[k].emp===id).map(k=>esc(nomeR(k))).join(', ')||'—'],['Anúncios aqui',ls.length||'—']])}</div></details>
  <details><summary>Reputação e avaliações externas</summary><div>${dl([['Nota no Reclame Aqui',nd('Não integrada: depende de autorização da plataforma')],['Avaliações no Google',nd('Não integradas: depende de autorização e licença')],['Plataforma de reclamações (fictícia)',d.rec?`${d.rec.n} reclamações em 12 meses`:nd()],['Reclamações recorrentes',d.rec?d.rec.recorr.map(esc).join('<br>'):nd()],['Respondidas',d.rec?d.rec.resp+'%':nd()],['Solucionadas',d.rec?d.rec.sol+'%':nd()],['Reputação no mercado',nd('Sem metodologia validada: não exibida')]])}
   <h3 style="margin-top:14px">Avaliações de compradores (plataforma fictícia)</h3>${dl([['Antes da compra',d.aval?.antes!=null?N(d.aval.antes,1)+' de 5':nd()],['Durante a construção',imob?na:d.aval?.durante!=null?N(d.aval.durante,1)+' de 5':nd()],['Depois da entrega',d.aval?.apos!=null?N(d.aval.apos,1)+' de 5':nd()],['Total de avaliações',d.aval?d.aval.n:nd()],['Assistência técnica',imob?na:d.assist?esc(d.assist):nd()]])}</div></details>
  <details><summary>Histórico de obras</summary><div>${imob?`<p class="sm">${na}</p>`:`${dl([['Empreendimentos entregues',d.entregues],['Em construção',d.obra],['Obras interrompidas',d.interrompidas],['Problemas estruturais',d.estrut.length?d.estrut.map(x=>esc(x.join(': '))).join('<br>'):'Nenhum registrado na fonte fictícia']])}
@@ -816,9 +1044,9 @@ function vSalvos(){
 const convite=()=>`Estou comparando apartamentos no Achapê (protótipo, dados de demonstração):\n${S.salvos.im.map(id=>'• '+(byId(id)?.titulo||id)).join('\n')||'• (nenhum imóvel salvo ainda)'}\nQuer olhar comigo?`;
 
 /* ---------- Fase 2: abas do imóvel ---------- */
-const SUB=[['imovel','Resumo e simulação'],['preco','Preço'],['visita','Visita'],['predio','Prédio e garagem'],['anunciante','Anunciante'],['docs','Documentos'],['custos','Custos até morar'],['analise','Análise']];
-const tabsIm=(l,cur)=>`<nav class="tabs" aria-label="Seções do imóvel" style="margin:4px 0 16px">${SUB.map(([k,t])=>`<a class="btn ${k===cur?'pri':''}" href="#${k}-${l.id}"${k===cur?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
-const head=(l,cur)=>`<p class="sm"><a href="#explorar">← Explorar</a></p>${tabsIm(l,cur)}<div class="row sm"><span class="tag">${MODO[l.modo]}</span>${tagTxt(l)}<span class="tag">Demonstração</span></div><h1 style="font-size:28px;margin:6px 0 2px">${esc(l.titulo)}</h1><p class="mu">${precoTxt(l)} · ${l.bairro}, ${l.regiao} · ${l.area} m² · ${l.q} quartos</p>`;
+const SUB=[['imovel','Resumo'],['preco','Preço'],['anunciante','Quem anuncia'],['predio','Prédio e garagem'],['custos','Custos até morar'],['visita','Visita'],['docs','Documentos'],['analise','Análise']];
+const tabsIm=(l,cur)=>`<nav class="abas im-abas" aria-label="Partes do anúncio">${SUB.map(([k,t])=>`<a href="#${k}-${l.id}"${k===cur?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`;
+const head=(l,cur)=>topo(l,cur)+`<h1 class="vh">${esc(SUB.find(x=>x[0]===cur)[1])}: ${esc(l.titulo)}</h1>`;
 const VIS=[['luz','Iluminação natural','Abra as cortinas e veja os cômodos sem luz acesa.','05-01'],['sol','Sol de manhã ou à tarde','Veja para onde as janelas apontam e pergunte.','05-02'],['vent','Ventilação natural','Veja se há janelas em lados diferentes.','05-03'],['orient','Orientação solar','Use a bússola do celular na janela principal.','05-04'],['vista','Vista das janelas','Olhe de cada janela. Note terrenos vazios em frente.','05-05'],['priv','Privacidade','Veja se os vizinhos enxergam dentro.','05-06'],['ruido','Isolamento acústico','Fique um minuto em silêncio com as janelas fechadas.','05-07'],['teto','Altura do teto','Meça ou compare com sua altura.','05-08'],['comodos','Tamanho de cada cômodo','Meça onde vão cama, sofá e mesa.','05-09'],['armaz','Espaço para guardar coisas','Conte armários e nichos.','05-10'],['servico','Área de serviço','Veja o espaço para máquina e varal.','05-11'],['cozinha','Cozinha integrada ou separada','Veja se combina com o seu uso.','05-12'],['reforma','Possibilidade de reforma','Pergunte o que o condomínio permite.','05-13'],['ar','Instalação de ar-condicionado','Procure ponto elétrico e lugar para o aparelho externo.','05-14'],['tomadas','Quantidade de tomadas','Conte as tomadas de cada cômodo.','05-15'],['eletrica','Estrutura elétrica','Veja o quadro de luz e os disjuntores.','05-16'],['agua','Pressão da água','Abra chuveiro e torneiras ao mesmo tempo.','05-17'],['acab','Qualidade dos acabamentos','Veja pisos, rodapés, portas e janelas.','05-18'],['infil','Infiltrações','Olhe tetos, cantos e embaixo das janelas.','05-19'],['mofo','Mofo e umidade','Procure manchas e cheiro dentro dos armários.','05-20'],['acess','Acessibilidade','Veja degraus, largura das portas e elevador.','05-21'],
  ['gprop','Vaga própria ou compartilhada','','06-01'],['gfixa','Vaga fixa ou rotativa','','06-02'],['glivre','Vaga livre ou presa','Veja se outro carro bloqueia o seu.','06-03'],['gcob','Vaga coberta ou descoberta','','06-04'],['gdim','Dimensões da vaga','Meça e compare com o seu carro.','06-05'],['gman','Facilidade de manobra','Veja rampas, pilares e curvas.','06-06'],['ginc','Vaga incluída no preço','','06-07'],['gvis','Vaga para visitantes','','06-08'],['gmoto','Vaga para motos','','06-09'],['gele','Carregador para carro elétrico','','06-10'],['gbici','Bicicletário','','06-11']];
 const visDe=l=>[['Dentro do apartamento',VIS.filter(x=>x[3].startsWith('05'))],['Garagem e bicicletas',l.v?VIS.filter(x=>x[3].startsWith('06')):VIS.filter(x=>['gvis','gmoto','gbici'].includes(x[0]))]];
@@ -845,12 +1073,12 @@ function vPreco(l){
  return head(l,'preco')+`<div class="grid g3">
  <div class="blk"><h3>Comparado a imóveis equivalentes</h3>${pi.ok?`<div class="v">${pi.diff>0?'+':''}${N(pi.diff,1)}%</div><p class="sm">${pi.cls}. Este imóvel: ${R(pi.mine)}/m²${u}. <b>Mediana</b> de ${pi.n} equivalentes: ${R(pi.md)}/m²${u}.</p>`:`<div class="v">—</div><p class="sm"><b>Amostra insuficiente</b>: ${pi.n} equivalente(s), precisamos de pelo menos ${MINA}. Classificação de custo-benefício suspensa.</p>`}</div>
  <div class="blk"><h3>Tempo anunciado</h3><div class="v">${pi.tempo} dias</div><p class="sm">Desde ${dataBR(l.desde)} · ${pi.red} redução(ões) de preço.</p></div>
- <div class="blk"><h3>${l.modo==='aluguel'?'Aluguel no bairro':'Rendimento bruto se alugar'}</h3>${l.modo==='aluguel'?`<div class="v">${R(pi.reg.m2)}/m²</div><p class="sm">Mediana de ${pi.reg.n} anúncios de aluguel em ${l.bairro}.</p>`:pi.yld!=null?`<div class="v">${N(pi.yld,2)}% ao ano</div><p class="sm">Mediana do aluguel/m² de ${pi.nAl} equivalentes × área × 12 ÷ preço. Antes de impostos, condomínio, manutenção e meses sem inquilino.</p>`:`<div class="v">—</div><p class="sm">Amostra de aluguel insuficiente (${pi.nAl} de ${MINA}).</p>`}</div></div>
- <div class="pn" style="margin-top:16px"><h2>R$/m² dos equivalentes</h2><p class="sm mu">${MODO[l.modo]} · ${l.bairro} · ${l.q} quartos · área entre ${Math.round(l.area*.75)} e ${Math.round(l.area*1.25)} m². Preços anunciados em nov e dez de 2026, não valores de negócios fechados. Anúncios que parecem duplicados ficam de fora.</p>
+ <div class="blk"><h3>${l.modo==='aluguel'?'Aluguel no bairro':'Rendimento bruto se alugar'}</h3>${l.modo==='aluguel'?`<div class="v">${R(pi.reg.m2)}/m²</div><p class="sm">Mediana de ${pi.reg.n} anúncios de aluguel em ${pracaN(l)}.</p>`:pi.yld!=null?`<div class="v">${N(pi.yld,2)}% ao ano</div><p class="sm">Mediana do aluguel/m² de ${pi.nAl} equivalentes × área × 12 ÷ preço. Antes de impostos, condomínio, manutenção e meses sem inquilino.</p>`:`<div class="v">—</div><p class="sm">Amostra de aluguel insuficiente (${pi.nAl} de ${MINA}).</p>`}</div></div>
+ <div class="pn" style="margin-top:16px"><h2>R$/m² dos equivalentes</h2><p class="sm mu">${MODO[l.modo]} · ${pracaN(l)} · ${l.q} quarto${l.q>1?'s':''} · área entre ${Math.round(l.area*.75)} e ${Math.round(l.area*1.25)} m². Preços anunciados em nov e dez de 2026, não valores de negócios fechados. Anúncios que parecem duplicados ficam de fora.</p>
  ${pi.eq.length?`<div class="grid" style="gap:6px;margin-top:10px">${lista.map(x=>`<div class="row" style="flex-wrap:nowrap"><span class="sm" style="width:230px;flex:none">${x.eu?'<b>Este imóvel</b>':x.id?`<a href="#preco-${x.id}">${esc(x.fonte)}</a>`:esc(x.fonte)} · ${x.area} m²</span><span style="flex:1"><span class="bar"><span class="${x.eu?'s0':'s2'}" style="width:${x.m2/mx*100}%"></span></span></span><span class="sm" style="width:150px;text-align:end;flex:none">${R(x.m2)}/m² · ${R(x.valor)}</span></div>`).join('')}</div>`:'<p class="sm">Nenhum equivalente na amostra.</p>'}</div>
  <div class="grid g2" style="margin-top:16px">
  <div class="pn"><h2>Histórico de preço deste anúncio</h2>${l.hist.map(([d,v])=>`<div class="row" style="flex-wrap:nowrap"><span class="sm" style="width:90px;flex:none">${dataBR(d)}</span><span style="flex:1"><span class="bar"><span class="s1" style="width:${v/hm*100}%"></span></span></span><span class="sm" style="width:100px;text-align:end;flex:none">${R(v)}</span></div>`).join('')}<p class="sm mu">Registro do anúncio de demonstração.</p></div>
- <div class="pn"><h2>Referência do bairro</h2>${dl([['Anúncios na amostra',pi.reg.n],['Valor médio (média)',R(pi.reg.media)+u],['R$/m² (mediana)',R(pi.reg.m2)+u],['Valorização da região','<span class="st-desc">Fase 3: precisa de série de negócios fechados</span>'],['Potencial de valorização','<span class="st-desc">Suspenso: sem metodologia validada</span>'],['Facilidade de revenda','<span class="st-desc">Suspenso: sem dados de tempo de venda</span>']])}
+ <div class="pn"><h2>Referência do bairro</h2>${dl([['Anúncios na amostra',pi.reg.n],['Valor médio (média)',R(pi.reg.media)+u],['R$/m² (mediana)',R(pi.reg.m2)+u],['Valorização da região','<span class="st-desc">Sem dados de vendas fechadas ao longo do tempo</span>'],['Potencial de valorização','<span class="st-desc">Suspenso: sem metodologia validada</span>'],['Facilidade de revenda','<span class="st-desc">Suspenso: sem dados de tempo de venda</span>']])}
  <h3 style="margin-top:14px">Sinais para negociar</h3>${pi.sinais.length?`<ul class="sm">${pi.sinais.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:'<p class="sm">Nenhum sinal observado.</p>'}<p class="sm mu">São sinais, não garantia de desconto.</p></div></div>`;
 }
 function vPredio(l){
@@ -866,7 +1094,7 @@ function vAnunciante(l){
  const rp=RESP[l.resp],e=EMP[rp.emp],cr=S.creci[l.resp]||{},pi=precoInfo(l),dp=dupes(l);
  const alertas=[];if(dp.length)alertas.push('Há anúncio parecido de outra empresa, com valores diferentes.');if(pi.ok&&pi.diff<-20)alertas.push('Preço muito abaixo dos equivalentes.');if(cr.st!=='Registro ativo')alertas.push('Registro do CRECI ainda não verificado por você.');
  const q=l.corret.quem;
- return head(l,'anunciante')+`<div class="grid g2"><div class="pn"><h2>Responsável pelo anúncio</h2>${dl([['Nome',esc(rp.nome)],['Registro no CRECI',`Número informado: DEMO-${l.resp.toUpperCase()} (fictício)`],['Situação do registro',cr.st?`${esc(cr.st)} <span class="sm mu">(consultado por você em ${esc(cr.d)})</span>`:'<span class="st-desc">Não verificado</span>'],['Imobiliária vinculada',`<a href="#empresas">${esc(e.nome)}</a>`],['Histórico profissional','<span class="st-desc">Sem fonte autorizada (Fase 3)</span>'],['Avaliações de clientes','<span class="st-desc">Sem fonte autorizada (Fase 3)</span>'],['Comissão de corretagem',q==='na'?'<span class="st-na">Não se aplica: paga pelo proprietário, segundo o anúncio</span>':'<span class="st-desc">Valor não informado</span>'],['Quem paga a comissão',q==='na'?'Proprietário':q?esc(q):'<span class="st-desc">Não informado</span>']])}</div>
+ return head(l,'anunciante')+`<div class="grid g2"><div class="pn"><h2>Responsável pelo anúncio</h2>${dl([['Nome',esc(rp.nome)],['Registro no CRECI',`Número informado: DEMO-${l.resp.toUpperCase()} (fictício)`],['Situação do registro',cr.st?`${esc(cr.st)} <span class="sm mu">(consultado por você em ${esc(cr.d)})</span>`:'<span class="st-desc">Não verificado</span>'],['Imobiliária vinculada',`<a href="#empresa-${rp.emp}">${esc(nomeE(rp.emp))}</a> ${selo(rp.emp)}`],['Histórico profissional',RESPD[l.resp]?.desde?`Desde ${RESPD[l.resp].desde}`:show(null)],['Avaliações de clientes',estrela(RESPD[l.resp]?.aval?.media,RESPD[l.resp]?.aval?.n)],['Comissão de corretagem',q==='na'?'<span class="st-na">Não se aplica: paga pelo proprietário, segundo o anúncio</span>':'<span class="st-desc">Valor não informado</span>'],['Quem paga a comissão',q==='na'?'Proprietário':q?esc(q):'<span class="st-desc">Não informado</span>']])}</div>
  <div class="pn"><h2>Verificar o registro</h2><ol class="sm"><li>Abra o site oficial do CRECI do estado do anúncio.</li><li>Busque pelo nome ou pelo número.</li><li>Confira se o nome e a situação batem com o anúncio.</li></ol>
   <label>Resultado da sua consulta<select id="cr-${l.resp}" data-creci="${l.resp}">${['','Registro ativo','Registro inativo ou suspenso','Não encontrei'].map(o=>`<option value="${o}" ${(cr.st||'')===o?'selected':''}>${o||'Ainda não consultei'}</option>`).join('')}</select></label>
   <p class="sm mu">Fica só neste navegador. Vale para todos os anúncios deste responsável.</p></div></div>
@@ -903,14 +1131,14 @@ function vComparar(){
  const ls=sel.map(byId),rs=ls.map(l=>calc(l,prem(l.id))),ps=ls.map(precoInfo);
  const num=(label,arr)=>{const v=arr.map(x=>x==null?Infinity:x),m=Math.min(...v),i=m===Infinity?-1:v.indexOf(m);return[label,arr.map((x,j)=>x==null?'<span class="st-desc">Suspenso</span>':R(x)+(j===i&&ls.length>1?' <span class="tag">menor</span>':''))]};
  const rows=[['Preço',ls.map(precoTxt)],num('Quanto preciso ganhar (renda líquida de referência)',rs.map(r=>r.rendaLiq)),num('Quanto preciso ter guardado',rs.map(r=>r.iniPartial?null:r.iniTotal)),num('Quanto vou gastar por mês',rs.map(r=>r.partial?null:r.sub)),
-  ['Localização',ls.map(l=>`${l.bairro}, ${l.regiao}`)],['Metragem',ls.map(l=>l.area+' m²')],['Quartos',ls.map(l=>l.q)],['Banheiros',ls.map(l=>l.b)],['Garagem',ls.map(l=>l.v?l.v+' vaga(s)':'Sem vaga')],['Distância do metrô',ls.map(l=>`${N(l.metro.dist)} m (${l.metro.min} min)`)],
-  ['Preço comparado ao mercado',ps.map(p=>p.ok?`${p.diff>0?'+':''}${N(p.diff,1)}% (${p.n} equivalentes)`:'<span class="st-desc">Amostra insuficiente</span>')],['Reputação das empresas',ls.map(l=>{const c=confiab(l.emp);return c.nota==null?'<span class="st-desc">Indicador suspenso</span>':N(c.nota,0)+' de 100'})],['Segurança da região (roubos registrados no distrito, 2025, SSP-SP)',ls.map(l=>{const c=segComp('roubo',bkOf(l));return c.parcial?'<span class="st-desc">Poucos casos</span>':`${c.diff>0?'+':''}${N(c.diff,0)}% vs cidade`})],
+  ['Localização',ls.map(lugar)],['Metragem',ls.map(l=>l.area+' m²')],['Quartos',ls.map(l=>l.q)],['Banheiros',ls.map(l=>l.b)],['Garagem',ls.map(l=>l.v?l.v+' vaga(s)':'Sem vaga')],['Distância do metrô ou trem',ls.map(l=>isFinite(l.metro.dist)?`${N(l.metro.dist)} m (${l.metro.min} min)`:show(null))],
+  ['Preço comparado ao mercado',ps.map(p=>p.ok?`${p.diff>0?'+':''}${N(p.diff,1)}% (${p.n} equivalentes)`:'<span class="st-desc">Amostra insuficiente</span>')],['Nota Achapê',ls.map(l=>{const n=notaAp(l).nota;return n==null?'<span class="st-desc">Sem nota</span>':N(n,1)+' de 10'})],['Fama de quem anuncia',ls.map(l=>`<a href="#empresa-${l.emp}">${esc(nomeE(l.emp))}</a><br>${estrela(notaE(l.emp)?.v,notaE(l.emp)?.n)}<br>${selo(l.emp)}`)],['Segurança da região (roubos registrados no distrito, 2025, SSP-SP)',ls.map(l=>{if(!bkOf(l))return show(null);const c=segComp('roubo',bkOf(l));return c.parcial?'<span class="st-desc">Poucos casos</span>':`${c.diff>0?'+':''}${N(c.diff,0)}% vs cidade`})],
   ['Situação e previsão de entrega',ls.map(l=>l.modo==='obra'?`${l.obra.pct}% · previsão ${ymL(ym(l.obra.prev))} · contrato ${ymL(ym(l.obra.contr))}`:'Pronto')],['Pontos de atenção',ls.map((l,i)=>`<a href="#imovel-${l.id}">${atencao(l,rs[i]).length} itens</a>`)],
   ['Sua visita',ls.map(l=>{const v=S.vis[l.id]||{},it=Object.values(v.it||{});return v.feita?`Feita · ${it.filter(x=>x.r==='Ruim').length} ruim, ${it.filter(x=>x.r==='Atenção').length} atenção`:v.data?'Agendada para '+dataBR(v.data):'Não agendada'})],
   ['Documentos com problema',ls.map(l=>Object.values(S.docs[l.id]||{}).filter(x=>x.st==='Conferido: problema').length)]];
  const mxM=Math.max(...rs.map(r=>r.sub),1),mxI=Math.max(...rs.map(r=>r.iniTotal),1);
  return `<h1>Comparar imóveis</h1><p class="mu">Até 4 imóveis, na ordem de prioridade da interface. "Menor" marca só o menor valor, não o melhor imóvel. Imóveis de modalidades diferentes têm custos de natureza diferente.</p>
- <details ${sel.length?'':'open'}><summary>Escolher imóveis (${sel.length} de 4)</summary><div class="grid g2">${L.map(l=>`<label class="chk"><input type="checkbox" id="ci-${l.id}" data-ci="${l.id}" ${sel.includes(l.id)?'checked':''} ${!sel.includes(l.id)&&sel.length>=4?'disabled':''}> ${esc(l.titulo)} <span class="sm mu">${MODO[l.modo]}</span></label>`).join('')}</div></details>
+ <details ${sel.length?'':'open'}><summary>Escolher imóveis (${sel.length} de 4)</summary><div class="grid g2">${[...new Set([...sel,...S.salvos.im,...DEMO9.map(x=>x.id)])].map(byId).filter(Boolean).map(l=>`<label class="chk"><input type="checkbox" id="ci-${l.id}" data-ci="${l.id}" ${sel.includes(l.id)?'checked':''} ${!sel.includes(l.id)&&sel.length>=4?'disabled':''}> ${esc(l.titulo)} <span class="sm mu">${MODO[l.modo]}</span></label>`).join('')}</div></details>
  ${ls.length?`<div class="pn scroll" style="margin-top:12px"><table><thead><tr><th></th>${ls.map(l=>`<th><a href="#imovel-${l.id}">${esc(l.titulo)}</a><br><span class="sm">${MODO[l.modo]}</span></th>`).join('')}</tr></thead><tbody>${rows.map(([k,v])=>`<tr><th scope="row">${k}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
  <div class="grid g2" style="margin-top:16px"><div class="pn"><h3>Custo mensal</h3>${ls.map((l,i)=>`<p class="sm" style="margin:8px 0 2px">${esc(l.titulo)}: <b>${R(rs[i].sub)}</b>${rs[i].partial?' (parcial)':''}</p><div class="bar"><span class="${rs[i].partial?'s3':'s0'}" style="width:${rs[i].sub/mxM*100}%"></span></div>`).join('')}</div>
  <div class="pn"><h3>Dinheiro inicial</h3>${ls.map((l,i)=>`<p class="sm" style="margin:8px 0 2px">${esc(l.titulo)}: <b>${R(rs[i].iniTotal)}</b>${rs[i].iniPartial?' (parcial)':''}</p><div class="bar"><span class="${rs[i].iniPartial?'s3':'s0'}" style="width:${rs[i].iniTotal/mxI*100}%"></span></div>`).join('')}</div></div>`:'<p class="pn">Escolha pelo menos um imóvel.</p>'}`;
@@ -926,11 +1154,11 @@ function vVisitas(){
 /* ---------- Fase 3: análise do imóvel (regras fixas + IA opcional) ---------- */
 let SAMPLE=null,WEB=false;
 function fatos(l){
- const p=prem(l.id),r=calc(l,p),pi=precoInfo(l),b=bkOf(l),c=segComp('roubo',b),cf=confiab(l.emp),f=[];
+ const p=prem(l.id),r=calc(l,p),pi=precoInfo(l),b=bkOf(l),c=b?segComp('roubo',b):null,cf=confiab(l.emp),nt=notaAp(l),ne=notaE(l.emp),f=[];
  const add=(t,src,cond)=>f.push({id:'F'+(f.length+1),t,src,cond});
  add(`${l.modo==='aluguel'?'Aluguel':'Preço anunciado'}: ${R(valorDe(l))}${l.modo==='aluguel'?' por mês':''}`,'anúncio','demonstração');
  add(`${l.area} m², ${l.q} quartos, ${l.b} banheiro(s), ${l.v?l.v+' vaga(s)':'sem vaga'}, modalidade ${MODO[l.modo]}`,'anúncio','demonstração');
- add(`${l.metro.est} a ${l.metro.dist} m (${l.metro.min} min a pé)`,'anúncio','demonstração');
+ add(isFinite(l.metro.dist)?`${l.metro.est} a ${l.metro.dist} m (${l.metro.min} min a pé)`:'Distância até metrô ou trem não informada','anúncio','demonstração');
  add(r.partial?`Custo mensal parcial: ${R(r.sub)} (falta ${r.falta.join(' e ')})`:`Custo mensal da moradia: ${R(r.sub)}`,'cálculo com premissas editáveis','estimativa');
  add(r.rendaLiq==null?'Renda de referência suspensa por falta de dados':`Renda líquida de referência: ${R(r.rendaLiq)} (moradia em ${p.pctLiq}% da renda)`,'cálculo com premissas editáveis','estimativa');
  add(`Dinheiro inicial: ${R(r.iniTotal)}${r.iniPartial?' (parcial)':''}`,'cálculo com premissas editáveis','estimativa');
@@ -938,50 +1166,53 @@ function fatos(l){
  add(pi.ok?`Preço ${N(pi.diff,1)}% em relação à mediana de ${pi.n} equivalentes anunciados`:`Só ${pi.n} equivalente(s): comparação de preço suspensa`,'amostra de anúncios','demonstração');
  add(`Anunciado há ${pi.tempo} dias, ${pi.red} redução(ões) de preço`,'anúncio','demonstração');
  const dp=dupes(l);add(dp.length?`Anúncio parecido de outra empresa com diferenças: ${diverg(l,dp[0]).join('; ')}`:'Nenhum anúncio duplicado encontrado','comparação de anúncios','demonstração');
- add(c.parcial?`Roubos no distrito em 2025: ${c.parcial}, sem comparação`:`Roubos registrados no distrito ${l.bairro} em 2025: ${N(c.v,0)} por 100 mil moradores, ${c.diff>0?'+':''}${N(c.diff,0)}% em relação à cidade (dado do distrito, não do prédio; taxa por morador)`,'SSP-SP, dados criminais 2025','oficial');
- add(`Serviços públicos de saúde e educação no distrito: ${servicos(b)}, ou ${N(svTaxa(b),1)} por 10 mil moradores (cidade: ${N(svCid(),1)})`,'GeoSampa','oficial');
- {const r=nRisco(b);add(`Riscos mapeados no distrito: ${r.alag} setores de risco de alagamento (${N(r.morAlag,0)} moradias neles); ${r.geoAlto} áreas de risco geológico alto ou muito alto`,'GeoSampa','oficial');}
+ if(b)add(c.parcial?`Roubos no distrito em 2025: ${c.parcial}, sem comparação`:`Roubos registrados no distrito ${l.bairro} em 2025: ${N(c.v,0)} por 100 mil moradores, ${c.diff>0?'+':''}${N(c.diff,0)}% em relação à cidade (dado do distrito, não do prédio; taxa por morador)`,'SSP-SP, dados criminais 2025','oficial');
+ if(b)add(`Serviços públicos de saúde e educação no distrito: ${servicos(b)}, ou ${N(svTaxa(b),1)} por 10 mil moradores (cidade: ${N(svCid(),1)})`,'GeoSampa','oficial');
+ if(b){const r=nRisco(b);add(`Riscos mapeados no distrito: ${r.alag} setores de risco de alagamento (${N(r.morAlag,0)} moradias neles); ${r.geoAlto} áreas de risco geológico alto ou muito alto`,'GeoSampa','oficial');}
  add(cf.nota==null?`Indicador de confiabilidade de ${EMP[l.emp].nome}: suspenso`:`Indicador de confiabilidade de ${EMP[l.emp].nome}: ${N(cf.nota,0)} de 100`,'avaliação própria','demonstração');
+ add(`${nomeE(l.emp)}: ${ne?`nota ${N(ne.v,1)} de 5 em ${ne.n} avaliações`:'sem avaliações'}, ${fama(l.emp).t.toLowerCase()}`,'avaliações fictícias','demonstração');
+ add(nt.nota==null?'Nota Achapê suspensa por falta de dados':`Nota Achapê: ${N(nt.nota,1)} de 10`,'cálculo por regra fixa','demonstração');
  if(l.modo==='obra')add(`Obra ${l.obra.pct}% concluída; previsão ${ymL(ym(l.obra.prev))}; contrato ${ymL(ym(l.obra.contr))} + ${l.obra.tol} dias`,'anúncio','demonstração');
  const it=(S.vis[l.id]||{}).it||{},rv=VIS.filter(x=>it[x[0]]?.r==='Ruim'||it[x[0]]?.r==='Atenção').map(x=>x[1]);
  add(rv.length?`Na visita, marcados como ruim ou atenção: ${rv.join(', ')}`:Object.keys(it).length?'Na visita, nada marcado como ruim':'Visita ainda não avaliada','sua anotação','anotação');
  const dc=S.docs[l.id]||{},okd=docsDe(l).filter(x=>dc[x[0]]?.st==='Conferido: ok').length;
  add(`Documentos conferidos sem problema: ${okd} de ${docsDe(l).length}`,'sua anotação','anotação');
  const t=TRAJ[l.id];if(t)add(`Caminho até o metrô: ${t.incl}; calçadas ${t.calc}; iluminação ${t.ilum}`,'levantamento do trajeto','demonstração');
- add(`Estações de metrô em operação no distrito: ${dOf(b)[8].join(', ')||'nenhuma'}`,'GeoSampa','oficial');
+ if(b)add(`Estações de metrô em operação no distrito: ${dOf(b)[8].join(', ')||'nenhuma'}`,'GeoSampa','oficial');
  return f;
 }
 function regras(l){
- const p=prem(l.id),r=calc(l,p),pi=precoInfo(l),b=bkOf(l),c=segComp('roubo',b),cf=confiab(l.emp),pr=S.pref||{},me=S.meus||{};
+ const p=prem(l.id),r=calc(l,p),pi=precoInfo(l),b=bkOf(l),c=b?segComp('roubo',b):{parcial:'sem dados'},cf=confiab(l.emp),fm=fama(l.emp),pr=S.pref||{},me=S.meus||{};
  const vant=[],desv=[];
- (l.metro.dist<=800?vant:desv).push(`Metrô a ${N(l.metro.dist)} m.`);
+ if(isFinite(l.metro.dist))(l.metro.dist<=800?vant:desv).push(`Metrô a ${N(l.metro.dist)} m.`);
+ if(fm.i<=1)vant.push(`${nomeE(l.emp)} é ${fm.t.toLowerCase()}.`);if(fm.i===3)desv.push(`${nomeE(l.emp)} é mal falada.`);
  if(pi.ok)(pi.diff<=0?vant:desv).push(`Preço ${pi.diff>0?'+':''}${N(pi.diff,1)}% em relação à mediana dos equivalentes.`);
- const sv=svTaxa(b),sm=svCid();(sv>=sm?vant:desv).push(`${N(sv,1)} serviços públicos de saúde e educação por 10 mil moradores no distrito (cidade ${N(sm,1)}).`);
+ const sv=b?svTaxa(b):null,sm=svCid();if(b)(sv>=sm?vant:desv).push(`${N(sv,1)} serviços públicos de saúde e educação por 10 mil moradores no distrito (cidade ${N(sm,1)}).`);
  if(!c.parcial)(c.diff<=0?vant:desv).push(`Roubos registrados no distrito ${c.diff>0?'+':''}${N(c.diff,0)}% em relação à cidade, por morador.`);
  if(l.v)vant.push('Tem vaga de garagem.');else desv.push('Sem vaga de garagem.');
- {const r=nRisco(b);if(r.alag>=5)desv.push(`${r.alag} setores de risco de alagamento mapeados no distrito.`);}
+ if(b){const r=nRisco(b);if(r.alag>=5)desv.push(`${r.alag} setores de risco de alagamento mapeados no distrito.`);}
  const susp=[];dupes(l).forEach(x=>susp.push(`Anúncio parecido com diferenças: ${diverg(l,x).join('; ')}.`));if(pi.ok&&pi.diff<-20)susp.push('Preço muito abaixo dos equivalentes.');if(l.custos.condominio.o?.startsWith('estimativa'))susp.push('Condomínio é estimativa da empresa.');
  const aus=[...r.pend];[['Área total',l.areaT],['Planta',null]].forEach(([k,v])=>{if(v==null)aus.push(k)});
  const prefs=[];
  if(pr.max)prefs.push(r.partial?'Custo mensal: não dá para comparar, falta dado.':(r.sub<=+pr.max?`Custo mensal ${R(r.sub)} cabe no seu limite de ${R(+pr.max)}.`:`Custo mensal ${R(r.sub)} passa do seu limite de ${R(+pr.max)}.`));
- if(pr.metro)prefs.push(l.metro.dist<=+pr.metro?`Metrô dentro dos ${pr.metro} m que você quer.`:`Metrô a ${l.metro.dist} m, acima dos ${pr.metro} m que você quer.`);
+ if(pr.metro)prefs.push(!isFinite(l.metro.dist)?'Metrô: distância não informada.':l.metro.dist<=+pr.metro?`Metrô dentro dos ${pr.metro} m que você quer.`:`Metrô a ${l.metro.dist} m, acima dos ${pr.metro} m que você quer.`);
  if(pr.vaga)prefs.push(l.v?'Tem a vaga que você quer.':'Não tem a vaga que você quer.');
  if(pr.pet)prefs.push(l.predio.pets?`Animais: ${l.predio.pets}.`:'Animais: não informado.');
  if(pr.q)prefs.push(l.q>=+pr.q?`Tem ${l.q} quartos, o mínimo que você quer é ${pr.q}.`:`Tem ${l.q} quartos, menos que os ${pr.q} que você quer.`);
  const fin=me.liq?(r.rendaLiq==null?'Renda de referência suspensa: falta dado do anúncio.':`Sua renda líquida informada (${R(+me.liq)}) ${+me.liq>=r.rendaLiq?'alcança':'fica abaixo d'}a renda de referência (${R(r.rendaLiq)}). Isso não é aprovação de crédito.`):'Informe seus números em Meu plano para comparar. É opcional.';
- const mesmos=L.filter(x=>x.id!==l.id&&x.modo===l.modo&&x.q>=l.q).map(x=>({x,r:calc(x,prem(x.id))}));
+ const mesmos=L.filter(x=>x.id!==l.id&&x.cidade===l.cidade&&x.modo===l.modo&&x.q>=l.q).map(x=>({x,r:calc(x,prem(x.id))}));
  const econ=mesmos.filter(o=>!o.r.partial&&!r.partial&&o.r.sub<r.sub).sort((a,b)=>a.r.sub-b.r.sub).slice(0,2).map(o=>`<a href="#analise-${o.x.id}">${esc(o.x.titulo)}</a>: ${R(o.r.sub)} por mês`);
- const infra=mesmos.filter(o=>svTaxa(bkOf(o.x))>sv).slice(0,2).map(o=>`<a href="#analise-${o.x.id}">${esc(o.x.titulo)}</a>: ${N(svTaxa(bkOf(o.x)),1)} serviços públicos por 10 mil moradores no distrito`);
+ const infra=mesmos.filter(o=>b&&bkOf(o.x)&&svTaxa(bkOf(o.x))>sv).slice(0,2).map(o=>`<a href="#analise-${o.x.id}">${esc(o.x.titulo)}</a>: ${N(svTaxa(bkOf(o.x)),1)} serviços públicos por 10 mil moradores no distrito`);
  const perg=[...r.pend.map(x=>`Pode confirmar: ${x}?`),'Há taxa extra ou obra prevista no condomínio?','Há débitos de IPTU ou de condomínio?',l.modo==='obra'?'Pode enviar a minuta do contrato e o memorial descritivo?':l.modo==='aluguel'?'Quais documentos e qual renda vocês pedem?':'A matrícula está atualizada e sem restrições?'];
  const it=(S.vis[l.id]||{}).it||{},visF=visDe(l).flatMap(g=>g[1]).filter(x=>!it[x[0]]?.r).slice(0,6).map(x=>x[1]);
  const dc=S.docs[l.id]||{},assin=docsDe(l).filter(x=>dc[x[0]]?.st!=='Conferido: ok'&&dc[x[0]]?.st!=='Não se aplica').map(x=>x[1]);
- const conf=['Preço, condomínio e IPTU do anúncio (dados de demonstração)','Indicadores do distrito: oficiais, mas do distrito inteiro',...(l.custos.condominio.o?.startsWith('estimativa')?['Condomínio estimado']:[])];
- const fs=fatos(l),nver=fs.filter(x=>x.cond==='verificado').length;
+ const conf=['Preço, condomínio e IPTU do anúncio (dados de demonstração)',b?'Indicadores do distrito: oficiais, mas do distrito inteiro':'Segurança e serviços da região: sem dados fora da cidade de São Paulo',...(l.custos.condominio.o?.startsWith('estimativa')?['Condomínio estimado']:[])];
+ const fs=fatos(l),docOk=Object.values(dc).filter(x=>x.st==='Conferido: ok').length,creOk=S.creci[l.resp]?.st==='Registro ativo',nver=fs.filter(x=>x.cond==='oficial'||(docOk&&/^Documentos conferidos/.test(x.t))||(creOk&&x.src==='avaliações fictícias')).length;
  return{resumo:`${MODO[l.modo]} em ${l.bairro}, ${l.area} m² e ${l.q} quartos. ${r.rendaLiq==null?'A renda de referência está suspensa por falta de dados.':`Para a moradia ficar em ${p.pctLiq}% da renda líquida, a referência é ${R(r.rendaLiq)} por mês.`} Precisa ter cerca de ${R(r.iniTotal)}${r.iniPartial?' (parcial)':''} para começar.`,
-  vant,desv,aten:atencao(l,r),susp,aus,prefs,fin,emp:cf.nota==null?`${EMP[l.emp].nome}: indicador suspenso. ${cf.motivo}`:`${EMP[l.emp].nome}: ${N(cf.nota,0)} de 100 no indicador próprio, com dados fictícios.`,
-  loc:`${l.bairro}: ${l.metro.est} a ${N(l.metro.dist)} m; ${N(sv,1)} serviços públicos por 10 mil moradores; ${c.parcial?'segurança: poucos casos':`roubos registrados ${c.diff>0?'+':''}${N(c.diff,0)}% vs cidade`}. Dados oficiais do distrito, não do prédio.`,
+  vant,desv,aten:atencao(l,r),susp,aus,prefs,fin,emp:`${fm.t}. `+(cf.nota==null?`${EMP[l.emp].nome}: indicador suspenso. ${cf.motivo}`:`${EMP[l.emp].nome}: ${N(cf.nota,0)} de 100 no indicador próprio, com dados fictícios.`),
+  loc:!b?`${l.bairro}, ${l.cidade}. ${isFinite(l.metro.dist)?`Metrô ou trem a ${N(l.metro.dist)} m. `:''}Ainda não temos dados oficiais desta região.`:`${l.bairro}: ${isFinite(l.metro.dist)?`metrô a ${N(l.metro.dist)} m; `:''}${N(sv,1)} serviços públicos por 10 mil moradores; ${c.parcial?'segurança: poucos casos':`roubos registrados ${c.diff>0?'+':''}${N(c.diff,0)}% vs cidade`}. Dados oficiais do distrito, não do prédio.`,
   sem:pi.ok?`${pi.cls}: ${pi.n} equivalentes, mediana ${R(pi.md)}/m².`:`Comparação suspensa: ${pi.n} equivalente(s).`,econ,infra,perg,visF,assin,conf,fs,
-  conf2:{nivel:nver===fs.length?'Alta':nver/fs.length>=.7?'Média':'Baixa',motivo:`${nver} de ${fs.length} fatos têm verificação independente. Os demais são de demonstração, estimativas ou anotações suas.`}};
+  conf2:{nivel:nver===fs.length?'Alta':nver/fs.length>=.25&&docOk?'Média':'Baixa',motivo:`${nver} de ${fs.length} fatos vêm de fonte oficial ou foram conferidos por você. Sobe para Média quando um quarto dos fatos é assim e há documento conferido.`}};
 }
 const lista=a=>a.length?`<ul class="sm">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`:'<p class="sm mu">Nada pelas regras atuais.</p>';
 const listaT=a=>lista(a.map(esc));
@@ -1005,7 +1236,7 @@ function vAnalise(l){
   ${sec('Perguntas para o corretor','14',listaT(g.perg))}${sec('Na visita','15',listaT(g.visF)+`<a class="sm" href="#visita-${l.id}">Abrir roteiro</a>`)}${sec('Antes de assinar','16',listaT(g.assin)+`<a class="sm" href="#docs-${l.id}">Abrir documentos</a>`)}
   ${sec('Ainda precisa ser confirmado','17',listaT(g.conf))}</div></section>
  <section class="pn grupo"><h2>Em volta</h2><div class="sub3">
-  ${sec('Empresa','09',`<p class="sm">${esc(g.emp)} <a href="#empresa-${l.emp}">Ver perfil</a></p>`)}${sec('Localização','10',`<p class="sm">${esc(g.loc)} <a href="#regiao-${bkOf(l)}">Ver distrito</a></p>`)}${sec('Imóveis semelhantes','11',`<p class="sm">${esc(g.sem)} <a href="#preco-${l.id}">Ver preço</a></p>`)}
+  ${sec('Empresa','09',`<p class="sm">${esc(g.emp)} <a href="#empresa-${l.emp}">Ver perfil</a></p>`)}${sec('Localização','10',`<p class="sm">${esc(g.loc)} ${bkOf(l)?`<a ${lkDist(l)}>Ver distrito</a>`:''}</p>`)}${sec('Imóveis semelhantes','11',`<p class="sm">${esc(g.sem)} <a href="#preco-${l.id}">Ver preço</a></p>`)}
   ${sec('Alternativas mais econômicas','12',lista(g.econ))}${sec('Alternativas com mais serviços por perto','13',lista(g.infra))}</div></section>
  <details class="pn grupo"><summary>Sobre esta análise: ${g.fs.length} fatos usados, origem e data <span class="mu">(AP-18-18, 19)</span></summary><div>
   <p class="sm">Análise gerada agora, ${today.toLocaleDateString('pt-BR')}. Dados do anúncio de ${DREF}.</p>
@@ -1035,7 +1266,7 @@ async function gerarIA(id){
  b.disabled=true;st.textContent='Gerando…';
  const meus=S.iaMeus&&S.meus.liq?`\nRenda líquida informada pela pessoa: ${R(+S.meus.liq)} (fato F0).`:'';
  const ids=fs.map(x=>x.id).concat(meus?['F0']:[]);
- const prompt=`Você ajuda uma pessoa a entender um anúncio de apartamento no Brasil. Use SOMENTE os fatos abaixo. Todos os dados são de demonstração. Escreva em português simples.
+ const prompt=`Você ajuda uma pessoa a entender um anúncio de apartamento no Brasil. Use SOMENTE os fatos abaixo. A condição de cada fato diz se ele é oficial, estimativa ou demonstração. Escreva em português simples.
 Regras: cada item deve citar os ids dos fatos que o sustentam; não invente números; não faça contas novas; não prometa aprovação de crédito ou de aluguel; não dê garantia de segurança; não recomende investimento; diga quando faltar informação.
 Fatos:
 ${fs.map(x=>`${x.id}: ${x.t} [origem: ${x.src}; condição: ${x.cond}]`).join('\n')}${meus}
@@ -1056,7 +1287,7 @@ const PESQ=[['fgts','Uso do FGTS na compra','Quais são as regras vigentes para 
 const FONTES=[['Segurança (São Paulo)','SSP-SP: estatísticas por distrito policial','https://www.ssp.sp.gov.br/estatistica/consultas','AP-09','Integrada em 21/12/2026 (registros de 2025)'],['População por distrito (São Paulo)','IBGE, Censo 2022, tabela SMUL/GEOINFO','https://drive.prefeitura.sp.gov.br/cidade/secretarias/upload/chamadas/314-02_censo_r5-sub-distr_pop-abs_var-rel_1950-2022_final_1715805137.htm','AP-09, AP-10','Integrada em 21/12/2026'],['Preço pago em vendas (São Paulo)','Prefeitura de São Paulo: guias de ITBI pagas','https://prefeitura.sp.gov.br/web/fazenda/w/acesso_a_informacao/31501','AP-04, AP-08-18','Integrada em 21/12/2026 (jan a out/2026)'],['Mapas da cidade (São Paulo)','GeoSampa, licença CC-BY-SA 4.0','https://geosampa.prefeitura.sp.gov.br','AP-08, AP-10, AP-11','Integrada em 21/12/2026 (distritos, quadras, estações, saúde, educação, riscos)'],['Escolas e notas','Inep: Censo Escolar e Ideb','https://www.gov.br/inep','AP-10-06 a 09'],['Saúde','CNES (Ministério da Saúde)','https://cnes.datasus.gov.br','AP-10-04, 05'],['Riscos geológicos','Serviço Geológico do Brasil e defesa civil municipal','https://www.sgb.gov.br','AP-11-01 a 03'],['Energia','Aneel: indicadores de continuidade','https://www.gov.br/aneel','AP-11-15'],['Internet','Anatel: dados de banda larga','https://www.gov.br/anatel','AP-11-16'],['Juros do crédito','Banco Central: séries de taxas','https://www.bcb.gov.br','AP-02-09, 17'],['Empresas','Receita Federal: dados abertos de CNPJ','https://dados.gov.br','AP-12-01 a 05'],['Processos','CNJ: base pública DataJud','https://www.cnj.jus.br','AP-12-22, 23'],['Empresas abertas','CVM: demonstrações financeiras','https://www.gov.br/cvm','AP-12-24'],['Corretores','CRECI do estado e Cofeci','https://www.cofeci.gov.br','AP-13-02, 03'],['Reclamações','Reclame Aqui (exige autorização)','https://www.reclameaqui.com.br','AP-12-07 a 12'],['Comércio e serviços','OpenStreetMap (licença ODbL)','https://www.openstreetmap.org','AP-10'],['IPTU, ITBI, alvarás e áreas de risco','Prefeitura do município','Site oficial da prefeitura','AP-03-03, AP-11-11, 12, AP-15-15']];
 function vFontes(){
  const cats=Object.entries({seg:SP_DIST.ind.length,qv:QV_REAL.length,risco:4,mob:2,val:1});
- const q=L.map(l=>{const vi=Object.values((S.vis[l.id]||{}).it||{}).filter(x=>x.r).length,dc=Object.values(S.docs[l.id]||{}),ok=dc.filter(x=>x.st==='Conferido: ok').length+(S.creci[l.resp]?.st==='Registro ativo'?1:0);return [l,vi+dc.length,ok]});
+ const q=DEMO9.map(l=>{const vi=Object.values((S.vis[l.id]||{}).it||{}).filter(x=>x.r).length,dc=Object.values(S.docs[l.id]||{}),ok=dc.filter(x=>x.st==='Conferido: ok').length+(S.creci[l.resp]?.st==='Registro ativo'?1:0);return [l,vi+dc.length,ok]});
  return `<h1>Fontes e validação</h1><p class="mu">Para a equipe. O que cada dado é, de onde vem e o que ainda falta validar. Quatro fontes reais de São Paulo estão integradas na tela <a href="#sp">Dados de SP</a>, por distrito: população, preço pago em vendas, ocorrências e mapas da Prefeitura. Os anúncios continuam fictícios, mas ficam em quatro distritos reais (Santana, República, Santo Amaro e Tatuapé), e as páginas desses distritos usam só esses dados oficiais. O que não tem fonte aparece como "Sem fonte integrada".</p>
  <div class="pn"><h2>Pesquisa assistida por IA</h2><p class="sm">Busca na web para regras que dependem de fonte oficial. O resultado <b>não é validado</b> até alguém da equipe conferir a fonte e registrar a data. Nenhum dado pessoal vai na busca.</p>
  ${SAMPLE?(WEB?'':'<p class="sm mu">Busca na web indisponível nesta visualização: a IA responderá sem fontes, e o resultado não poderá ser validado.</p>'):'<p class="sm mu">A IA não está disponível nesta visualização.</p>'}
@@ -1088,7 +1319,7 @@ function vSP(){
  const ss=I.s.filter(s=>!q||semAc(s[0]+' '+s[1]).includes(q)),ds=P.d.filter(d=>!q||semAc(d.join(' ')).includes(q));
  const ord=S.spo||'n',ssO=[...ss].sort((a,b)=>ord==='med'?b[3]-a[3]:ord==='set'?a[0].localeCompare(b[0]):b[2]-a[2]);
  const mx=Math.max(...I.mensal.map(m=>m[2])),mn=Math.min(...I.mensal.map(m=>m[2]));
- return `<h1>Dados reais de São Paulo</h1><p class="mu">Estes números vêm de fontes oficiais e não são de demonstração. Os anúncios do protótipo continuam fictícios e ainda não estão ligados a estes dados.</p>
+ return `<h1>Dados reais de São Paulo</h1><p class="mu">Estes números vêm de fontes oficiais e não são de demonstração. Os anúncios continuam fictícios. Os que ficam na cidade de São Paulo mostram os dados do distrito deles.</p>
  <label style="max-width:420px">Buscar bairro, distrito ou setor<input id="spq" data-spq="1" value="${esc(S.spq||'')}" placeholder="Ex.: Pinheiros"></label>
  ${vSPDist()}
  <details style="margin-top:16px"><summary>Preço pago por setor fiscal do IPTU (mais detalhado que o distrito)</summary><div class="pn"><h2>Preço pago em vendas de apartamentos, por setor fiscal</h2>
@@ -1100,7 +1331,7 @@ function vSP(){
  <div class="warn sm"><b>Fonte:</b> ${esc(P.fonte)} (<a href="${P.url}">tabela oficial</a>). <b>Arquivo atualizado em</b> ${P.arq.split('-').reverse().join('/')}. <b>Baixado em</b> ${P.baix.split('-').reverse().join('/')}. <b>Unidade geográfica:</b> distrito municipal (96). <b>Medida:</b> habitantes. <b>Condição:</b> ${esc(P.cond)}</div>
  <p class="sm" style="margin-top:8px">Cidade: ${N(P.total.p2022,0)} habitantes em 2022 (${N(P.total.p2010,0)} em 2010).</p>
  <div class="scroll" style="max-height:420px;overflow:auto"><table class="stack"><thead><tr><th>Distrito</th><th>Subprefeitura</th><th>Região</th><th class="n">2010</th><th class="n">2022</th><th class="n">Variação</th></tr></thead><tbody>${ds.map(([d,s,r,a,b])=>`<tr><td>${esc(d)}</td><td class="sm">${esc(s)}</td><td class="sm">${r}</td><td class="n">${N(a,0)}</td><td class="n">${N(b,0)}</td><td class="n">${b>a?'+':''}${N((b-a)/a*100,1)}%</td></tr>`).join('')||'<tr><td colspan="6">Nenhum distrito encontrado.</td></tr>'}</tbody></table></div></div></details>
- <div class="pn" style="margin-top:16px"><h2>O que ainda não dá para fazer</h2><ul class="sm"><li>Ligar os anúncios do protótipo a estes distritos: os anúncios continuam fictícios.</li><li>Calcular a distância de um imóvel até escola, UBS ou estação: o protótipo só conta o que fica dentro do distrito.</li><li>Comparar com o preço de anúncio: os anúncios usam área privativa e o IPTU usa área com a parte comum. Antes de comparar, é preciso um fator de conversão validado.</li></ul></div>`;
+ <div class="pn" style="margin-top:16px"><h2>O que ainda não dá para fazer</h2><ul class="sm"><li>Mostrar dados oficiais de região em outras cidades: por enquanto, só São Paulo.</li><li>Calcular a distância de um imóvel até escola, UBS ou estação: o protótipo só conta o que fica dentro do distrito.</li><li>Comparar com o preço de anúncio: os anúncios usam área privativa e o IPTU usa área com a parte comum. Antes de comparar, é preciso um fator de conversão validado.</li></ul></div>`;
 }
 /* ---------- Dados reais por distrito (integrados em 21/12/2026) ---------- */
 const SP_DIST={"ind":[["roubo","Roubos (exceto veículo e carga)"],["furto","Furtos (exceto veículo e carga)"],["rveic","Roubos de veículo"],["fveic","Furtos de veículo"],["homic","Homicídios dolosos e latrocínios"],["acid","Acidentes de trânsito com vítima"]],"cobertura":{"roubo":{"total":96637,"noMapa":85043,"pct":88},"furto":{"total":250063,"noMapa":201731,"pct":81},"rveic":{"total":9921,"noMapa":8930,"pct":90},"fveic":{"total":38650,"noMapa":32700,"pct":85},"homic":{"total":528,"noMapa":392,"pct":74},"acid":{"total":15929,"noMapa":15146,"pct":95}},"cidadeCrimes":{"roubo":85043,"furto":201731,"rveic":8930,"fveic":32700,"homic":392,"acid":15146},"popTot":11451999,"ssp":{"fonte":"SSP-SP, SP Dados: Dados criminais 2025 (planilha SPDadosCriminais_2025.xlsx)","url":"https://www.ssp.sp.gov.br/estatistica/consultas","baixado":"2026-12-21","periodo":"registros de jan a dez/2025 (mês da estatística)","registrosCapital":468050,"comCoordenada":375787,"metodo":"Município da circunscrição = S.PAULO; cada BO contado uma vez por natureza; localizado no distrito pela latitude e longitude do fato."},"geo":{"fonte":"GeoSampa, Prefeitura de São Paulo (CC-BY-SA 4.0)","baixado":"2026-12-21","metodo":"Ponto ou centróide de cada feição dentro do limite do distrito municipal (EPSG:31983)"},"D":[["Água Rasa","Mooca","Leste",85788,7.18,[625,4783,3780,6117,107,41,2011],[413,1015,52,717,0,141],[3,1,13,14],[],[],[0,0,2,18,16,6]],["Alto de Pinheiros","Pinheiros","Oeste",37359,7.46,[290,7315,5844,8786,180,31,1996],[346,777,16,116,1,67],[1,0,3,2],[],["CIDADE UNIVERSITÁRIA","VILLA-LOBOS - JAGUARÉ"],[0,0,0,0,4,2]],["Anhanguera","Perus","Norte",75360,33.25,[32,2455,2284,3084,49,38,2023],[215,486,91,62,7,91],[3,0,21,11],[],[],[23,10,2,36,0,0]],["Aricanduva","Aricanduva-Formosa-Carrão","Leste",89574,6.96,[255,3810,3210,4472,88,49,2013],[438,1002,100,341,3,107],[3,0,16,15],[],[],[2,0,2,23,4,2]],["Artur Alvim","Penha","Leste",95575,6.5,[274,3878,3342,4468,56,47,1986],[516,1069,48,328,2,78],[6,0,29,15],["ARTUR ALVIM"],[],[9,5,5,265,1,1]],["Barra Funda","Lapa","Oeste",33436,5.85,[772,6175,5121,7571,98,39,2016],[1042,3838,27,366,0,93],[0,0,4,1],["PALMEIRAS-BARRA FUNDA"],["PALMEIRAS - BARRA FUNDA"],[1,0,1,115,28,15]],["Bela Vista","Sé","Centro",60024,2.72,[1016,6106,5008,7727,77,39,1975],[1091,5206,5,298,0,92],[2,1,13,2],["BRIGADEIRO","TRIANON-MASP"],[],[0,0,0,0,4,4]],["Belém","Mooca","Leste",55785,6.05,[595,4950,3978,5889,97,30,2017],[569,2299,17,200,3,129],[1,3,16,7],["BELÉM"],[],[0,0,0,0,23,13]],["Bom Retiro","Sé","Centro",33520,4.21,[226,3860,2946,4858,98,33,1973],[855,3387,22,110,2,125],[1,0,12,2],["ARMÊNIA","TIRADENTES"],["LUZ"],[0,0,1,195,8,6]],["Brás","Mooca","Leste",38750,3.63,[514,4854,3970,6034,63,31,2017],[1241,6332,20,175,9,104],[1,0,8,5],["BRÁS"],["BRÁS"],[0,0,0,0,13,7]],["Brasilândia","Freguesia-Brasilândia","Norte",243273,21.06,[72,3407,3016,3982,65,63,2011],[929,1695,65,179,9,163],[15,1,105,38],[],[],[95,47,28,1697,3,2]],["Butantã","Butantã","Oeste",51715,12.95,[525,4940,3884,6429,98,39,2016],[848,1968,56,176,4,180],[3,2,10,9],["BUTANTÃ","SÃO PAULO-MORUMBI"],[],[0,0,0,0,3,2]],["Cachoeirinha","Casa Verde-Cachoeirinha","Norte",143366,13.57,[323,3538,3066,4069,83,61,2010],[472,1367,29,169,5,176],[6,2,55,20],[],[],[54,23,16,2394,4,1]],["Cambuci","Sé","Centro",45163,3.92,[511,4655,3901,5434,83,43,2015],[436,1585,14,231,2,85],[1,2,10,3],[],["MOOCA"],[0,0,0,0,16,6]],["Campo Belo","Santo Amaro","Sul",71058,8.77,[1052,6499,5058,8228,125,34,2012],[686,1916,61,153,0,186],[1,0,7,5],["AEROPORTO DE CONGONHAS","BROOKLIN PAULISTA","JOSÉ DINIZ","WASHINGTON LUIS"],[],[2,0,8,382,16,8]],["Campo Grande","Santo Amaro","Sul",115925,12.94,[1032,4511,3617,5601,124,47,2010],[751,1837,143,456,1,159],[2,1,18,11],[],["JURUBATUBA"],[5,2,8,286,35,26]],["Campo Limpo","Campo Limpo","Sul",236162,12.59,[719,3373,2791,4280,87,64,2013],[2544,2194,295,408,4,229],[9,1,71,32],["CAMPO LIMPO"],[],[62,23,25,1710,2,2]],["Cangaíba","Penha","Leste",141172,13.72,[240,3471,2743,4138,80,56,2009],[447,1112,97,288,5,108],[6,0,42,20],[],["ENGENHEIRO GOULART"],[2,0,6,1235,2,2]],["Capão Redondo","Campo Limpo","Sul",270767,13.77,[200,3457,2560,4320,93,57,2003],[3486,2926,329,336,18,329],[12,0,93,45],["CAPÃO REDONDO"],[],[45,16,53,2720,1,1]],["Carrão","Aricanduva-Formosa-Carrão","Leste",84397,7.9,[615,4722,3866,5951,106,33,2011],[348,1055,55,677,1,143],[2,1,14,11],[],[],[3,3,11,365,10,6]],["Casa Verde","Casa Verde-Cachoeirinha","Norte",80536,7.2,[280,4091,3372,5035,117,44,2006],[452,1382,30,265,0,144],[5,0,18,11],[],[],[2,0,0,0,5,4]],["Cidade Ademar","Cidade Ademar","Sul",249218,12.31,[460,3975,3119,5095,107,51,2012],[1100,2003,137,288,2,238],[12,1,71,34],[],[],[28,12,41,2032,8,4]],["Cidade Dutra","Capela do Socorro","Sul",182459,27.96,[171,3981,2993,4792,83,65,1991],[1196,3343,226,330,5,291],[9,3,44,32],[],["AUTÓDROMO","MENDES / BRUNO COVAS","PRIMAVERA - INTERLAGOS"],[17,5,18,1685,3,2]],["Cidade Lider","Itaquera","Leste",136660,10.35,[368,3511,2860,4892,80,63,2013],[576,866,103,330,4,78],[6,1,42,19],[],[],[30,17,10,1105,7,4]],["Cidade Tiradentes","Cidade Tiradentes","Leste",194177,14.93,[129,2041,1744,2449,49,32,1996],[1087,1458,245,283,9,131],[13,2,115,42],[],[],[45,21,7,730,1,0]],["Consolação","Sé","Centro",53249,3.82,[1181,7143,5794,8734,99,31,1973],[1272,5754,9,170,9,86],[0,2,5,2],["CLÍNICAS","CONSOLAÇÃO","HIGIENÓPOLIS-MACKENZIE","PAULISTA"],[],[0,0,0,0,7,1]],["Cursino","Ipiranga","Sul",103171,11.94,[614,4892,3849,6078,114,51,2008],[755,1525,64,313,2,160],[4,0,17,14],["SANTOS-IMIGRANTES"],[],[2,1,12,213,7,4]],["Ermelino Matarazzo","Ermelino Matarazzo","Leste",112333,9.37,[109,3510,2933,4206,81,47,2012],[455,990,37,205,4,71],[5,1,43,16],[],["COMENDADOR ERMELINO","USP LESTE"],[5,2,6,880,6,6]],["Freguesia do Ó","Freguesia-Brasilândia","Norte",137240,10.92,[505,3846,3146,4706,101,55,2008],[800,1724,80,416,7,193],[5,2,37,28],[],[],[10,4,3,125,3,2]],["Grajaú","Capela do Socorro","Sul",384873,92.9,[56,5000,3766,5301,54,66,1989],[1918,2827,360,440,17,327],[19,1,101,67],[],["GRAJAÚ","VARGINHA"],[49,21,21,1675,1,1]],["Guaianases","Guaianases","Leste",109316,8.94,[124,2537,2067,3572,57,53,2022],[902,1395,110,160,2,106],[4,1,53,19],[],["GUAIANASES"],[31,15,3,77,1,1]],["Iguatemi","São Mateus","Leste",149700,19.43,[25,1930,1741,2526,57,48,2020],[484,653,228,221,1,122],[8,0,43,26],[],[],[61,29,13,622,0,0]],["Ipiranga","Ipiranga","Sul",116271,11,[965,5394,4293,6548,112,46,2012],[1262,3196,100,805,6,204],[5,2,24,12],["ALTO DO IPIRANGA","SACOMÃ","TAMANDUATEÍ"],[],[0,0,2,300,32,23]],["Itaim Bibi","Pinheiros","Oeste",101452,10.03,[2359,8581,6726,10573,116,35,2012],[1792,5301,58,313,5,298],[3,0,5,8],["CAMPO BELO","CHUCRI ZAIDAN","VILA CORDEIRO"],["BERRINI","VILA OLÍMPIA"],[0,0,1,44,24,13]],["Itaim Paulista","Itaim Paulista","Leste",205295,12.14,[58,3059,2220,5022,66,48,2014],[1226,1944,127,297,7,188],[8,2,97,44],[],[],[24,10,14,935,1,1]],["Itaquera","Itaquera","Leste",210960,14.72,[369,3351,2791,4045,83,63,2012],[1371,3031,166,620,6,266],[9,1,69,27],["CORINTHIANS-ITAQUERA"],["CORINTHIANS - ITAQUERA","DOM BOSCO"],[16,6,12,965,6,4]],["Jabaquara","Jabaquara","Sul",214958,14.01,[1044,4159,3294,5161,113,52,1998],[1150,2470,180,465,5,252],[9,3,36,23],["CONCEIÇÃO","JABAQUARA"],[],[16,7,39,1720,10,8]],["Jaçanã","Jaçanã-Tremembé","Norte",87329,7.46,[117,4015,3263,4846,78,54,2013],[374,977,138,146,1,159],[5,2,28,16],[],[],[21,11,5,655,6,5]],["Jaguara","Lapa","Oeste",24730,4.57,[58,3874,3206,4644,110,52,2015],[155,378,84,107,0,43],[2,0,10,7],[],[],[0,0,0,0,2,1]],["Jaguaré","Lapa","Oeste",55382,6.6,[297,3968,3396,4679,105,57,2009],[328,771,50,213,3,118],[2,0,14,5],[],[],[13,5,6,545,16,13]],["Jaraguá","Pirituba-Jaraguá","Norte",211610,28.11,[258,3150,2603,3984,69,57,2011],[784,1405,95,274,7,163],[10,1,85,43],[],["JARAGUÁ","VILA AURORA"],[40,16,28,1495,2,2]],["Jardim Ângela","M Boi Mirim","Sul",311432,36.36,[21,2930,2687,3333,67,62,2016],[2269,1824,479,266,17,249],[18,2,95,48],[],[],[119,53,32,2240,2,1]],["Jardim Helena","São Miguel","Leste",129409,9.25,[38,4575,2677,4809,66,71,2025],[388,739,52,153,6,95],[5,0,53,23],[],["ITAIM PAULISTA","JARDIM HELENA - VILA MARA","JARDIM ROMANO"],[3,1,20,11040,2,2]],["Jardim Paulista","Pinheiros","Oeste",81859,6.19,[1767,8846,6967,11425,136,26,1977],[1033,3427,7,167,3,179],[1,5,1,1],["OSCAR FREIRE"],[],[0,0,0,0,5,3]],["Jardim São Luís","M Boi Mirim","Sul",259377,26.05,[363,3596,2819,4464,95,64,2004],[1970,2344,231,344,15,344],[14,3,80,42],["GIOVANNI GRONCHI","SANTO AMARO"],[],[34,14,25,2442,8,6]],["José Bonifácio","Itaquera","Leste",128243,14.57,[325,3122,2467,4018,55,52,2016],[516,1051,106,271,8,138],[6,0,40,22],[],["JOSÉ BONIFÁCIO"],[9,3,8,537,2,1]],["Lajeado","Guaianases","Leste",164391,8.83,[69,2806,2055,4000,54,52,2018],[1066,1232,111,202,7,159],[9,0,98,22],[],[],[33,13,19,1076,2,2]],["Lapa","Lapa","Oeste",75533,10.28,[1096,6068,4966,7181,119,41,2016],[1168,3057,55,642,2,161],[3,1,11,12],[],["DOMINGOS DE MORAIS","LAPA (LINHA 7)","LAPA (LINHA 8)","ÁGUA BRANCA"],[0,0,0,0,27,11]],["Liberdade","Sé","Centro",66056,3.65,[733,5078,4066,6310,91,43,1983],[796,3453,12,274,3,105],[0,2,7,4],["SÃO JOAQUIM","VERGUEIRO"],[],[0,0,0,0,10,5]],["Limão","Casa Verde-Cachoeirinha","Norte",82373,6.46,[362,3689,3052,4658,95,51,2006],[524,1475,47,221,2,115],[3,0,20,12],[],[],[8,3,10,378,8,4]],["Mandaqui","Santana-Tucuruvi","Norte",103665,13.25,[628,3919,3161,4637,104,50,1997],[378,790,19,176,2,130],[2,0,21,11],[],[],[1,0,0,0,3,3]],["Marsilac","Parelheiros","Sul",11443,208.15,null,[20,79,19,5,2,14],[3,0,2,2],[],[],[2,1,0,0,0,0]],["Moema","Vila Mariana","Sul",81899,9.08,[1663,8393,6554,10811,130,32,1997],[893,3725,22,157,0,188],[2,2,10,4],["AACD-SERVIDOR","EUCALIPTOS","MOEMA"],[],[0,0,0,0,10,9]],["Mooca","Mooca","Leste",80880,7.95,[853,4946,3909,6096,114,35,2010],[518,2173,35,415,4,155],[1,3,8,6],["BRESSER-MOOCA"],[],[0,0,1,43,35,19]],["Morumbi","Butantã","Oeste",43690,11.49,[366,4770,3209,6557,181,35,2000],[666,1911,43,144,1,176],[1,1,14,3],[],[],[6,2,1,10,3,1]],["Parelheiros","Parelheiros","Sul",153695,152.48,null,[524,836,231,93,11,201],[15,1,37,32],[],[],[22,8,15,875,2,2]],["Pari","Mooca","Leste",17359,2.73,[103,4000,3448,5079,99,9,2013],[548,1935,19,88,2,57],[1,0,5,4],[],[],[0,0,1,90,8,5]],["Parque do Carmo","Itaquera","Leste",74677,15.47,[172,3117,2597,3896,68,59,2019],[463,964,135,389,2,114],[5,1,30,11],[],[],[19,11,8,413,5,5]],["Pedreira","Cidade Ademar","Sul",163586,18.5,[96,2755,2105,3720,73,46,2009],[632,876,221,184,5,132],[10,1,42,20],[],[],[22,10,22,1405,4,4]],["Penha","Penha","Leste",132452,11.43,[464,3704,3103,4407,86,39,2017],[943,2186,73,851,3,163],[4,1,28,16],[],[],[1,0,3,540,10,6]],["Perdizes","Lapa","Oeste",102391,6.34,[1801,6932,5660,8571,118,34,2006],[823,2398,15,542,0,103],[2,0,6,6],["SANTUÁRIO NOSSA SENHORA DE FÁTIMA-SUMARÉ","VILA MADALENA"],[],[0,0,0,0,3,0]],["Perus","Perus","Norte",87723,23.64,[24,2727,2415,3398,98,46,2019],[421,917,49,72,2,112],[2,0,38,14],[],["PERUS"],[20,3,11,616,1,1]],["Pinheiros","Pinheiros","Oeste",65145,8.32,[1276,8400,6849,10253,108,30,2016],[2269,6875,32,365,1,222],[1,0,5,6],["FARIA LIMA","FRADIQUE COUTINHO","PINHEIROS"],["CIDADE JARDIM","HEBRAICA - REBOUÇAS","PINHEIROS"],[0,0,0,0,12,4]],["Pirituba","Pirituba-Jaraguá","Norte",179724,17.22,[761,3793,3258,4508,89,51,2014],[774,1703,121,465,2,241],[8,3,43,24],[],["PIQUERI","PIRITUBA","VILA CLARICE"],[16,5,9,660,5,3]],["Ponte Rasa","Ermelino Matarazzo","Leste",89881,6.6,[89,3291,2583,3774,90,53,2010],[380,795,26,136,1,98],[6,0,23,14],[],[],[5,2,7,342,1,1]],["Raposo Tavares","Butantã","Oeste",117738,12.22,[372,3061,2593,3878,81,47,2016],[613,676,158,222,5,115],[5,0,41,19],[],[],[29,13,5,660,9,9]],["República","Sé","Centro",60720,2.4,[1445,5588,4354,6975,53,40,1982],[2456,6589,23,104,9,147],[0,1,3,3],["ANHANGABAÚ","LUZ","REPÚBLICA"],[],[0,0,0,0,6,3]],["Rio Pequeno","Butantã","Oeste",131631,9.66,[575,4013,3178,5353,114,46,2007],[905,1151,136,204,3,119],[5,1,31,14],[],[],[18,10,13,911,3,2]],["Sacomã","Ipiranga","Sul",261436,14.55,[1230,3537,2898,4247,88,55,2008],[1151,1930,148,599,3,238],[9,2,62,30],[],[],[6,3,22,1160,20,12]],["Santa Cecília","Sé","Centro",80972,3.76,[1309,5421,4400,6620,88,41,1979],[1154,3841,10,206,5,91],[2,2,15,7],["MARECHAL DEODORO","SANTA CECÍLIA"],["JÚLIO PRESTES"],[0,0,0,0,15,7]],["Santana","Santana-Tucuruvi","Norte",115689,13.09,[1229,4545,3613,5673,119,37,2000],[1300,4718,47,609,1,273],[2,3,10,16],["AYRTON SENNA-JARDIM SÃO PAULO","CARANDIRU","PORTUGUESA-TIETÊ","SANTANA"],[],[0,0,0,0,5,2]],["Santo Amaro","Santo Amaro","Sul",85349,16.04,[1323,6553,5271,7759,116,45,2014],[1859,5062,112,807,3,361],[2,3,5,9],["ADOLFO PINHEIRO","ALTO DA BOA VISTA","BORBA GATO","BROOKLIN","LARGO TREZE","MORUMBI"],["GRANJA JULIETA","JOÃO DIAS","MORUMBI","SANTO AMARO (LINHA 9)","SOCORRO"],[0,0,0,0,38,22]],["São Domingos","Pirituba-Jaraguá","Norte",88884,9.69,[269,4702,3559,5933,109,42,2012],[427,711,67,266,2,76],[4,0,14,12],[],[],[8,3,5,408,5,4]],["São Lucas","Vila Prudente","Leste",138038,9.67,[652,4174,3203,5138,101,52,2012],[616,1197,92,844,3,168],[6,0,24,18],["CAMILO HADDAD","ORATÓRIO","SÃO LUCAS","VILA TOLSTÓI"],[],[9,4,17,1855,8,6]],["São Mateus","São Mateus","Leste",155682,12.8,[307,3192,2663,3750,78,54,2016],[1220,2075,286,858,3,248],[8,3,65,22],["JARDIM COLONIAL","SÃO MATEUS"],[],[11,3,3,140,3,2]],["São Miguel","São Miguel","Leste",81011,8.62,[110,3224,2446,3965,60,52,2022],[728,1845,55,191,2,139],[4,2,28,20],[],["SÃO MIGUEL PAULISTA"],[6,1,15,2710,2,1]],["São Rafael","São Mateus","Leste",148145,13.07,null,[510,707,199,267,4,86],[8,0,48,21],[],[],[27,13,7,296,2,2]],["Sapopemba","Sapopemba","Leste",266715,13.63,[173,3652,2956,4176,71,44,2014],[1121,1674,146,816,14,188],[16,3,74,36],["FAZENDA DA JUTA","JARDIM PLANALTO","SAPOPEMBA","VILA UNIÃO"],[],[50,24,18,1228,4,0]],["Saúde","Vila Mariana","Sul",128469,9.31,[1553,5541,4565,6817,116,41,2003],[994,1720,64,470,1,189],[2,1,17,11],["PRAÇA DA ÁRVORE","SAÚDE","SÃO JUDAS"],[],[0,0,2,72,17,9]],["Sé","Sé","Centro",23832,2.19,[335,4752,3594,5678,46,38,2017],[1843,5761,8,104,9,125],[2,0,5,2],["JAPÃO-LIBERDADE","PEDRO II","SÃO BENTO","SÉ"],[],[0,0,0,0,3,1]],["Socorro","Capela do Socorro","Sul",38051,11.96,[198,4274,3578,5174,86,47,2019],[383,920,76,198,1,129],[1,0,7,7],[],[],[1,0,2,140,9,7]],["Tatuapé","Mooca","Leste",98601,8.51,[1373,5229,4167,6387,119,35,2015],[1350,4068,77,1085,1,235],[2,2,11,14],["CARRÃO","TATUAPÉ"],["TATUAPÉ"],[4,3,6,275,22,12]],["Tremembé","Jaçanã-Tremembé","Norte",196563,57.64,[102,3802,2905,4265,75,43,2010],[518,1536,82,218,5,229],[9,0,49,23],[],[],[84,43,9,1350,5,5]],["Tucuruvi","Santana-Tucuruvi","Norte",99559,9.44,[743,4500,3645,5592,89,46,2018],[383,1260,18,340,2,156],[2,4,10,13],["PARADA INGLESA","TUCURUVI"],[],[2,0,0,0,3,2]],["Vila Andrade","Campo Limpo","Sul",168669,10.31,[1659,3929,3069,5100,146,50,2011],[1092,1521,117,169,4,185],[4,1,18,11],["VILA DAS BELEZAS"],[],[16,7,14,1376,7,7]],["Vila Curuçá","Itaim Paulista","Leste",140673,9.46,[134,3203,2708,3846,78,59,2014],[717,1550,76,210,5,139],[8,0,55,28],[],[],[11,5,8,1922,2,2]],["Vila Formosa","Aricanduva-Formosa-Carrão","Leste",92186,7.47,[568,4602,3724,5822,100,38,2015],[353,1098,42,777,2,114],[4,0,22,10],[],[],[2,1,1,30,3,2]],["Vila Guilherme","Vila Maria-Vila Guilherme","Norte",52587,7.2,[276,4393,3809,5107,93,41,2013],[363,1998,22,276,1,127],[4,1,10,10],[],[],[0,0,0,0,14,11]],["Vila Jacuí","São Miguel","Leste",134189,8.28,[111,2857,2561,3307,86,52,2013],[698,1488,88,235,6,122],[8,0,37,25],[],[],[6,2,21,2876,1,1]],["Vila Leopoldina","Lapa","Oeste",46875,6.99,[469,6638,5668,7667,151,45,2009],[365,1403,46,254,2,99],[1,0,7,3],[],["CEASA","IMPERATRIZ LEOPOLDINA"],[0,0,1,200,33,15]],["Vila Maria","Vila Maria-Vila Guilherme","Norte",108543,11.84,[354,4167,3370,4987,90,38,2012],[853,1897,95,433,2,226],[4,1,32,16],[],[],[5,2,2,577,8,3]],["Vila Mariana","Vila Mariana","Sul",127286,8.6,[2285,7067,5783,8802,110,34,2009],[1292,4725,21,772,2,197],[2,4,7,9],["ANA ROSA","CHÁCARA KLABIN","HOSPITAL SÃO PAULO","PARAÍSO","SANTA CRUZ","VILA MARIANA"],[],[0,0,3,50,9,7]],["Vila Matilde","Penha","Leste",103558,8.77,[744,4759,3836,5586,80,43,2023],[690,1291,72,806,7,141],[5,1,19,20],["GUILHERMINA-ESPERANÇA","PATRIARCA","PENHA","VILA MATILDE"],[],[2,0,3,106,4,2]],["Vila Medeiros","Vila Maria-Vila Guilherme","Norte",114939,7.85,[149,4103,3474,4880,83,47,2015],[341,1114,38,271,1,105],[5,0,27,18],[],[],[5,1,3,140,5,3]],["Vila Prudente","Vila Prudente","Leste",105690,9.52,[826,4534,3714,5413,93,49,2015],[845,1597,113,784,3,183],[3,2,23,16],["VILA PRUDENTE"],["IPIRANGA","TAMANDUATEÍ"],[0,0,7,775,19,13]],["Vila Sônia","Butantã","Oeste",123748,9.99,[777,3889,3066,4958,127,54,2005],[809,1384,67,236,2,122],[3,1,31,12],["VILA SÔNIA"],[],[19,7,5,475,10,9]]]};
@@ -1143,9 +1374,9 @@ function vSPDist(){
 function testes(){
  const t=[];const ok=(n,c,det)=>t.push({n,ok:!!c,det});
  const r1=calc(byId('a1'),{...P0},{});ok('Aluguel 1.900 + condomínio 480 + IPTU 70 = subtotal 2.450',Math.round(r1.sub)===2450,R(r1.sub));
- ok('35% da renda líquida → R$ 7.000 de referência',Math.round(r1.rendaLiq)===7000,R(r1.rendaLiq));
+ ok('80% da renda líquida → R$ 3.063 de referência',Math.abs(r1.rendaLiq-3062.5)<1e-9&&P0.pctLiq===80,R(r1.rendaLiq));
  const r2=calc(byId('a2'),{...P0},{});ok('Sem condomínio: subtotal parcial e conclusão suspensa',r2.partial&&r2.rendaLiq==null&&r2.sub===1810&&r2.pend.includes('Condomínio'),`parcial ${R(r2.sub)}, pendências: ${r2.pend.join('; ')}`);
- const r3=calc(byId('a1'),{...P0,contas:true},{});ok('Água inclusa no condomínio não é somada de novo',r3.contas.some(x=>x.st==='incl')&&!r3.contas.some(x=>x.label==='Água'&&x.v),'água: '+r3.contas[0].txt);
+ const r3=calc(byId('a1'),{...P0,contas:true},{});ok('Água inclusa no condomínio não é somada de novo',r3.contas.some(x=>x.st==='incl')&&r3.contas.some(x=>x.label==='Manutenção do imóvel')&&!r3.contas.some(x=>x.label==='Água'&&x.v),'água: '+r3.contas[0].txt);
  const r4=calc(byId('c3'),{...P0},{});ok('IPTU zero entra como R$ 0 e não vira pendência',!r4.partial&&r4.mens.some(x=>x.st==='zero'),'IPTU: '+r4.mens.find(x=>x.label==='IPTU mensal').txt);
  const f=fin(100000,120,12,'Price');let pv=0;for(let k=1;k<=120;k++)pv+=f.p1/(1+f.r)**k;ok('Price: valor presente das parcelas = valor financiado',Math.abs(pv-100000)<0.01,'VP '+N(pv,2));
  const s=fin(100000,120,12,'SAC');ok('SAC: 1ª parcela = amortização + juros do saldo',Math.abs(s.p1-(100000/120+100000*s.r))<1e-6,R(s.p1));
@@ -1169,7 +1400,7 @@ function testes(){
  const vi=validaIA({vantagens:[{texto:'a',fatos:['F1']},{texto:'b',fatos:['F99']},{texto:'c',fatos:[]}]},['F1','F2']);ok('IA: frases sem fato válido são descartadas',vi.out.vantagens.length===1&&vi.fora.length===2,'1 mantida, 2 descartadas');
  const fs=fatos(byId('c1'));ok('Fatos da análise têm origem e condição, e segurança fala do distrito',fs.every(x=>x.src&&x.cond)&&fs.some(x=>/do distrito, não do prédio/.test(x.t)),`${fs.length} fatos`);
  const old=S.mapa;S.mapa={transp:false,seg:true,serv:false,risco:false,ind:'roubo'};const mh=mapa();S.mapa=old;ok('Mapa: ligar segurança não liga outras camadas',/por 100 mil/.test(mh)&&!/Metrô /.test(mh)&&!/<rect[^>]*rotate\(45/.test(mh)&&!/r="[0-9.]+" fill="var\(--mu\)"/.test(mh),'');
- ok('Anúncios estão em distritos reais e perto de estação real',L.every(l=>distRow(l.bairro)&&estXY(l.metro.est)&&dOf(bkOf(l))[8].includes(l.metro.est.replace('Estação ','').toUpperCase())),L.map(l=>l.id+' '+l.bairro).join(', '));
+ ok('Anúncios estão em distritos reais e perto de estação real',DEMO9.every(l=>distRow(l.bairro)&&estXY(l.metro.est)&&dOf(bkOf(l))[8].includes(l.metro.est.replace('Estação ','').toUpperCase())),DEMO9.map(l=>l.id+' '+l.bairro).join(', '));
  // Dados reais de SP
  ok('SP: soma dos 96 distritos bate com o total da cidade',SP_POP.d.length===96&&SP_POP.d.reduce((a,d)=>a+d[4],0)===SP_POP.total.p2022,N(SP_POP.total.p2022,0)+' habitantes');
  ok('SP: setores exibidos têm o mínimo de vendas e faixa coerente',SP_ITBI.s.every(s=>s[2]>=SP_ITBI.min&&s[4]<=s[3]&&s[3]<=s[5]),SP_ITBI.s.length+' setores');
@@ -1177,7 +1408,15 @@ function testes(){
  ok('SP: população dos distritos do mapa bate com o Censo',SP_DIST.D.length===96&&SP_DIST.popTot===SP_POP.total.p2022,'96 distritos');
  ok('SP: preço por distrito só com 20 vendas ou mais',SP_DIST.D.every(d=>!d[5]||d[5][0]>=20)&&SP_DIST.D.reduce((a,d)=>a+(d[5]?d[5][0]:0),0)<=SP_ITBI.cidade.n,SP_DIST.D.filter(d=>!d[5]).length+' suspensos');
  ok('SP: dados agregados, sem endereço ou cadastro de imóvel',!/\d{3}\.\d{3}\.\d{4}/.test(JSON.stringify(SP_ITBI)+JSON.stringify(SP_DIST))&&!/NUM_BO|LOGRADOURO|LATITUDE/.test(JSON.stringify(SP_DIST)),'');
- return t;
+  // Feed e ficha
+  const tudo=filtra({});ok('Feed: sem escolher nada, aparece tudo, do mais recente ao mais antigo',tudo.length===L.length&&tudo.every((l,i)=>!i||minDe(tudo[i-1])<=minDe(l)),tudo.length+' anúncios');
+  ok('Feed: os 26 estados e o DF têm anúncios',new Set(L.map(l=>l.uf)).size===27,new Set(L.map(l=>l.cidade)).size+' cidades');
+  ok('Feed: nenhum código de anúncio repetido',new Set(L.map(l=>l.id)).size===L.length,'');
+  ok('Filtros: estado, vaga e valor máximo valem juntos',filtra({uf:'SP',vaga:true,max:'500000',modo:'comprar'}).every(l=>l.uf==='SP'&&l.v&&valorDe(l)<=500000),filtra({uf:'SP',vaga:true,max:'500000',modo:'comprar'}).length+' anúncios');
+  ok('Fama: menos de 20 avaliações fica como pouco conhecida',Object.keys(EMP).every(k=>(notaE(k)?.n||0)>=20||fama(k).i===4),Object.keys(EMP).filter(k=>fama(k).i===4).length+' empresas');
+  ok('Nota Achapê: de 0 a 10 e suspensa com menos de 3 partes',L.every(l=>{const n=notaAp(l);return n.nota==null?n.n<3:n.n>=3&&n.nota>=0&&n.nota<=10}),L.filter(l=>notaAp(l).nota==null).length+' sem nota');
+  {const om=S.meus;S.meus={liq:3000};const a=combina(byId('a1'),{quer:[]}),b=combina(byId('a3'),{quer:[]});S.meus=om;ok('Ficha: com renda de R$ 3.000, o corte é 80% dela',a.estoura&&b.estoura===true&&2450>2400,'limite R$ 2.400');}
+  return t;
 }
 function contar(html){
  const d=document.createElement('div');d.innerHTML=html;
@@ -1189,13 +1428,14 @@ function contar(html){
  return c;
 }
 const TELAS=[
- ['explorar','Explorar',()=>vExplorar(),'AP-01-01, 02, 04, 06, 08, 09, 17 · AP-08-02, 03, 04, 06 · AP-19-01, 05 a 10','anúncios de demonstração'],
+ ['explorar','Novidades (feed)',()=>vExplorar(),'AP-01-01, 02, 04, 06, 08, 09, 17 · AP-08-02, 03, 04, 06 · AP-19-01, 05 a 10','anúncios de demonstração'],
  ['imovel-a1','Imóvel (aluguel, simulação aberta)',()=>{const o=S.open.a1;S.open.a1=true;const h=vImovel('a1');S.open.a1=o;return h},'AP-01 (17) · AP-02-01, 02, 13 · AP-03 · AP-08 · AP-13-01, 02, 04, 10 · AP-16 · AP-17-05, 17, 18, 20, 21 · AP-19-01 a 15','anúncio + premissas editáveis'],
  ['imovel-c1','Imóvel (compra pronto, simulação aberta)',()=>{const o=S.open.c1;S.open.c1=true;const h=vImovel('c1');S.open.c1=o;return h},'AP-02-04, 07 a 11, 15 a 17 · AP-03 · AP-17-01 a 04','anúncio + premissas editáveis'],
  ['imovel-o1','Imóvel (em construção, simulação aberta)',()=>{const o=S.open.o1;S.open.o1=true;const h=vImovel('o1');S.open.o1=o;return h},'AP-14 (26) · AP-17-19','anúncio + premissas editáveis'],
- ['chegar','Meu plano (Chegar lá)',()=>vChegar(),'AP-02-05, 06, 14, 18 a 21','fichas fictícias + salário mínimo oficial'],
+  ['ideal','Para mim (ficha)',()=>vIdeal(),'AP-18-07, 08 · AP-02-02','respostas da pessoa, só no navegador'],
+  ['chegar','Meu plano (Chegar lá)',()=>vChegar(),'AP-02-05, 06, 14, 18 a 21','fichas fictícias + salário mínimo oficial'],
  ['regioes','Regiões',()=>vRegioes(),'AP-08-02 a 05 · AP-09, 10, 11 por distrito real','mapa e indicadores oficiais dos distritos; anúncios de demonstração'],
- ['empresas','Empresas',()=>vEmpresas(),'AP-12-01, 02, 17, 18, 29, 30 · AP-13-01 a 04 (Fase 3)','demonstração'],
+ ['empresas','Corretoras e construtoras',()=>vEmpresas(),'AP-12-01, 02, 17, 18, 29, 30 · AP-13-01 a 04 ','demonstração'],
  ['aprender','Aprender',()=>vAprender(),'Aprendizado (recurso anterior preservado)','texto do protótipo'],
  ['salvos','Salvos',()=>vSalvos(),'Salvos, comparação, notas, convites, acompanhamento da mudança (recursos anteriores)','dados locais do navegador'],
  ['preco-c1','Fase 2 · Preço (compra)',()=>vPreco(byId('c1')),'AP-04-01 a 05, 07, 08, 10, 12, 13, 14 (06, 09 e 11 suspensos)','amostra de demonstração + anúncio'],
@@ -1216,10 +1456,10 @@ const TELAS=[
  ['fontes','Fase 3 · Fontes e validação',()=>vFontes(),'Validação dos dados · AP-02-15 a 17 · AP-14-06 · AP-15-15 · AP-16-03','pesquisa assistida + catálogo']];
 function vEntregas(){
  const t=testes();
- return `<h1>Entregas das Fases 1, 2 e 3</h1><p class="mu">Para a equipe. Nenhuma caixa do escopo foi marcada: os itens abaixo estão no protótipo e ainda precisam de validação.</p>
+ return `<h1>Entregas</h1><p class="mu">Para a equipe. Nenhuma caixa do escopo foi marcada: os itens abaixo estão no protótipo e ainda precisam de validação.</p>
  <div class="pn"><h2>Teste sintético de aritmética</h2><div class="scroll"><table class="stack"><thead><tr><th>Teste</th><th>Resultado</th><th>Detalhe</th></tr></thead><tbody>${t.map(x=>`<tr><td>${esc(x.n)}</td><td class="ok">${x.ok?'Passou':'Falhou'}</td><td class="sm">${esc(x.det)}</td></tr>`).join('')}</tbody></table></div><p class="sm mu">Executado no carregamento desta tela, ${today.toLocaleDateString('pt-BR')}.</p></div>
  <div class="pn" style="margin-top:16px"><h2>Elementos por tela</h2><p class="sm mu">Contagem automática. Visíveis juntos / só ao expandir. Ações incluem botões, links em botão e títulos que abrem seções.</p><div class="scroll"><table class="stack"><thead><tr><th>Tela</th><th class="n">Campos</th><th class="n">Escolhas</th><th class="n">Ações</th><th>Identificadores</th><th>Origem dos dados</th></tr></thead><tbody>${TELAS.map(([h,n,f,ids,o])=>{const c=contar(f());return `<tr><td><a href="#${h}">${n}</a></td><td class="n">${c.campos[0]} / ${c.campos[1]}</td><td class="n">${c.escolhas[0]} / ${c.escolhas[1]}</td><td class="n">${c.acoes[0]} / ${c.acoes[1]}</td><td class="sm">${ids}</td><td class="sm">${o}</td></tr>`}).join('')}</tbody></table></div></div>
- <div class="pn" style="margin-top:16px"><h2>Dependências pendentes</h2><ul class="sm"><li>FGTS, subsídios habitacionais e requisitos de crédito (AP-02-15 a 17): falta validar fonte oficial vigente.</li><li>Regras legais de caução, tolerância de obra e ITBI: valores tratados como premissas ou dados do anúncio.</li><li>Preço de mercado (AP-04): a comparação usa amostra fictícia. Para valer, precisa de fonte real de anúncios e de negócios fechados (Fase 3). Valorização, potencial e revenda (AP-04-06, 09, 11) estão suspensos.</li><li>CRECI (AP-13-02, 03): a pessoa verifica e registra o resultado; a consulta automática depende de fonte autorizada.</li><li>Segurança, serviços públicos, riscos e estações (AP-08 a 11): integrados por distrito real (SSP-SP 2025, GeoSampa, Censo 2022, ITBI 2026). Ainda sem fonte: comércio e serviços privados, trânsito, projetos de transporte, série histórica e revenda. Empresas (AP-12) continuam fictícias.</li><li>Análise com IA (AP-18): só usa fatos numerados e descarta frases sem evidência. Depende da permissão de IA do artefato.</li><li>Salário mínimo: R$ 1.621 (${SM.ato}), consultado em ${SM.consulta}. Revalidar em janeiro de 2027.</li></ul></div>`;
+ <div class="pn" style="margin-top:16px"><h2>Dependências pendentes</h2><ul class="sm"><li>FGTS, subsídios habitacionais e requisitos de crédito (AP-02-15 a 17): falta validar fonte oficial vigente.</li><li>Regras legais de caução, tolerância de obra e ITBI: valores tratados como premissas ou dados do anúncio.</li><li>Preço de mercado (AP-04): a comparação usa amostra fictícia. Para valer, precisa de fonte real de anúncios e de negócios fechados . Valorização, potencial e revenda (AP-04-06, 09, 11) estão suspensos.</li><li>CRECI (AP-13-02, 03): a pessoa verifica e registra o resultado; a consulta automática depende de fonte autorizada.</li><li>Segurança, serviços públicos, riscos e estações (AP-08 a 11): integrados por distrito real (SSP-SP 2025, GeoSampa, Censo 2022, ITBI 2026). Ainda sem fonte: comércio e serviços privados, trânsito, projetos de transporte, série histórica e revenda. Empresas (AP-12) continuam fictícias.</li><li>Análise com IA (AP-18): só usa fatos numerados e descarta frases sem evidência. Depende da permissão de IA do artefato.</li><li>Salário mínimo: R$ 1.621 (${SM.ato}), consultado em ${SM.consulta}. Revalidar em janeiro de 2027.</li></ul></div>`;
 }
 
 /* ---------- roteamento e eventos ---------- */
@@ -1227,22 +1467,23 @@ const app=$('#app');
 function rota(){
  const ae=document.activeElement,foco=ae&&ae.id&&app.contains(ae)?ae.id:null;
  const h=location.hash.slice(1)||'explorar';let html,nav=h.split('-')[0];
- const m=h.match(/^(imovel|simular|preco|visita|predio|anunciante|docs|custos|analise)-(\w+)$/),rg=h.match(/^regiao-(va|cn|pa|ja)$/),em=h.match(/^empresa-(e\d)$/);
- if(m){nav='explorar';const l=byId(m[2]);
-  html=!l?'<p>Anúncio não encontrado. <a href="#explorar">Voltar para Explorar</a></p>':m[1]==='imovel'?vImovel(m[2]):m[1]==='simular'?vImovel(m[2],true):{preco:vPreco,visita:vVisita,predio:vPredio,anunciante:vAnunciante,docs:vDocs,custos:vCustos,analise:vAnalise}[m[1]](l)}
+ const m=h.match(/^(imovel|simular|preco|visita|predio|anunciante|docs|custos|analise)-(\w+)$/),rg=h.match(/^regiao-(va|cn|pa|ja)$/),em=h.match(/^empresa-(e\d+)$/);
+  if(h==='explorar'||h==='ideal')S.veio=h;
+  if(m){nav=S.veio==='ideal'?'ideal':'explorar';const l=byId(m[2]);
+  html=!l?'<p>Anúncio não encontrado. <a href="#explorar">Ver todos os apartamentos</a></p>':m[1]==='imovel'?vImovel(m[2]):m[1]==='simular'?vImovel(m[2],true):{preco:vPreco,visita:vVisita,predio:vPredio,anunciante:vAnunciante,docs:vDocs,custos:vCustos,analise:vAnalise}[m[1]](l)}
  else if(rg){nav='regioes';html=vRegiao(rg[1])}
  else if(em){nav='empresas';html=vEmpresa(em[1])}
- else html=({explorar:vExplorar,comparar:vComparar,visitas:vVisitas,chegar:vChegar,regioes:vRegioes,empresas:vEmpresas,aprender:vAprender,salvos:vSalvos,sp:vSP,fontes:vFontes,entregas:vEntregas}[h]||vExplorar)();
- const GRP={sp:'regioes',chegar:'plano',salvos:'lista',comparar:'lista',visitas:'lista'},g=GRP[nav]||nav;
- const SUBNAV={lista:[['salvos','Salvos'],['comparar','Comparar'],['visitas','Visitas']],regioes:[['regioes','Mapa'],['sp','Todos os distritos']]};
- if(SUBNAV[g]&&SUBNAV[g].some(([k])=>k===h))html=`<nav class="tabs subnav" aria-label="Seções de ${g==='lista'?'Minha lista':'Regiões'}">${SUBNAV[g].map(([k,t])=>`<a class="btn ${k===h?'pri':''}" href="#${k}"${k===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`+html;
+ else html=({explorar:vExplorar,ideal:vIdeal,comparar:vComparar,visitas:vVisitas,chegar:vChegar,regioes:vRegioes,empresas:vEmpresas,aprender:vAprender,salvos:vSalvos,sp:vSP,fontes:vFontes,entregas:vEntregas}[h]||vExplorar)();
+ const GRP={sp:'regioes',chegar:'lista',salvos:'lista',comparar:'lista',visitas:'lista'},g=GRP[nav]||nav;
+ const SUBNAV={lista:[['salvos','Salvos'],['comparar','Comparar'],['visitas','Visitas'],['chegar','Meu plano']],regioes:[['regioes','Mapa'],['sp','Todos os distritos']]};
+ if(SUBNAV[g]&&SUBNAV[g].some(([k])=>k===h))html=`<nav class="abas subnav" aria-label="Seções de ${g==='lista'?'Salvos':'Regiões'}">${SUBNAV[g].map(([k,t])=>`<a href="#${k}"${k===h?' aria-current="page"':''}>${t}</a>`).join('')}</nav>`+html;
  app.innerHTML=html;
- const nl=document.getElementById('nav-lista');if(nl)nl.textContent='Minha lista'+(S.salvos.im.length?` (${S.salvos.im.length})`:'');
+ const nl=document.getElementById('nav-lista');if(nl)nl.textContent='Salvos'+(S.salvos.im.length?` (${S.salvos.im.length})`:'');
  document.querySelectorAll('header nav a').forEach(a=>a.dataset.g===g?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  document.querySelectorAll('footer nav a').forEach(a=>a.getAttribute('href')==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  if(!['fontes','entregas'].includes(h))marcaAP(app);
  document.body.classList.toggle('equipe',!!S.equipe);const be=document.getElementById('btn-equipe');if(be){be.setAttribute('aria-pressed',!!S.equipe);be.textContent=S.equipe?'Esconder códigos do escopo':'Mostrar códigos do escopo'}
- if(foco){const el=document.getElementById(foco);el&&el.focus()}
+ if(foco){const el=document.getElementById(foco);el&&el.focus({preventScroll:true})}
  conta();save();
 }
 // envolve "AP-08-18", "(AP-11-13)", "AP-04-06, 09, 11", "AP-18 (20)" num <span class="ap">, para esconder fora do modo equipe
@@ -1254,21 +1495,39 @@ function conta(){
  $('#cnt').textContent=`Nesta tela: ${c.campos[0]} campos, ${c.escolhas[0]} escolhas e ${c.acoes[0]} ações visíveis juntos · mais ${c.campos[1]+c.escolhas[1]+c.acoes[1]} só ao expandir. Protótipo, dados de demonstração.`;
 }
 function reSim(id){const l=byId(id),box=$('#simres-'+id);if(box){box.innerHTML=vSimRes(l,prem(id),calc(l,prem(id)));conta();save()}}
-function reRes(){const f=ficha();$('#res').innerHTML=filtra(f).map(card).join('')||'<p class="pn">Nenhum anúncio com esses filtros.</p>';
- document.querySelectorAll('.tabs [role=tab]').forEach(b=>{const x=S.fichas.find(y=>y.id==b.dataset.id);b.innerHTML=`${esc(x.nome)} <span class="sm">(${filtra(x).length})</span>`});
- if(S.cmp)$('#cmpbox').innerHTML=vCmpFichas();conta();save()}
+function reRes(){const f=ficha();LIM=24;$('#res').innerHTML=vRes(f);$('#resumo').innerHTML=resumoF(f);$('#chips').innerHTML=vChips(f);if(S.cmp&&$('#cmpbox'))$('#cmpbox').innerHTML=vCmpFichas();conta();save()}
+const vai=f=>{Object.assign(ficha(),{...FD,nome:ficha().nome},f);LIM=24;if(location.hash==='#explorar'||!location.hash){rota();scrollTo(0,0)}else location.hash='#explorar'};
 const quando=()=>new Date().toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'});
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
  const f=ficha();
- if(a==='modo'){f.modo=b.dataset.v;rota()}
+  if(a==='modo'){f.modo=b.dataset.v;LIM=24;rota()}
+  else if(a==='filtros'){abre(vFiltros(),'Filtros')}
+  else if(a==='fecha')fecha()
+  else if(a==='limpar'){Object.assign(f,{...FD,nome:f.nome});LIM=24;if(dlg().open)abre(vFiltros(),'Filtros');else rota()}
+  else if(a==='tira'){f[b.dataset.v]=FD[b.dataset.v];LIM=24;rota()}
+  else if(a==='maisres'){const n=LIM;LIM+=24;rota();document.querySelectorAll('#res .stretch')[n]?.focus({preventScroll:true})}
+  else if(a==='maisid'){const n=LIMI;LIMI+=12;rota();document.querySelectorAll('#app .stretch')[n]?.focus({preventScroll:true})}
+  else if(a==='idtudo'){S.idTudo=!S.idTudo;LIMI=12;rota()}
+  else if(a==='verEmp')vai({emp:b.dataset.k})
+  else if(a==='verUF')vai({uf:b.dataset.k})
+  else if(a==='abaE'){S.abaE=b.dataset.v;rota()}
+  else if(a==='wiz')wAbre(+b.dataset.v||0)
+  else if(a==='wset'){W.p[b.dataset.k]=b.dataset.v;if(b.dataset.k==='sabe'){if(b.dataset.v==='sim')W.p.quem='';else{W.p.quartos='';W.p.max=''}}if(b.dataset.k==='modo')W.p.max='';if(W.i<PASSOS().length-1)W.i++;wMostra()}
+  else if(a==='wdin'){const k=b.dataset.k,v=b.dataset.v;if(k==='max')W.p.max=v;else W[k]=v;if(W.i<PASSOS().length-1){W.i++;wMostra()}else wFim()}
+  else if(a==='wquer'){const q=W.p.quer,v=b.dataset.v;q.includes(v)?q.splice(q.indexOf(v),1):q.push(v);b.setAttribute('aria-pressed',q.includes(v))}
+  else if(a==='wvai'){W.i++;wMostra()}
+  else if(a==='wvolta'){W.i--;wMostra()}
+  else if(a==='wfim')wFim()
+  else if(a==='wapaga'){S.perfil=null;S.meus={};W=null;rota();toast('Sua ficha foi apagada')}
+  else if(a==='irSim'){e.preventDefault();$('#sim').scrollIntoView({block:'start'});$('#simh').focus({preventScroll:true})}
  else if(a==='ficha'){S.ativa=+id;rota()}
  else if(a==='nova'){S.fichas.push({id:S.nid,nome:'Busca '+S.nid,q:'',modo:'todos',quartos:'0',max:'',metro:false});S.ativa=S.nid++;rota()}
- else if(a==='dup'){S.fichas.push({...f,id:S.nid,nome:'Cópia de '+f.nome});S.ativa=S.nid++;rota();toast('Busca duplicada. A original não muda.')}
+ else if(a==='dup'){S.fichas.push({...f,id:S.nid,nome:f.nome+' (cópia)'});S.ativa=S.nid++;fecha();rota();toast('Busca guardada. A original não muda.')}
  else if(a==='fechar'){S.fichas=S.fichas.filter(x=>x.id!==f.id);S.ativa=S.fichas[0].id;rota()}
  else if(a==='cmp'){S.cmp=!S.cmp;rota()}
  else if(a==='salvarIm'){const s=S.salvos.im;s.includes(id)?s.splice(s.indexOf(id),1):s.push(id);rota()}
- else if(a==='addLink'){const u=$('#l-url').value.trim();if(!/^https?:\/\//.test(u)){toast('Cole um endereço que comece com http:// ou https://');return}S.salvos.links.push({url:u,nota:$('#l-nota').value.trim(),quando:quando()});save();$('#l-url').value='';$('#l-nota').value='';toast('Link guardado em Minha lista');if(location.hash==='#salvos')rota()}
+ else if(a==='addLink'){const u=$('#l-url').value.trim();if(!/^https?:\/\//.test(u)){toast('Cole um endereço que comece com http:// ou https://');return}S.salvos.links.push({url:u,nota:$('#l-nota').value.trim(),quando:quando()});save();$('#l-url').value='';$('#l-nota').value='';toast('Link guardado em Salvos');if(location.hash==='#salvos')rota()}
  else if(a==='rmLink'){S.salvos.links.splice(+b.dataset.i,1);rota()}
  else if(a==='equipe'){S.equipe=!S.equipe;rota()}
  else if(a==='abrirSim'){S.open[id]=true;rota();$('#simh')?.focus?.()}
@@ -1290,13 +1549,14 @@ document.addEventListener('click',e=>{
  else if(a==='rmSim'){S.salvos.sims.splice(+b.dataset.i,1);rota()}
  else if(a==='copiarConv'){copy(convite())}
  else if(a==='copiarDados'){copy(JSON.stringify({salvos:S.salvos,meus:S.meus,fichas:S.fichas}))}
- else if(a==='apagarTudo'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para confirmar';return}S=S0();try{localStorage.removeItem(KEY)}catch{}rota();toast('Tudo apagado deste navegador')}
+ else if(a==='apagarTudo'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para confirmar';return}S=S0();W=null;try{localStorage.removeItem(KEY)}catch{}rota();toast('Tudo apagado deste navegador')}
 });
 const num=v=>v===''?'':isNaN(+String(v).replace(',','.'))?v:+String(v).replace(',','.');
 document.addEventListener('toggle',e=>{const t=e.target;if(t.matches?.('details.mais'))S.maisF=t.open;else if(t.dataset?.keep){S.keep=S.keep||{};S.keep[t.dataset.keep]=t.open}},true);
 document.addEventListener('input',e=>{
  const t=e.target,d=t.dataset,v=t.type==='checkbox'?t.checked:t.value;
- if(d.f){ficha()[d.f]=v;reRes()}
+  if(d.f){const f=ficha();f[d.f]=['max','minv','area'].includes(d.f)?String(v).replace(/\D/g,''):v;if(d.f==='uf')f.cidade='';LIM=24;if(t.closest('dialog')){if(d.f==='uf'){abre(vFiltros(),'Filtros');$('#g-uf').focus()}else $('#ver-n').textContent=btVer(f)}else if(['uf','cidade','ord'].includes(d.f))rota();else reRes()}
+  else if(d.w){const k=d.w;if(k==='uf'){W.p.uf=v;W.p.cidade='';abre(vWiz(),'Achar o apê ideal');$('#w-uf').focus()}else if(k==='cidade')W.p.cidade=v;else{const x=String(v).replace(/\D/g,'');if(k==='max')W.p.max=x;else W[k]=x;const b=$('#w-vai');if(b&&b.dataset.a==='wvai')b.textContent=x?'Continuar':'Pular'}}
  else if(d.p){S.sim[d.id]={...(S.sim[d.id]||{}),[d.p]:t.type==='checkbox'||t.tagName==='SELECT'?v:num(v)};if(t.type==='checkbox')rota();else reSim(d.id)}
  else if(d.nota){S.salvos.notas[d.nota]=v;save()}
  else if(d.tj){S.salvos.traj[d.id]={...(S.salvos.traj[d.id]||{}),[d.tj]:v};save()}
@@ -1319,13 +1579,18 @@ document.addEventListener('input',e=>{
  else if(d.spdo){S.spdo=v;rota()}
 });
 document.addEventListener('change',e=>{const d=e.target.dataset;if(d.ch){S.chegar[d.ch]=e.target.value;rota()}else if(d.m||d.vi||d.vf||d.doc||d.or||d.creci||(d.pf&&e.target.type!=='checkbox'))rota()});
-addEventListener('hashchange',()=>{rota();window.scrollTo(0,0);app.focus({preventScroll:true})});
+document.addEventListener('click',e=>{if(e.target.closest('.skip')){e.preventDefault();app.focus()}});
+$('#dlg').addEventListener('close',()=>{document.body.classList.remove('travado');rota()});
+$('#dlg').addEventListener('click',e=>{if(e.target===e.currentTarget)fecha()});
+setInterval(()=>document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=haQto(minDe(byId(e.dataset.t)))}),3e4);
+const POS={};let antH=location.hash||'#explorar';addEventListener('scroll',()=>{POS[antH]=scrollY},{passive:true});
+addEventListener('hashchange',()=>{fecha();antH=location.hash||'#explorar';const y=['#explorar','#ideal'].includes(antH)?POS[antH]||0:0;rota();window.scrollTo(0,y);app.focus({preventScroll:true})});
 addEventListener('claude:export',e=>e.detail?.setRows?.('#res',L.map(l=>({Anúncio:l.titulo,Modalidade:MODO[l.modo],Valor:l.modo==='aluguel'?R(l.custos.aluguel.v)+'/mês':R(l.custos.preco.v),Bairro:l.bairro,Área:l.area+' m²',Quartos:l.q}))));
 const start=d=>{load();if(d&&d.fichas)S={...S0(),...d};rota()};
 const h=window.claude?.hot;h?.snapshot?.(()=>S);
 window.claude?.use?.('sample').then(async s=>{SAMPLE=s;if(!s)return;try{WEB=!!(await s.limits())?.webSearch}catch{}if(/^#(analise-|fontes)/.test(location.hash))rota()}).catch(()=>{});
 h?.ready?h.ready(start):start(h?.data??{});
-window.__busca={calc,fin,L,P0,testes};
+window.__busca={filtra,notaAp,fama,combina,ideais,EMP,estado:()=>S,rotaAgora:rota,calc,fin,L,P0,testes};
 }
 </script>
 </body>

@@ -1,8 +1,12 @@
-# Busca AP · Protótipo do Escopo v2 (Fases 1, 2 e 3)
+# Achapê · Protótipo
 
-Wireframe navegável em um único arquivo. Veja no ar em https://samy-andrade.github.io/busca-ap/ ou abra `index.html` no navegador, sem instalação.
+Todos os apartamentos, do mais recente ao mais antigo. Protótipo navegável em um único arquivo. Veja no ar em https://samy-andrade.github.io/busca-ap/ ou abra `index.html` no navegador, sem instalação.
 
-- Anúncios e empresas são fictícios, para demonstração. Os anúncios ficam em quatro distritos reais de São Paulo: Santana, República, Santo Amaro e Tatuapé.
+- **Novidades:** a página abre com todos os anúncios do país, sem filtro.
+- **Para mim:** um pop-up opcional monta a ficha e mostra os apartamentos que combinam.
+- **Corretoras:** imobiliárias, construtoras e corretores, com nota e fama.
+- Anúncios, horários, empresas, corretores e notas são **fictícios**, para demonstração.
+- Só a cidade de São Paulo tem dados oficiais de região.
 - Os dados dos distritos são oficiais e vêm agregados por distrito:
   - Censo 2022 (IBGE/SMUL)
   - ITBI 2026 (Prefeitura de SP)
